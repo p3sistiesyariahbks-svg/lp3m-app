@@ -36,6 +36,8 @@ class NewsTable
                     ->sortable(),
                 TextColumn::make('published_at')
                     ->dateTime()
+                    ->since()
+                    ->isoDateTimeTooltip()
                     ->placeholder('Unpublished')
                     ->searchable()
                     ->sortable(),

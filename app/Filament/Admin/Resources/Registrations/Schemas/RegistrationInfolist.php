@@ -54,13 +54,17 @@ class RegistrationInfolist
                             ->placeholder('-'),
                         TextEntry::make('created_at')
                             ->label('Registered At')
-                            ->dateTime(),
+                            ->dateTime()
+                            ->since()
+                            ->isoDateTimeTooltip(),
                         TextEntry::make('status')
                             ->label('Status')
                             ->badge(),
                         TextEntry::make('submitted_at')
                             ->label('Submitted At')
                             ->dateTime()
+                            ->since()
+                            ->isoDateTimeTooltip()
                             ->placeholder('-'),
                         TextEntry::make('note')
                             ->label('Note')

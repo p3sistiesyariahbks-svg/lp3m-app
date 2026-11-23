@@ -36,6 +36,8 @@ class PartnersTable
                     ->sortable(),
                 TextColumn::make('published_at')
                     ->dateTime()
+                    ->since()
+                    ->isoDateTimeTooltip()
                     ->placeholder('Unpublished')
                     ->searchable()
                     ->sortable(),
@@ -49,10 +51,14 @@ class PartnersTable
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->dateTime()
+                    ->since()
+                    ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
                     ->dateTime()
+                    ->since()
+                    ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

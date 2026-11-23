@@ -40,6 +40,8 @@ class GalleryVideosTable
                     ->sortable(),
                 TextColumn::make('published_at')
                     ->dateTime()
+                    ->since()
+                    ->isoDateTimeTooltip()
                     ->placeholder('Unpublished')
                     ->searchable()
                     ->sortable(),
@@ -60,10 +62,14 @@ class GalleryVideosTable
                     ->alignEnd(),
                 TextColumn::make('created_at')
                     ->dateTime()
+                    ->since()
+                    ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
                     ->dateTime()
+                    ->since()
+                    ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

@@ -45,6 +45,8 @@ class RegistrationsTable
                 TextColumn::make('submitted_at')
                     ->label('Submitted At')
                     ->dateTime()
+                    ->since()
+                    ->isoDateTimeTooltip()
                     ->placeholder('Not submitted')
                     ->sortable(),
                 TextColumn::make('creator.name')
