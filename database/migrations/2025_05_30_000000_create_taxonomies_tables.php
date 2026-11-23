@@ -27,6 +27,7 @@ return new class extends Migration
             $table->unsignedInteger('rgt')->nullable()->index();
             $table->unsignedInteger('depth')->nullable()->index();
             $table->json('meta')->nullable();
+            $table->userstampsUuid();
             $table->timestamps();
             $table->softDeletes();
 

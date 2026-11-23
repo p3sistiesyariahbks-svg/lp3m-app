@@ -14,11 +14,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Mattiverse\Userstamps\Traits\Userstamps;
 
 class Taxonomy extends BaseTaxonomy
 {
     /** @use HasFactory<TaxonomyFactory> */
-    use HasFactory, HasUuids, Sluggable;
+    use HasFactory, HasUuids, Sluggable, Userstamps;
 
     /**
      * The table associated with the model.

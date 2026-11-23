@@ -36,6 +36,14 @@ class GalleryCategoriesTable
                             ->default(0)
                             ->sortable()
                             ->alignEnd(),
+                        TextColumn::make('creator.name')
+                            ->searchable()
+                            ->sortable()
+                            ->toggleable(isToggledHiddenByDefault: true),
+                        TextColumn::make('editor.name')
+                            ->searchable()
+                            ->sortable()
+                            ->toggleable(isToggledHiddenByDefault: true),
                         TextColumn::make('created_at')
                             ->label('Created')
                             ->dateTime()
