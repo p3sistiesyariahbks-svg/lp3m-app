@@ -32,6 +32,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema as DatabaseSchema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -155,37 +156,39 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureSettings(): void
     {
-        Config::set([
-            'app.name' => app(GeneralSettings::class)->site_name,
-            'app.timezone' => app(GeneralSettings::class)->timezone,
-            'app.locale' => app(GeneralSettings::class)->site_language->value,
-        ]);
+        if (DatabaseSchema::hasTable('settings')) {
+            Config::set([
+                'app.name' => app(GeneralSettings::class)->site_name,
+                'app.timezone' => app(GeneralSettings::class)->timezone,
+                'app.locale' => app(GeneralSettings::class)->site_language->value,
+            ]);
 
-        Config::set([
-            'seo.site_name' => app(GeneralSettings::class)->site_name,
-            'seo.title_suffix' => app(SeoSettings::class)->title_suffix,
-            'seo.default_og_image' => transform(
-                app(SeoSettings::class)->og_image,
-                fn (string $path) => Storage::disk('public')->url($path),
-            ),
-            'seo.verification' => app(SeoSettings::class)->verification,
-            'seo.favicon' => transform(
-                app(GeneralSettings::class)->favicon,
-                fn (string $path) => Storage::disk('public')->url($path),
-            ),
-        ]);
+            Config::set([
+                'seo.site_name' => app(GeneralSettings::class)->site_name,
+                'seo.title_suffix' => app(SeoSettings::class)->title_suffix,
+                'seo.default_og_image' => transform(
+                    app(SeoSettings::class)->og_image,
+                    fn (string $path) => Storage::disk('public')->url($path),
+                ),
+                'seo.verification' => app(SeoSettings::class)->verification,
+                'seo.favicon' => transform(
+                    app(GeneralSettings::class)->favicon,
+                    fn (string $path) => Storage::disk('public')->url($path),
+                ),
+            ]);
 
-        Config::set([
-            'mail.default' => app(EmailSettings::class)->mail_driver->value,
-            'mail.mailers.smtp.host' => app(EmailSettings::class)->smtp_host,
-            'mail.mailers.smtp.port' => app(EmailSettings::class)->smtp_port,
-            'mail.mailers.smtp.username' => app(EmailSettings::class)->smtp_username,
-            'mail.mailers.smtp.password' => app(EmailSettings::class)->smtp_password,
-            'mail.from.address' => app(EmailSettings::class)->from_email_address,
-            'mail.from.name' => app(EmailSettings::class)->from_name,
-            'services.postmark.key' => app(EmailSettings::class)->postmark_api_key,
-            'services.resend.key' => app(EmailSettings::class)->resend_api_key,
-        ]);
+            Config::set([
+                'mail.default' => app(EmailSettings::class)->mail_driver->value,
+                'mail.mailers.smtp.host' => app(EmailSettings::class)->smtp_host,
+                'mail.mailers.smtp.port' => app(EmailSettings::class)->smtp_port,
+                'mail.mailers.smtp.username' => app(EmailSettings::class)->smtp_username,
+                'mail.mailers.smtp.password' => app(EmailSettings::class)->smtp_password,
+                'mail.from.address' => app(EmailSettings::class)->from_email_address,
+                'mail.from.name' => app(EmailSettings::class)->from_name,
+                'services.postmark.key' => app(EmailSettings::class)->postmark_api_key,
+                'services.resend.key' => app(EmailSettings::class)->resend_api_key,
+            ]);
+        }
     }
 
     /**

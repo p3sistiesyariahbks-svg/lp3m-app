@@ -39,7 +39,6 @@ class WorkspacePanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/workspace/theme.css')
             ->login()
             ->colors([])
-            ->defaultThemeMode(app(AppearanceSettings::class)->default_theme)
             ->discoverResources(in: app_path('Filament/Workspace/Resources'), for: 'App\Filament\Workspace\Resources')
             ->discoverPages(in: app_path('Filament/Workspace/Pages'), for: 'App\Filament\Workspace\Pages')
             ->pages([
@@ -77,12 +76,12 @@ class WorkspacePanelProvider extends PanelProvider
                             alt: app(AppearanceSettings::class)->media_alt,
                         )
                         ->mediaPosition(app(AppearanceSettings::class)->layout_style)
+                        ->mediaSize(app(AppearanceSettings::class)->media_size)
                         ->blur(app(AppearanceSettings::class)->blur)
                     )
                     ->login()
-                    ->passwordReset(fn ($config) => $config
+                    ->passwordReset(fn (AuthPageConfig $config) => $config
                         ->mediaPosition(MediaPosition::Left)
-                        ->mediaSize(app(AppearanceSettings::class)->media_size)
                     ),
                 FilamentUnsavedChangesModalPlugin::make()
                     ->modalWidth('md')
@@ -95,6 +94,9 @@ class WorkspacePanelProvider extends PanelProvider
                 Platform::Windows, Platform::Linux => 'CTRL+K',
                 Platform::Mac => '⌘K',
                 default => null,
+            })
+            ->bootUsing(function (Panel $panel): void {
+                $panel->defaultThemeMode(app(AppearanceSettings::class)->default_theme);
             });
     }
 }

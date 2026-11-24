@@ -74,7 +74,6 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->colors([])
-            ->defaultThemeMode(app(AppearanceSettings::class)->default_theme)
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\Filament\Admin\Resources')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')
             ->discoverClusters(in: app_path('Filament/Admin/Clusters'), for: 'App\Filament\Admin\Clusters')
@@ -218,12 +217,12 @@ class AdminPanelProvider extends PanelProvider
                             alt: app(AppearanceSettings::class)->media_alt,
                         )
                         ->mediaPosition(app(AppearanceSettings::class)->layout_style)
+                        ->mediaSize(app(AppearanceSettings::class)->media_size)
                         ->blur(app(AppearanceSettings::class)->blur)
                     )
                     ->login()
-                    ->passwordReset(fn ($config) => $config
+                    ->passwordReset(fn (AuthPageConfig $config) => $config
                         ->mediaPosition(MediaPosition::Left)
-                        ->mediaSize(app(AppearanceSettings::class)->media_size)
                     ),
                 FilamentUnsavedChangesModalPlugin::make()
                     ->modalWidth('md')
@@ -317,6 +316,9 @@ class AdminPanelProvider extends PanelProvider
                 Platform::Windows, Platform::Linux => 'CTRL+K',
                 Platform::Mac => '⌘K',
                 default => null,
+            })
+            ->bootUsing(function (Panel $panel): void {
+                $panel->defaultThemeMode(app(AppearanceSettings::class)->default_theme);
             });
     }
 }

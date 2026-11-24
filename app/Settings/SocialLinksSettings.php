@@ -6,19 +6,19 @@ use Spatie\LaravelSettings\Settings;
 
 class SocialLinksSettings extends Settings
 {
-    public ?string $facebook;
+    public ?string $facebook = null;
 
-    public ?string $twitter;
+    public ?string $twitter = null;
 
-    public ?string $instagram;
+    public ?string $instagram = null;
 
-    public ?string $linkedin;
+    public ?string $linkedin = null;
 
-    public ?string $youtube;
+    public ?string $youtube = null;
 
-    public ?string $github;
+    public ?string $github = null;
 
-    public ?string $discord;
+    public ?string $discord = null;
 
     public static function group(): string
     {

@@ -8,23 +8,23 @@ use Spatie\LaravelSettings\SettingsCasts\EnumCast;
 
 class EmailSettings extends Settings
 {
-    public MailDriver $mail_driver;
+    public MailDriver $mail_driver = MailDriver::Smtp;
 
-    public ?string $postmark_api_key;
+    public ?string $postmark_api_key = null;
 
-    public ?string $resend_api_key;
+    public ?string $resend_api_key = null;
 
-    public ?string $smtp_host;
+    public ?string $smtp_host = null;
 
-    public ?int $smtp_port;
+    public ?int $smtp_port = 587;
 
-    public ?string $smtp_username;
+    public ?string $smtp_username = null;
 
-    public ?string $smtp_password;
+    public ?string $smtp_password = null;
 
-    public ?string $from_email_address;
+    public ?string $from_email_address = null;
 
-    public ?string $from_name;
+    public ?string $from_name = null;
 
     public static function group(): string
     {

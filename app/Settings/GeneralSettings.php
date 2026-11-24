@@ -8,29 +8,29 @@ use Spatie\LaravelSettings\SettingsCasts\EnumCast;
 
 class GeneralSettings extends Settings
 {
-    public string $site_name;
+    public string $site_name = 'Laravel';
 
-    public ?string $company_office;
+    public ?string $company_office = null;
 
-    public float $latitude;
+    public float $latitude = -6.2088;
 
-    public float $longitude;
+    public float $longitude = 106.8456;
 
-    public ?string $support_email;
+    public ?string $support_email = null;
 
-    public ?string $support_phone;
+    public ?string $support_phone = null;
 
-    public ?string $footer_page;
+    public ?string $footer_page = null;
 
-    public ?string $site_logo;
+    public ?string $site_logo = null;
 
-    public ?string $favicon;
+    public ?string $favicon = null;
 
-    public SiteLanguage $site_language;
+    public SiteLanguage $site_language = SiteLanguage::English;
 
-    public string $timezone;
+    public string $timezone = 'UTC';
 
-    public string $date_format;
+    public string $date_format = 'Y-m-d';
 
     public static function group(): string
     {

@@ -6,15 +6,15 @@ use Spatie\LaravelSettings\Settings;
 
 class SeoSettings extends Settings
 {
-    public ?string $homepage_title;
+    public ?string $homepage_title = null;
 
-    public ?string $title_suffix;
+    public ?string $title_suffix = null;
 
-    public ?string $meta_description;
+    public ?string $meta_description = null;
 
-    public ?string $og_image;
+    public ?string $og_image = null;
 
-    public array $verification;
+    public array $verification = [];
 
     public static function group(): string
     {

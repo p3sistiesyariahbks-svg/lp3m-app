@@ -169,8 +169,8 @@ class News extends Model implements HasMedia, HasRichContent, Viewable
     {
         $this
             ->addMediaCollection('thumbnails')
-            ->useFallbackUrl(Vite::asset('/images/placeholder.webp'))
-            ->useFallbackPath(public_path('/images/placeholder.webp'));
+            ->useFallbackUrl(Vite::asset('resources/images/placeholder.webp'))
+            ->useFallbackPath(resource_path('images/placeholder.webp'));
     }
 
     /**

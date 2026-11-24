@@ -1,7 +1,6 @@
 <?php
 
 use Datlechin\FilamentMenuBuilder\Enums\LinkTarget;
-use Datlechin\FilamentMenuBuilder\Models\Menu;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -34,7 +33,7 @@ return new class extends Migration
 
         Schema::create(config('filament-menu-builder.tables.menu_locations'), function (Blueprint $table) {
             $table->string('id')->primary();
-            $table->foreignIdFor(Menu::class)->constrained()->cascadeOnDelete();
+            $table->foreignUuid('menu_id')->constrained()->cascadeOnDelete();
             $table->string('location')->unique();
             $table->timestamps();
         });
