@@ -4,11 +4,13 @@ namespace App\Filament\Admin\Resources\Announcements\Tables;
 
 use App\Enums\StatusType;
 use App\Models\Announcement;
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -72,6 +74,13 @@ class AnnouncementsTable
             ])
             ->recordActions([
                 ActionGroup::make([
+                    Action::make('preview')
+                        ->icon(Heroicon::OutlinedGlobeAlt)
+                        ->color('gray')
+                        ->hiddenLabel()
+                        ->url(fn (Announcement $record): string => route('announcements.show', $record))
+                        ->openUrlInNewTab()
+                        ->disabled(fn (Announcement $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel(),

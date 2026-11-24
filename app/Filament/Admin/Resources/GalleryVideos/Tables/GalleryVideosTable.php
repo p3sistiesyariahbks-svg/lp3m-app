@@ -4,11 +4,13 @@ namespace App\Filament\Admin\Resources\GalleryVideos\Tables;
 
 use App\Enums\StatusType;
 use App\Models\Gallery;
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -80,6 +82,13 @@ class GalleryVideosTable
             ])
             ->recordActions([
                 ActionGroup::make([
+                    Action::make('preview')
+                        ->icon(Heroicon::OutlinedGlobeAlt)
+                        ->color('gray')
+                        ->hiddenLabel()
+                        ->url(fn (Gallery $record): string => route('gallery.videos.show', $record))
+                        ->openUrlInNewTab()
+                        ->disabled(fn (Gallery $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel(),

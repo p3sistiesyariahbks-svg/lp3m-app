@@ -4,11 +4,13 @@ namespace App\Filament\Admin\Resources\Pages\Tables;
 
 use App\Enums\StatusType;
 use App\Models\Page;
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -78,6 +80,13 @@ class PagesTable
             ])
             ->recordActions([
                 ActionGroup::make([
+                    Action::make('preview')
+                        ->icon(Heroicon::OutlinedGlobeAlt)
+                        ->color('gray')
+                        ->hiddenLabel()
+                        ->url(fn (Page $record): string => route('pages.show', $record))
+                        ->openUrlInNewTab()
+                        ->disabled(fn (Page $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel(),
