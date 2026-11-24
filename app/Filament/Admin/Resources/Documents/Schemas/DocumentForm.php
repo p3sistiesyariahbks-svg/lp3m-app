@@ -168,7 +168,7 @@ class DocumentForm
                             Section::make('Featured Image')
                                 ->schema([
                                     SpatieMediaLibraryFileUpload::make('thumbnail')
-                                        ->nullable()
+                                        ->required()
                                         ->image()
                                         ->maxSize(1024)
                                         ->acceptedFileTypes(['image/jpeg', 'image/png'])

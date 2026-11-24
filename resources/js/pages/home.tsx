@@ -67,7 +67,7 @@ export default function HomePage() {
         ))}
       </Head>
 
-      <section className="bg-muted/30 relative isolate flex min-h-screen items-center justify-center overflow-hidden border-b py-12 lg:py-16">
+      <section className="bg-muted/30 relative isolate flex items-center justify-center overflow-hidden border-b py-12 lg:py-16">
         <div className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(var(--border)_2px,transparent_2px)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] [background-size:24px_24px]" />
 
         <div className="mx-auto w-full max-w-(--breakpoint-xl) px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
