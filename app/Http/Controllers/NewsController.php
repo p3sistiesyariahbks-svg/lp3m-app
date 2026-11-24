@@ -58,12 +58,19 @@ class NewsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(News $news): Response
+    public function show(string $slug): Response
     {
+        $news = News::query()
+            ->with(['categories', 'views', 'media'])
+            ->where([
+                'slug' => $slug,
+                'status' => StatusType::Published,
+            ])
+            ->firstOrFail();
+
         views($news)->record();
 
-        $news = $news->load(['categories', 'views', 'media'])
-            ->toResource(NewsResource::class);
+        $news = $news->toResource(NewsResource::class);
 
         $suggestions = Inertia::once(fn () => News::query()
             ->with(['categories', 'views', 'media'])

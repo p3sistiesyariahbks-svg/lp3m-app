@@ -151,7 +151,7 @@ class News extends Model implements HasMedia, HasRichContent, Viewable
      */
     public function getUrlForSEO(): string
     {
-        return route('news.show', $this);
+        return route('news.show', $this->slug);
     }
 
     /**

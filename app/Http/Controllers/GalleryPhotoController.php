@@ -62,12 +62,20 @@ class GalleryPhotoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Gallery $gallery): Response
+    public function show(string $slug): Response
     {
+        $gallery = Gallery::query()
+            ->with(['categories', 'views', 'photos.media'])
+            ->where([
+                'slug' => $slug,
+                'type' => GalleryType::Photos,
+                'status' => StatusType::Published,
+            ])
+            ->firstOrFail();
+
         views($gallery)->record();
 
-        $gallery = $gallery->load(['categories', 'views', 'photos.media'])
-            ->toResource(GalleryResource::class);
+        $gallery = $gallery->toResource(GalleryResource::class);
 
         $suggestions = Inertia::once(fn () => Gallery::query()
             ->with(['categories', 'views', 'photos.media'])

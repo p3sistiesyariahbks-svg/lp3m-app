@@ -129,7 +129,7 @@ class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Vie
      */
     public function getUrlForSEO(): string
     {
-        return route('pages.show', $this);
+        return route('pages.show', $this->slug);
     }
 
     /**
@@ -161,7 +161,7 @@ class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Vie
      */
     public function getMenuPanelUrl(): string
     {
-        return route('pages.show', $this, absolute: false);
+        return route('pages.show', $this->slug, absolute: false);
     }
 
     /**

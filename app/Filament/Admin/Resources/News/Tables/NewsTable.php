@@ -84,7 +84,7 @@ class NewsTable
                         ->icon(Heroicon::OutlinedGlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (News $record): string => route('news.show', $record))
+                        ->url(fn (News $record): string => route('news.show', $record->slug))
                         ->openUrlInNewTab()
                         ->disabled(fn (News $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()

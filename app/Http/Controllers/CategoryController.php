@@ -24,7 +24,7 @@ class CategoryController extends Controller
      */
     public function __invoke(
         Request $request,
-        Taxonomy $category,
+        string $slug,
         string $component,
         TaxonomyType $type,
         SeoSettings $seo,
@@ -36,6 +36,11 @@ class CategoryController extends Controller
             SortByType::class,
             SortByType::Latest
         );
+
+        $category = Taxonomy::query()
+            ->type($type->value)
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         $items = Inertia::scroll(fn () => match ($type) {
             TaxonomyType::News => $category->news()

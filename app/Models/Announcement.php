@@ -126,7 +126,7 @@ class Announcement extends Model implements HasMedia, HasRichContent, Viewable
      */
     public function getUrlForSEO(): string
     {
-        return route('announcements.show', $this);
+        return route('announcements.show', $this->slug);
     }
 
     /**

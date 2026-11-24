@@ -86,7 +86,7 @@ class DocumentsTable
                         ->icon(Heroicon::OutlinedGlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (Document $record): string => route('documents.show', $record))
+                        ->url(fn (Document $record): string => route('documents.show', $record->slug))
                         ->openUrlInNewTab()
                         ->disabled(fn (Document $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()

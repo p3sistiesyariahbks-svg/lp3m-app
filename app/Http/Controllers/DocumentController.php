@@ -58,12 +58,19 @@ class DocumentController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Document $document): Response
+    public function show(string $slug): Response
     {
+        $document = Document::query()
+            ->with('media')
+            ->where([
+                'slug' => $slug,
+                'status' => StatusType::Published,
+            ])
+            ->firstOrFail();
+
         views($document)->record();
 
-        $document = $document->load('media')
-            ->toResource(DocumentResource::class);
+        $document = $document->toResource(DocumentResource::class);
 
         return Inertia::render('documents/show', [
             'document' => $document,

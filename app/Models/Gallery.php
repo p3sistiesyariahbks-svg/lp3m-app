@@ -157,8 +157,8 @@ class Gallery extends Model implements HasMedia, HasRichContent, Viewable
     public function getUrlForSEO(): string
     {
         return match ($this->type) {
-            GalleryType::Photos => route('gallery.photos.show', $this),
-            GalleryType::Videos => route('gallery.videos.show', $this),
+            GalleryType::Photos => route('gallery.photos.show', $this->slug),
+            GalleryType::Videos => route('gallery.videos.show', $this->slug),
         };
     }
 

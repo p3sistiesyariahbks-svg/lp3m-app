@@ -86,7 +86,7 @@ class GalleryVideosTable
                         ->icon(Heroicon::OutlinedGlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (Gallery $record): string => route('gallery.videos.show', $record))
+                        ->url(fn (Gallery $record): string => route('gallery.videos.show', $record->slug))
                         ->openUrlInNewTab()
                         ->disabled(fn (Gallery $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()

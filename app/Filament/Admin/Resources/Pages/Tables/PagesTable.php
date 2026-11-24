@@ -84,7 +84,7 @@ class PagesTable
                         ->icon(Heroicon::OutlinedGlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (Page $record): string => route('pages.show', $record))
+                        ->url(fn (Page $record): string => route('pages.show', $record->slug))
                         ->openUrlInNewTab()
                         ->disabled(fn (Page $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()

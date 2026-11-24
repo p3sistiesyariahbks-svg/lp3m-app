@@ -143,7 +143,7 @@ class Document extends Model implements HasMedia, Viewable
      */
     public function getUrlForSEO(): string
     {
-        return route('documents.show', $this);
+        return route('documents.show', $this->slug);
     }
 
     /**

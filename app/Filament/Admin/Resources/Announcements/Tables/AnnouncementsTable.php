@@ -78,7 +78,7 @@ class AnnouncementsTable
                         ->icon(Heroicon::OutlinedGlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (Announcement $record): string => route('announcements.show', $record))
+                        ->url(fn (Announcement $record): string => route('announcements.show', $record->slug))
                         ->openUrlInNewTab()
                         ->disabled(fn (Announcement $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()

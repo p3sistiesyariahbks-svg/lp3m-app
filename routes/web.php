@@ -15,33 +15,39 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)
     ->name('home');
-Route::get('pages/{page:slug}', PageController::class)
+Route::get('pages/{slug}', PageController::class)
+    ->where('slug', '[a-z0-9-]+')
     ->name('pages.show');
-Route::get('announcements/{announcement:slug}', AnnouncementController::class)
+Route::get('announcements/{slug}', AnnouncementController::class)
+    ->where('slug', '[a-z0-9-]+')
     ->name('announcements.show');
 Route::get('/contact', ContactController::class)
     ->name('contact');
 
-Route::get('news/category/{category:slug}', CategoryController::class)
+Route::get('news/category/{slug}', CategoryController::class)
+    ->where('slug', '[a-z0-9-]+')
     ->setDefaults([
         'component' => 'news/category',
         'type' => TaxonomyType::News,
     ])
     ->name('news.category');
-Route::get('documents/category/{category:slug}', CategoryController::class)
+Route::get('documents/category/{slug}', CategoryController::class)
+    ->where('slug', '[a-z0-9-]+')
     ->setDefaults([
         'component' => 'documents/category',
         'type' => TaxonomyType::Documents,
     ])
     ->name('documents.category');
-Route::get('gallery/photos/category/{category:slug}', CategoryController::class)
+Route::get('gallery/photos/category/{slug}', CategoryController::class)
+    ->where('slug', '[a-z0-9-]+')
     ->setDefaults([
         'component' => 'gallery/photos/category',
         'type' => TaxonomyType::Gallery,
         'gallery' => GalleryType::Photos,
     ])
     ->name('gallery.photos.category');
-Route::get('gallery/videos/category/{category:slug}', CategoryController::class)
+Route::get('gallery/videos/category/{slug}', CategoryController::class)
+    ->where('slug', '[a-z0-9-]+')
     ->setDefaults([
         'component' => 'gallery/videos/category',
         'type' => TaxonomyType::Gallery,
@@ -52,27 +58,31 @@ Route::get('gallery/videos/category/{category:slug}', CategoryController::class)
 Route::controller(NewsController::class)->group(function () {
     Route::get('news', 'index')
         ->name('news.index');
-    Route::get('news/{news:slug}', 'show')
+    Route::get('news/{slug}', 'show')
+        ->where('slug', '[a-z0-9-]+')
         ->name('news.show');
 });
 
 Route::controller(DocumentController::class)->group(function () {
     Route::get('documents', 'index')
         ->name('documents.index');
-    Route::get('documents/{document:slug}', 'show')
+    Route::get('documents/{slug}', 'show')
+        ->where('slug', '[a-z0-9-]+')
         ->name('documents.show');
 });
 
 Route::controller(GalleryPhotoController::class)->group(function () {
     Route::get('gallery/photos', 'index')
         ->name('gallery.photos.index');
-    Route::get('gallery/photos/{gallery:slug}', 'show')
+    Route::get('gallery/photos/{slug}', 'show')
+        ->where('slug', '[a-z0-9-]+')
         ->name('gallery.photos.show');
 });
 
 Route::controller(GalleryVideoController::class)->group(function () {
     Route::get('gallery/videos', 'index')
         ->name('gallery.videos.index');
-    Route::get('gallery/videos/{gallery:slug}', 'show')
+    Route::get('gallery/videos/{slug}', 'show')
+        ->where('slug', '[a-z0-9-]+')
         ->name('gallery.videos.show');
 });

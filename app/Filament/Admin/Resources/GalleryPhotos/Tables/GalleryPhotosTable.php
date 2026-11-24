@@ -86,7 +86,7 @@ class GalleryPhotosTable
                         ->icon(Heroicon::OutlinedGlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (Gallery $record): string => route('gallery.photos.show', $record))
+                        ->url(fn (Gallery $record): string => route('gallery.photos.show', $record->slug))
                         ->openUrlInNewTab()
                         ->disabled(fn (Gallery $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()
