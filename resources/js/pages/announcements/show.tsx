@@ -118,7 +118,7 @@ export default function AnnouncementsShowPage({
 
             <div className="mt-12 flex flex-col gap-6">
               <div
-                className="prose prose-lg dark:prose-invert prose-a:text-brand prose-img:rounded-lg max-w-none"
+                className="prose prose-lg dark:prose-invert prose-a:text-primary prose-img:rounded-lg max-w-none"
                 dangerouslySetInnerHTML={{ __html: content }}
               />
             </div>

@@ -67,24 +67,22 @@ export default function HomePage() {
         ))}
       </Head>
 
-      <section className="bg-muted/30 relative isolate flex items-center justify-center overflow-hidden border-b py-12 lg:py-16">
-        <div className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(var(--border)_2px,transparent_2px)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] [background-size:24px_24px]" />
-
+      <section className="bg-primary relative isolate flex items-center justify-center overflow-hidden border-b bg-[url(../images/home.webp)] bg-cover bg-center py-12 bg-blend-luminosity before:absolute before:inset-0 before:-z-10 before:bg-black/60 lg:py-16">
         <div className="mx-auto w-full max-w-(--breakpoint-xl) px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
           <div className="relative z-10 mx-auto max-w-4xl text-center">
             <Badge
-              className="border-border rounded-full py-1"
+              className="bg-background/90 text-primary rounded-full border-transparent py-1"
               variant="secondary"
             >
               <BadgeCheck data-icon="inline-start" />
               Official Portal
             </Badge>
 
-            <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-medium tracking-tight sm:text-[2.75rem] md:text-6xl/[1.2]">
+            <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-medium tracking-tight text-white sm:text-[2.75rem] md:text-6xl/[1.2]">
               Research and Community Service
             </h1>
 
-            <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-xl md:text-2xl/normal">
+            <p className="mx-auto mt-6 max-w-2xl text-xl text-white/80 md:text-2xl/normal">
               Advancing knowledge and serving communities through research and
               collaboration.
             </p>
@@ -92,7 +90,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-background border-b py-12 lg:py-16">
+      <section className="bg-muted/40 border-b py-12 lg:py-16">
         <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-start gap-12 px-4 py-10 sm:px-6 lg:flex-row lg:px-8 lg:py-16">
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex flex-col items-center justify-between gap-4">
@@ -109,7 +107,7 @@ export default function HomePage() {
               {statistics.map((statistic) => (
                 <div
                   key={statistic.label}
-                  className="bg-muted/30 min-w-0 rounded-xl border p-6"
+                  className="bg-card min-w-0 rounded-2xl border p-6"
                 >
                   <NumberTicker
                     value={statistic.value}
@@ -129,7 +127,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-muted/30 border-b py-12 lg:py-16">
+      <section className="bg-muted/40 border-b py-12 lg:py-16">
         <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-start gap-12 px-4 py-10 sm:px-6 lg:flex-row lg:px-8 lg:py-16">
           <div className="flex w-full min-w-0 flex-1 flex-col gap-12">
             <div className="m-0 block h-auto w-full p-0">

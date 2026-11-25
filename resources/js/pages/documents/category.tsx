@@ -74,12 +74,13 @@ export default function DocumentCategoryPage() {
         ))}
       </Head>
 
-      <section className="bg-muted border-b py-12 lg:py-16">
-        <div className="mx-auto max-w-(--breakpoint-xl) px-4 sm:px-6 lg:px-8">
+      <section className="bg-primary relative isolate overflow-hidden border-b bg-[url(../images/documents.webp)] bg-cover bg-center py-12 bg-blend-luminosity before:absolute before:inset-0 before:-z-10 before:bg-black/60 lg:py-16">
+        <div className="relative mx-auto max-w-(--breakpoint-xl) px-4 sm:px-6 lg:px-8">
           <Breadcrumb className="mb-6">
-            <BreadcrumbList>
+            <BreadcrumbList className="text-white/75">
               <BreadcrumbItem>
                 <BreadcrumbLink
+                  className="hover:text-white"
                   render={
                     <Link href="/" className="relative">
                       Home
@@ -90,6 +91,7 @@ export default function DocumentCategoryPage() {
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink
+                  className="hover:text-white"
                   render={
                     <Link href={documentIndex()} className="relative">
                       Document
@@ -99,32 +101,34 @@ export default function DocumentCategoryPage() {
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage>{category.name}</BreadcrumbPage>
+                <BreadcrumbPage className="text-white">
+                  {category.name}
+                </BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
 
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-muted-foreground mb-2 block text-sm font-medium tracking-wide uppercase">
+            <span className="mb-2 block text-sm font-medium tracking-wide text-white/80 uppercase">
               Category
             </span>
 
-            <h1 className="mb-4 text-4xl font-bold tracking-tight">
+            <h1 className="mb-4 text-4xl font-medium tracking-tight text-white">
               {category.name}
             </h1>
 
-            <p className="text-muted-foreground mt-0 text-lg">
+            <p className="mt-0 text-xl text-white/80 md:text-2xl">
               {category.description}
             </p>
 
-            <p className="text-muted-foreground mt-4 text-sm">
+            <p className="mt-4 text-sm text-white/80">
               {documents.meta.total} documents
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-background py-12 lg:py-16">
+      <section className="bg-muted/40 py-12 lg:py-16">
         <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-start gap-12 px-4 py-10 sm:px-6 lg:flex-row lg:px-8 lg:py-16">
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex items-center justify-between gap-4">

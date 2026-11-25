@@ -5,7 +5,7 @@
 @source '../../../../vendor/hugomyb/filament-media-action/resources/views/**/*.blade.php';
 
 @layer base {
-    .fpb-root {
-        @apply p-0!;
-    }
+  .fpb-root {
+    @apply p-0!;
+  }
 }

@@ -65,19 +65,21 @@ export default function ContactPage() {
         ))}
       </Head>
 
-      <section className="bg-muted border-b py-12 lg:py-16">
-        <div className="mx-auto max-w-(--breakpoint-xl) px-4 sm:px-6 lg:px-8">
+      <section className="bg-primary relative isolate overflow-hidden border-b bg-[url(../images/contact.webp)] bg-cover bg-center py-12 bg-blend-luminosity before:absolute before:inset-0 before:-z-10 before:bg-black/60 lg:py-16">
+        <div className="relative mx-auto max-w-(--breakpoint-xl) px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mb-4 text-4xl font-bold tracking-tight">Contact</h2>
+            <h2 className="mb-4 text-4xl font-medium tracking-tight text-white">
+              Contact
+            </h2>
 
-            <p className="text-muted-foreground mt-0 text-lg">
+            <p className="mt-0 text-xl text-white/80 md:text-2xl">
               Our friendly team is always here to chat
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-background py-12 lg:py-16">
+      <section className="bg-muted/40 py-12 lg:py-16">
         <div className="mx-auto flex max-w-(--breakpoint-lg) flex-col items-start gap-12 px-4 py-10 sm:px-6 lg:flex-row lg:px-8 lg:py-16">
           <div className="m-0 block h-auto w-full p-0">
             <div className="mt-0 grid auto-rows-fr gap-8 md:grid-cols-3 lg:grid-cols-3">
@@ -149,7 +151,7 @@ function MapInfoLocation({ general }: { general: GeneralSettings }) {
                 </CardHeader>
 
                 <CardContent className="flex flex-col p-2">
-                  <h3 className="mt-0 text-sm text-xl font-medium tracking-[-0.02em]">
+                  <h3 className="mt-0 text-base font-medium tracking-[-0.02em]">
                     {general.site_name}
                   </h3>
 
@@ -179,7 +181,7 @@ function MapInfoLocation({ general }: { general: GeneralSettings }) {
 
 function ContactInfoItem({ item }: { item: ContactInfo }) {
   return (
-    <div className="bg-muted/30 flex size-full flex-row items-center gap-4 rounded-xl border p-6 text-left md:flex-col md:text-center">
+    <div className="bg-card flex size-full flex-row items-center gap-4 rounded-2xl border p-6 text-left md:flex-col md:text-center">
       <div className="border-border/30 bg-primary/5 text-primary dark:bg-primary/10 flex h-12 w-12 items-center justify-center rounded-full border shadow-xl/2">
         <item.icon />
       </div>

@@ -143,13 +143,13 @@ export default function MainLayout({
           <div className="mx-auto block h-auto w-full p-0">{children}</div>
         </main>
 
-        <footer className="bg-muted m-0 block h-auto w-auto shrink-0 border-t p-0">
+        <footer className="from-primary/30 to-primary/30 m-0 block h-auto w-auto shrink-0 bg-black bg-linear-to-r p-0 text-white">
           <div className="mx-auto grid max-w-(--breakpoint-xl) grid-cols-2 gap-x-8 gap-y-10 px-4 py-12 sm:grid-cols-3 sm:px-6 md:grid-cols-4 lg:grid-cols-5 lg:px-8 xl:grid-cols-6">
             <div className="col-span-full xl:col-span-2">
               <Logo general={general} />
 
               <div
-                className="prose prose-sm dark:prose-invert prose-a:text-brand prose-img:rounded-lg mt-4 max-w-none"
+                className="prose prose-sm prose-invert prose-p:text-white/80 prose-headings:text-white prose-strong:text-white prose-a:text-white prose-img:rounded-lg mt-4 max-w-none"
                 dangerouslySetInnerHTML={{ __html: footerPage }}
               />
             </div>
@@ -159,11 +159,11 @@ export default function MainLayout({
             ))}
           </div>
 
-          <Separator orientation="horizontal" />
+          <Separator orientation="horizontal" className="bg-white/15" />
 
           <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col-reverse items-center justify-between gap-x-2 gap-y-5 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
-            <span className="text-muted-foreground">
-              &copy; {new Date().getFullYear()} Shadcn UI Blocks. All rights
+            <span className="text-white/80">
+              &copy; {new Date().getFullYear()} {general.site_name}. All rights
               reserved.
             </span>
 
@@ -181,7 +181,11 @@ function HeaderMenuItem({ item }: { item: MenuItem }) {
       <NavigationMenuItem>
         {item.url ? (
           <NavigationMenuLink
-            className={cn(navigationMenuTriggerStyle(), item.classes)}
+            className={cn(
+              navigationMenuTriggerStyle(),
+              'data-active:bg-primary/10 data-active:text-primary data-active:hover:bg-primary/15 data-active:focus:bg-primary/15',
+              item.classes,
+            )}
             target={item.target}
             rel={item.rel}
             active={item.active}
@@ -210,7 +214,8 @@ function HeaderMenuItem({ item }: { item: MenuItem }) {
     <NavigationMenuItem>
       <NavigationMenuTrigger
         className={cn({
-          'bg-muted/50 hover:bg-muted focus:bg-muted': item.active,
+          'bg-primary/10 text-primary hover:bg-primary/15 focus:bg-primary/15':
+            item.active,
         })}
       >
         {item.title}
@@ -234,7 +239,10 @@ function HeaderSubMenuItem({ item }: { item: MenuItem }) {
   if (item.children.length === 0) {
     return item.url ? (
       <NavigationMenuLink
-        className={item.classes}
+        className={cn(
+          'data-active:bg-primary/10 data-active:text-primary data-active:hover:bg-primary/15 data-active:focus:bg-primary/15',
+          item.classes,
+        )}
         target={item.target}
         rel={item.rel}
         active={item.active}
@@ -259,7 +267,10 @@ function HeaderSubMenuItem({ item }: { item: MenuItem }) {
             className={cn(
               navigationMenuTriggerStyle(),
               'group h-auto w-full justify-between text-start font-normal',
-              { 'bg-muted/50 hover:bg-muted focus:bg-muted': item.active },
+              {
+                'bg-primary/10 text-primary hover:bg-primary/15 focus:bg-primary/15':
+                  item.active,
+              },
             )}
           >
             {item.title}
@@ -299,7 +310,10 @@ function HeaderAccordionItem({ item }: { item: MenuItem }) {
           navigationMenuTriggerStyle(),
           item.classes,
           'w-full flex-row items-center justify-start gap-2 no-underline hover:no-underline',
-          { 'bg-muted/50 hover:bg-muted focus:bg-muted': item.active },
+          {
+            'bg-primary/10 text-primary hover:bg-primary/15 focus:bg-primary/15':
+              item.active,
+          },
         )}
         target={item.target}
         rel={item.rel}
@@ -327,7 +341,10 @@ function HeaderAccordionItem({ item }: { item: MenuItem }) {
           className={cn(
             navigationMenuTriggerStyle(),
             'w-full flex-row items-center justify-start gap-2 no-underline hover:no-underline',
-            { 'bg-muted/50 hover:bg-muted focus:bg-muted': item.active },
+            {
+              'bg-primary/10 text-primary hover:bg-primary/15 focus:bg-primary/15':
+                item.active,
+            },
           )}
         >
           {item.title}
@@ -367,15 +384,12 @@ function FooterMenuLink({ item }: { item: MenuItem }) {
           href={item.url}
           target={item.target}
           rel={item.rel}
-          className={cn(
-            'text-muted-foreground hover:text-foreground',
-            item.classes,
-          )}
+          className={cn('text-white/80 hover:text-white', item.classes)}
         >
           {item.title}
         </Link>
       ) : (
-        <span className="text-foreground font-medium">{item.title}</span>
+        <span className="font-medium text-white">{item.title}</span>
       )}
 
       {item.children.length > 0 && (
@@ -457,12 +471,17 @@ function SocialLinks({ socialLinks }: { socialLinks: SocialLinksSettings }) {
   ] as const;
 
   return (
-    <div className="text-muted-foreground flex items-center gap-5">
+    <div className="flex items-center gap-5 text-white/80">
       {socialIcons.map(({ key, Icon }) => {
         const url = socialLinks[key];
 
         return url ? (
-          <Link href={url} target="_blank" key={key}>
+          <Link
+            href={url}
+            target="_blank"
+            key={key}
+            className="transition-colors hover:text-white"
+          >
             <Icon className="h-5 w-5" />
           </Link>
         ) : null;

@@ -140,10 +140,11 @@ export default function GalleryPhotoShowPage({
 
           <div className="mx-auto max-w-3xl">
             <header className="w-full text-center">
-              <div className="items-ceneter mb-4 flex flex-wrap justify-center gap-2">
+              <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
                 {gallery.categories.map((category) => (
                   <Badge
                     key={category.id}
+                    className="bg-primary/10 text-primary [a]:hover:bg-primary/20"
                     render={
                       <Link
                         href={galleryCategory(category.slug)}
@@ -203,7 +204,7 @@ export default function GalleryPhotoShowPage({
 
             <div className="mt-12 flex flex-col gap-6">
               <div
-                className="prose prose-lg dark:prose-invert prose-a:text-brand prose-img:rounded-lg max-w-none"
+                className="prose prose-lg dark:prose-invert prose-a:text-primary prose-img:rounded-lg max-w-none"
                 dangerouslySetInnerHTML={{ __html: content }}
               />
             </div>
@@ -219,7 +220,7 @@ export default function GalleryPhotoShowPage({
         </div>
       </article>
 
-      <section className="bg-background py-12 lg:py-16">
+      <section className="bg-muted/40 py-12 lg:py-16">
         <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-start gap-12 px-4 py-10 sm:px-6 lg:flex-row lg:px-8 lg:py-16">
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex items-center justify-between gap-4">

@@ -1,5 +1,6 @@
 import { createInertiaApp } from '@inertiajs/react';
 import { ThemeProvider } from '@/components/theme-provider';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import MainLayout from '@/layouts/main';
 import { MediaContextProvider } from '@/lib/media';
 
@@ -25,7 +26,9 @@ void createInertiaApp({
         enableSystem
         disableTransitionOnChange
       >
-        <MediaContextProvider>{app}</MediaContextProvider>
+        <TooltipProvider>
+          <MediaContextProvider>{app}</MediaContextProvider>
+        </TooltipProvider>
       </ThemeProvider>
     );
   },

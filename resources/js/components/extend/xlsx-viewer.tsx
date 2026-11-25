@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 import {
+  useXlsxPivotTableEditor,
   useXlsxViewer,
   useXlsxViewerController,
   useXlsxViewerThumbnails,
@@ -24,8 +25,6 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -55,6 +54,14 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import {
+  renderWorkbookChartLoading,
+  renderWorkbookContextMenu,
+  renderWorkbookFormControl,
+  renderWorkbookImageSelection,
+} from '@/components/extend/xlsx-controls';
+import { WorkbookPivotControls } from '@/components/extend/xlsx-pivot-controls';
+import { WorkbookPivotHeaderMenu } from '@/components/extend/xlsx-pivot-header';
+import {
   Ellipsis,
   Moon,
   Download,
@@ -67,6 +74,17 @@ import {
   LoaderCircle,
 } from 'lucide-react';
 
+export const XLSX_CONTEXT_MENU_CLASS_NAME = '[&>div[role=alert]]:hidden';
+export const xlsxContextMenuStyle = {
+  background: 'transparent',
+  border: 'none',
+  boxShadow: 'none',
+  padding: 0,
+  minWidth: 0,
+} satisfies NonNullable<
+  React.ComponentProps<typeof XlsxViewer>['contextMenuStyle']
+>;
+export const renderXlsxContextMenu = renderWorkbookContextMenu;
 const XLSX_LOADING_INDICATOR_DELAY_MS = 300;
 const XLSX_DROPDOWN_Z_INDEX_CLASS = 'z-40';
 const XLSX_SEARCH_BATCH_ROW_COUNT = 500;
@@ -523,24 +541,24 @@ export function WorkbookTableHeaderMenu({
         align="end"
         className={cn('w-40', XLSX_DROPDOWN_Z_INDEX_CLASS)}
       >
-        <DropdownMenuRadioGroup
-          value={direction ?? ''}
-          onValueChange={(value) => {
-            if (value === 'ascending') {
-              sortAscending();
-            } else {
-              sortDescending();
-            }
+        <DropdownMenuCheckboxItem
+          checked={direction === 'ascending'}
+          onCheckedChange={() => {
+            sortAscending();
             setOpen(false);
           }}
         >
-          <DropdownMenuRadioItem value="ascending">
-            Sort ascending
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="descending">
-            Sort descending
-          </DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
+          Sort ascending
+        </DropdownMenuCheckboxItem>
+        <DropdownMenuCheckboxItem
+          checked={direction === 'descending'}
+          onCheckedChange={() => {
+            sortDescending();
+            setOpen(false);
+          }}
+        >
+          Sort descending
+        </DropdownMenuCheckboxItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -1205,6 +1223,7 @@ export function XlsxWorkbookSurface({
   workbookIdentity: string;
 }) {
   const { error } = useXlsxViewer();
+  const pivotEditor = useXlsxPivotTableEditor();
   const viewportRef = React.useRef<HTMLDivElement | null>(null);
   const renderSearchableScroller = React.useCallback(
     ({ children, viewportProps }: XlsxScrollerRenderProps) => (
@@ -1244,7 +1263,7 @@ export function XlsxWorkbookSurface({
           <XlsxViewer
             experimentalCanvas
             allowResizeInReadOnly
-            className="h-full min-h-0 min-w-0"
+            className="[&_[data-xlsx-pivot-toggle]]:border-border! [&_[data-xlsx-pivot-toggle]]:bg-background! [&_[data-xlsx-pivot-toggle]]:text-foreground! h-full min-h-0 min-w-0 [&_[data-xlsx-pivot-toggle]]:rounded-sm!"
             height="100%"
             isDark={isDark}
             readOnly
@@ -1269,7 +1288,21 @@ export function XlsxWorkbookSurface({
                 {error?.message ?? 'Unable to display workbook.'}
               </div>
             }
+            contextMenuClassName={XLSX_CONTEXT_MENU_CLASS_NAME}
+            contextMenuStyle={xlsxContextMenuStyle}
+            renderContextMenu={renderXlsxContextMenu}
             renderTableHeaderMenu={renderTableHeaderMenu}
+            showPivotTableControls
+            pivotTableEditor={pivotEditor}
+            renderPivotTableControls={({ editor }) => (
+              <WorkbookPivotControls editor={editor} />
+            )}
+            renderPivotTableHeaderMenu={(props) => (
+              <WorkbookPivotHeaderMenu {...props} />
+            )}
+            renderChartLoading={renderWorkbookChartLoading}
+            renderFormControl={renderWorkbookFormControl}
+            renderImageSelection={renderWorkbookImageSelection}
           />
         </div>
         <WorkbookSheetTabs workbookIdentity={workbookIdentity} />
@@ -1574,7 +1607,8 @@ function XlsxWorkbookLoadedViewer({
         fileName,
         maxFileSizeBytes: XLSX_MAX_FILE_SIZE_BYTES,
         readOnly: true,
-        useWorker: true,
+        // Read-only worker mode omits the workbook needed for table sorting.
+        useWorker: false,
       }),
       [fileName, workbookBuffer],
     ),

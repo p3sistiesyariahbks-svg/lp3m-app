@@ -82,19 +82,21 @@ export default function GalleryVideoListPage() {
         ))}
       </Head>
 
-      <section className="bg-muted border-b py-12 lg:py-16">
-        <div className="mx-auto max-w-(--breakpoint-xl) px-4 sm:px-6 lg:px-8">
+      <section className="bg-primary relative isolate overflow-hidden border-b bg-[url(../images/videos.webp)] bg-cover bg-center py-12 bg-blend-luminosity before:absolute before:inset-0 before:-z-10 before:bg-black/60 lg:py-16">
+        <div className="relative mx-auto max-w-(--breakpoint-xl) px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="mb-4 text-4xl font-bold tracking-tight">Videos</h1>
+            <h1 className="mb-4 text-4xl font-medium tracking-tight text-white">
+              Videos
+            </h1>
 
-            <p className="text-muted-foreground mt-0 text-lg">
+            <p className="mt-0 text-xl text-white/80 md:text-2xl">
               Documentation of research and community service activities
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-background py-12 lg:py-16">
+      <section className="bg-muted/40 py-12 lg:py-16">
         <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col items-start gap-12 px-4 py-10 sm:px-6 lg:flex-row lg:px-8 lg:py-16">
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex items-center justify-between gap-4">
@@ -188,7 +190,7 @@ export default function GalleryVideoListPage() {
 
 export function GalleryCard({ gallery }: { gallery: Gallery }) {
   return (
-    <Card className="gap-0 overflow-hidden rounded-lg py-0 shadow-none transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+    <Card className="gap-0 overflow-hidden rounded-xl py-0 shadow-none transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <CardHeader className="relative p-0">
         <Link href={galleryShow(gallery.slug)} className="relative">
           <AspectRatio
@@ -219,6 +221,7 @@ export function GalleryCard({ gallery }: { gallery: Gallery }) {
           {gallery.categories.map((category) => (
             <Badge
               key={category.id}
+              className="bg-primary/10 text-primary [a]:hover:bg-primary/20"
               render={
                 <Link
                   href={galleryCategory(category.slug)}
@@ -282,9 +285,8 @@ export function CategoryItem({ category }: { category: Category }) {
         variant="default"
         size="xs"
         className={cn({
-          'bg-muted/50 hover:bg-muted focus:bg-muted': url.startsWith(
-            galleryCategory(category.slug).url,
-          ),
+          'bg-primary/10 text-primary hover:bg-primary/15 focus:bg-primary/15':
+            url.startsWith(galleryCategory(category.slug).url),
         })}
         render={
           <Link href={galleryCategory(category.slug)} preserveScroll>
