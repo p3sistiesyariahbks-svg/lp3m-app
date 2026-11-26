@@ -6,13 +6,20 @@ use App\Enums\SiteLanguage;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Settings\GeneralSettings;
 use BackedEnum;
+use EduardoRibeiroDev\FilamentLeaflet\Enums\GeoSearchProvider;
+use EduardoRibeiroDev\FilamentLeaflet\Enums\TileLayer;
+use EduardoRibeiroDev\FilamentLeaflet\Fields\GeoSearchInput;
+use EduardoRibeiroDev\FilamentLeaflet\Fields\MapPicker;
+use EduardoRibeiroDev\FilamentLeaflet\ValueObjects\GeoSearchResult;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Icons\Heroicon;
@@ -45,33 +52,6 @@ class ManageGeneral extends SettingsPage
                                 ->maxLength(100)
                                 ->label('Site Name')
                                 ->helperText('Displayed in browser title and emails'),
-                            TextInput::make('company_office')
-                                ->nullable()
-                                ->string()
-                                ->minLength(3)
-                                ->maxLength(255)
-                                ->label('Company Office'),
-                            Grid::make()
-                                ->schema([
-                                    TextInput::make('latitude')
-                                        ->required()
-                                        ->numeric()
-                                        ->minValue(-90)
-                                        ->maxValue(90)
-                                        ->requiredWith('longitude')
-                                        ->label('Latitude')
-                                        ->placeholder('-6.208800')
-                                        ->helperText('Decimal degrees, from -90 to 90.'),
-                                    TextInput::make('longitude')
-                                        ->required()
-                                        ->numeric()
-                                        ->minValue(-180)
-                                        ->maxValue(180)
-                                        ->requiredWith('latitude')
-                                        ->label('Longitude')
-                                        ->placeholder('106.845600')
-                                        ->helperText('Decimal degrees, from -180 to 180.'),
-                                ]),
                             Grid::make()
                                 ->schema([
                                     TextInput::make('support_email')
@@ -98,6 +78,60 @@ class ManageGeneral extends SettingsPage
                                 ->resizableImages()
                                 ->helperText('Use the toolbar to format text, add headings, lists, links, and images.'),
                         ]),
+                    Section::make('Address')
+                        ->schema([
+                            GeoSearchInput::make('location_search')
+                                ->label('Search Location')
+                                ->provider(GeoSearchProvider::Nominatim)
+                                ->limit(10)
+                                ->withAddressDetails()
+                                ->language('id')
+                                ->cacheResults(0)
+                                ->minSearchLength(3)
+                                ->textMode(false)
+                                ->dehydrated(false)
+                                ->live()
+                                ->afterStateUpdated(function (Set $set, GeoSearchResult $state): void {
+                                    $set('coordinates', $state->coordinate);
+                                    $set('latitude', $state->coordinate->lat);
+                                    $set('longitude', $state->coordinate->lng);
+                                    $set('company_office', $state->displayName);
+                                }),
+                            MapPicker::make('coordinates')
+                                ->label('Map')
+                                ->height(300)
+                                ->zoom(13)
+                                ->autoCenter()
+                                ->tileLayersUrl(TileLayer::OpenStreetMap)
+                                ->static(false)
+                                ->followMarker()
+                                ->dehydrated(false),
+                            Grid::make(2)
+                                ->schema([
+                                    TextInput::make('latitude')
+                                        ->required()
+                                        ->numeric()
+                                        ->minValue(-90)
+                                        ->maxValue(90)
+                                        ->label('Latitude')
+                                        ->readOnly(),
+                                    TextInput::make('longitude')
+                                        ->required()
+                                        ->numeric()
+                                        ->minValue(-180)
+                                        ->maxValue(180)
+                                        ->label('Longitude')
+                                        ->readOnly(),
+                                ]),
+                            Textarea::make('company_office')
+                                ->nullable()
+                                ->string()
+                                ->minLength(3)
+                                ->maxLength(255)
+                                ->label('Company Office')
+                                ->autosize(),
+                        ])
+                        ->collapsed(),
                     Section::make('Visual Assets')
                         ->schema([
                             Grid::make()

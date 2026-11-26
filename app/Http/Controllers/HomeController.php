@@ -88,8 +88,8 @@ class HomeController extends Controller
             'announcements' => $announcements,
             'partners' => $partners,
         ])->withSeo(new SEOData(
-            title: $seo->homepage_title ?: 'Home',
-            description: 'Advancing knowledge and serving communities through research and collaboration.',
+            title: $seo->homepage_title ?: __('portal.home.title'),
+            description: __('portal.home.description'),
         ));
     }
 }

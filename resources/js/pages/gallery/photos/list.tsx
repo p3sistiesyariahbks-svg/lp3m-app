@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useSnapCarousel } from 'react-snap-carousel';
 import { cn } from 'cn';
 import { Head, Link, InfiniteScroll, router, usePage } from '@inertiajs/react';
+import { useLaravelReactI18n } from 'laravel-react-i18n';
 import {
   CalendarIcon,
   DotIcon,
@@ -41,15 +42,18 @@ import type { Gallery, PageProps } from '@/types/gallery';
 import type { Category } from '@/types/category';
 
 export const sorts = [
-  { label: 'Latest', value: 'latest' },
-  { label: 'Oldest', value: 'oldest' },
-  { label: 'Title (A-Z)', value: 'title_asc' },
-  { label: 'Title (Z-A)', value: 'title_desc' },
-  { label: 'Most Viewed', value: 'popular' },
+  { label: 'portal.sort.latest', value: 'latest' },
+  { label: 'portal.sort.oldest', value: 'oldest' },
+  { label: 'portal.sort.title_asc', value: 'title_asc' },
+  { label: 'portal.sort.title_desc', value: 'title_desc' },
+  { label: 'portal.sort.popular', value: 'popular' },
 ] as const;
 
 export default function GalleryPhotoListPage() {
   const { seo, galleries, categories, filters } = usePage<PageProps>().props;
+  const { t } = useLaravelReactI18n();
+
+  const sortItems = sorts.map((sort) => ({ ...sort, label: t(sort.label) }));
 
   function handleSortBy(value: string | null) {
     router.get(
@@ -87,11 +91,11 @@ export default function GalleryPhotoListPage() {
         <div className="relative mx-auto max-w-(--breakpoint-xl) px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="mb-4 text-4xl font-medium tracking-tight text-white">
-              Photos
+              {t('portal.photos.title')}
             </h1>
 
             <p className="mt-0 text-xl text-white/80 md:text-2xl">
-              Documentation of research and community service activities
+              {t('portal.photos.description')}
             </p>
           </div>
         </div>
@@ -102,22 +106,22 @@ export default function GalleryPhotoListPage() {
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex items-center justify-between gap-4">
               <h2 className="truncate text-[1.5rem] font-semibold tracking-tight">
-                Photos
+                {t('portal.photos.title')}
               </h2>
 
               {galleries.data.length > 0 && (
                 <Select
-                  items={sorts}
+                  items={sortItems}
                   value={filters.sort_by || sorts[0].value}
                   onValueChange={handleSortBy}
                 >
                   <SelectTrigger className="w-full max-w-[180px]">
-                    <SelectValue placeholder="Sort by" />
+                    <SelectValue placeholder={t('portal.common.sort_by')} />
                   </SelectTrigger>
                   <SelectContent alignItemWithTrigger={false}>
                     <SelectGroup>
-                      <SelectLabel>Sort By</SelectLabel>
-                      {sorts.map((sort) => (
+                      <SelectLabel>{t('portal.common.sort_by')}</SelectLabel>
+                      {sortItems.map((sort) => (
                         <SelectItem key={sort.value} value={sort.value}>
                           {sort.label}
                         </SelectItem>
@@ -145,7 +149,7 @@ export default function GalleryPhotoListPage() {
                         disabled={loading}
                       >
                         {loading && <Spinner data-icon="inline-start" />}
-                        Load more photos
+                        {t('portal.photos.load_more')}
                       </Button>
                     </div>
                   )
@@ -167,7 +171,7 @@ export default function GalleryPhotoListPage() {
               <Card className="gap-4 p-6">
                 <CardHeader className="p-0">
                   <CardTitle className="text-xl font-medium tracking-tight">
-                    Categories
+                    {t('portal.common.categories')}
                   </CardTitle>
                 </CardHeader>
 
@@ -304,15 +308,17 @@ export function GalleryCard({ gallery }: { gallery: Gallery }) {
 }
 
 export function GalleryEmptyState() {
+  const { t } = useLaravelReactI18n();
+
   return (
     <Empty className="mt-4 border border-solid">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <ImagesIcon />
         </EmptyMedia>
-        <EmptyTitle>No photos found</EmptyTitle>
+        <EmptyTitle>{t('portal.photos.empty_title')}</EmptyTitle>
         <EmptyDescription>
-          There are no photos to show here yet.
+          {t('portal.photos.empty_description')}
         </EmptyDescription>
       </EmptyHeader>
     </Empty>

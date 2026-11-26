@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from 'cn';
 import { Head, Link } from '@inertiajs/react';
+import { useLaravelReactI18n } from 'laravel-react-i18n';
 import {
   CalendarIcon,
   CopyIcon,
@@ -57,6 +58,8 @@ export default function AnnouncementsShowPage({
   seo: SEO;
   announcement: Announcement;
 }) {
+  const { t } = useLaravelReactI18n();
+
   const content = DOMPurify.sanitize(announcement.content);
 
   return (
@@ -84,7 +87,7 @@ export default function AnnouncementsShowPage({
                 <BreadcrumbLink
                   render={
                     <Link href="/" className="relative">
-                      Home
+                      {t('portal.common.home')}
                     </Link>
                   }
                 />
@@ -125,7 +128,7 @@ export default function AnnouncementsShowPage({
 
             <div className="mt-8 border-t pt-6">
               <p className="text-foreground mb-4 text-sm font-medium">
-                Share this announcement:
+                {t('portal.announcements.share')}
               </p>
 
               <ShareButtons announcement={announcement} />
@@ -139,6 +142,7 @@ export default function AnnouncementsShowPage({
 
 function ShareButtons({ announcement }: { announcement: Announcement }) {
   const clipboard = useClipboard({ timeout: 500 });
+  const { t } = useLaravelReactI18n();
 
   const shareButtons = [
     {
@@ -219,10 +223,10 @@ function ShareButtons({ announcement }: { announcement: Announcement }) {
         onClick={() => clipboard.copy(announcementShow.url(announcement.slug))}
       >
         {clipboard.copied ? (
-          'Copied!'
+          t('portal.common.link_copied')
         ) : (
           <React.Fragment>
-            <CopyIcon data-icon="inline-start" /> Copy Link
+            <CopyIcon data-icon="inline-start" /> {t('portal.common.copy_link')}
           </React.Fragment>
         )}
       </Button>
@@ -231,15 +235,17 @@ function ShareButtons({ announcement }: { announcement: Announcement }) {
 }
 
 export function AnnouncementEmptyState() {
+  const { t } = useLaravelReactI18n();
+
   return (
     <Empty className="mt-0 border border-solid">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <MegaphoneIcon />
         </EmptyMedia>
-        <EmptyTitle>No announcements found</EmptyTitle>
+        <EmptyTitle>{t('portal.announcements.empty_title')}</EmptyTitle>
         <EmptyDescription>
-          There are no announcements to show here yet.
+          {t('portal.announcements.empty_description')}
         </EmptyDescription>
       </EmptyHeader>
     </Empty>

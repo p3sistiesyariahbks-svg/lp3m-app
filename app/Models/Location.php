@@ -66,8 +66,8 @@ class Location extends Model implements HasMedia, HasRichContent
         'name',
         'level',
         'content',
-        'lat',
-        'lng',
+        'latitude',
+        'longitude',
         'address',
         'is_active',
     ];
@@ -82,8 +82,8 @@ class Location extends Model implements HasMedia, HasRichContent
         return [
             'level' => RegionLevel::class,
             'content' => CleanHtml::class,
-            'lat' => 'float',
-            'lng' => 'float',
+            'latitude' => 'float',
+            'longitude' => 'float',
             'coordinates' => Coordinate::class,
             'is_active' => 'boolean',
         ];

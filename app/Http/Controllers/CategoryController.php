@@ -69,7 +69,7 @@ class CategoryController extends Controller
                 ->toResourceCollection(GalleryResource::class),
         });
 
-        $category = $category->toResource(CategoryResource::class);
+        $resource = $category->toResource(CategoryResource::class);
 
         $categories = Inertia::once(fn () => Taxonomy::query()
             ->type($type->value)
@@ -81,7 +81,7 @@ class CategoryController extends Controller
 
         return Inertia::render($component, [
             'items' => $items,
-            'category' => $category,
+            'category' => $resource,
             'categories' => $categories,
             'filters' => ['sort_by' => $sortBy],
         ])->withSeo(new SEOData(

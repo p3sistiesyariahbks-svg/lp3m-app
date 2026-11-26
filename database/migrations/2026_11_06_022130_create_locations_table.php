@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('name');
             $table->enum('level', RegionLevel::cases());
             $table->longText('content')->nullable();
-            $table->decimal('lat', 10, 7);
-            $table->decimal('lng', 10, 7);
+            $table->decimal('latitude', 10, 7);
+            $table->decimal('longitude', 10, 7);
             $table->text('address')->nullable();
             $table->boolean('is_active')->default(true);
             $table->userstampsUuid();

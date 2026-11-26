@@ -12,9 +12,9 @@ class GeneralSettings extends Settings
 
     public ?string $company_office = null;
 
-    public float $latitude = -6.2088;
+    public float $latitude = -2.5489;
 
-    public float $longitude = 106.8456;
+    public float $longitude = 118.0149;
 
     public ?string $support_email = null;
 

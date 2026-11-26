@@ -3,3 +3,7 @@ packages:
 
 publicHoistPattern:
   - '@inertiajs/core'
+
+overrides:
+  laravel-react-i18n>react: $react
+  laravel-react-i18n>react-dom: $react-dom

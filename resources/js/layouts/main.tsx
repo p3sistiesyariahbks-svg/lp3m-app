@@ -2,6 +2,7 @@ import * as React from 'react';
 import { cn } from 'cn';
 import { useTheme } from 'next-themes';
 import { Head, Link, usePage } from '@inertiajs/react';
+import { useLaravelReactI18n } from 'laravel-react-i18n';
 import { ChevronRightIcon, SunIcon, MoonIcon, MenuIcon } from 'lucide-react';
 import {
   SiFacebook,
@@ -62,6 +63,7 @@ export default function MainLayout({
     menu: { header, footer },
     settings: { general, socialLinks },
   } = usePage<PageProps>().props;
+  const { t } = useLaravelReactI18n();
 
   const footerPage = DOMPurify.sanitize(general.footer_page);
 
@@ -99,7 +101,7 @@ export default function MainLayout({
                       className={cn(buttonVariants(), 'w-auto')}
                       target="_blank"
                     >
-                      Sign In
+                      {t('portal.layout.sign_in')}
                     </Link>
                   </Media>
 
@@ -108,7 +110,9 @@ export default function MainLayout({
                       render={
                         <Button variant="outline" size="icon">
                           <MenuIcon className="h-[1.2rem] w-[1.2rem]" />
-                          <span className="sr-only">Open menu</span>
+                          <span className="sr-only">
+                            {t('portal.layout.open_menu')}
+                          </span>
                         </Button>
                       }
                     />
@@ -131,7 +135,7 @@ export default function MainLayout({
                     className={cn(buttonVariants({ size: 'lg' }), 'w-full')}
                     target="_blank"
                   >
-                    Sign In
+                    {t('portal.layout.sign_in')}
                   </Link>
                 </CollapsibleContent>
               </Media>
@@ -163,8 +167,10 @@ export default function MainLayout({
 
           <div className="mx-auto flex max-w-(--breakpoint-xl) flex-col-reverse items-center justify-between gap-x-2 gap-y-5 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
             <span className="text-white/80">
-              &copy; {new Date().getFullYear()} {general.site_name}. All rights
-              reserved.
+              {t('portal.layout.copyright', {
+                year: new Date().getFullYear(),
+                site: general.site_name,
+              })}
             </span>
 
             <SocialLinks socialLinks={socialLinks} />
@@ -433,6 +439,7 @@ function Logo({ general }: { general: GeneralSettings }) {
 
 function ModeToggle() {
   const { theme, setTheme } = useTheme();
+  const { t } = useLaravelReactI18n();
 
   return (
     <DropdownMenu>
@@ -441,17 +448,25 @@ function ModeToggle() {
           <Button variant="outline" size="icon">
             <SunIcon className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
             <MoonIcon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-            <span className="sr-only">Toggle theme</span>
+            <span className="sr-only">{t('portal.layout.theme.toggle')}</span>
           </Button>
         }
       />
       <DropdownMenuContent align="end">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Theme</DropdownMenuLabel>
+          <DropdownMenuLabel>
+            {t('portal.layout.theme.label')}
+          </DropdownMenuLabel>
           <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
-            <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="light">
+              {t('portal.layout.theme.light')}
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="dark">
+              {t('portal.layout.theme.dark')}
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="system">
+              {t('portal.layout.theme.system')}
+            </DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
       </DropdownMenuContent>

@@ -50,8 +50,8 @@ class DocumentController extends Controller
             'categories' => $categories,
             'filters' => ['sort_by' => $sortBy],
         ])->withSeo(new SEOData(
-            title: 'Documents',
-            description: 'Find reports, forms, and resources all in one place.',
+            title: __('portal.documents.title'),
+            description: __('portal.documents.description'),
         ));
     }
 
@@ -70,10 +70,10 @@ class DocumentController extends Controller
 
         views($document)->record();
 
-        $document = $document->toResource(DocumentResource::class);
+        $resource = $document->toResource(DocumentResource::class);
 
         return Inertia::render('documents/show', [
-            'document' => $document,
-        ])->withSeo($document->resource);
+            'document' => $resource,
+        ])->withSeo($document);
     }
 }

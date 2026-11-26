@@ -54,8 +54,8 @@ class GalleryPhotoController extends Controller
             'categories' => $categories,
             'filters' => ['sort_by' => $sortBy],
         ])->withSeo(new SEOData(
-            title: 'Photos',
-            description: 'Documentation of research and community service activities.',
+            title: __('portal.photos.title'),
+            description: __('portal.photos.description'),
         ));
     }
 
@@ -75,7 +75,7 @@ class GalleryPhotoController extends Controller
 
         views($gallery)->record();
 
-        $gallery = $gallery->toResource(GalleryResource::class);
+        $resource = $gallery->toResource(GalleryResource::class);
 
         $suggestions = Inertia::once(fn () => Gallery::query()
             ->with(['categories', 'views', 'photos.media'])
@@ -92,8 +92,8 @@ class GalleryPhotoController extends Controller
             ->as('gallery.photos.suggestions');
 
         return Inertia::render('gallery/photos/show', [
-            'gallery' => $gallery,
+            'gallery' => $resource,
             'suggestions' => $suggestions,
-        ])->withSeo($gallery->resource);
+        ])->withSeo($gallery);
     }
 }

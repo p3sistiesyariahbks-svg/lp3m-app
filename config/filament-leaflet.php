@@ -2,8 +2,8 @@
 
 return [
     'columns' => [
-        'latitude' => 'lat',
-        'longitude' => 'lng',
+        'latitude' => 'latitude',
+        'longitude' => 'longitude',
         'coords' => 'location',
         'radius' => 'radius',
         'title' => 'title',
@@ -13,5 +13,5 @@ return [
     ],
 
     'sync_record_attributes' => true,
-    'default_map_center' => [-14.235, -51.9253],
+    'default_map_center' => [-2.5489, 118.0149],
 ];

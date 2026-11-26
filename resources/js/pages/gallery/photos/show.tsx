@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from 'cn';
 import { Head, Link } from '@inertiajs/react';
+import { useLaravelReactI18n } from 'laravel-react-i18n';
 import {
   ArrowRightIcon,
   CalendarIcon,
@@ -69,6 +70,7 @@ export default function GalleryPhotoShowPage({
   suggestions: Gallery[];
 }) {
   const [container, setContainer] = React.useState<HTMLElement | null>(null);
+  const { t } = useLaravelReactI18n();
 
   const content = DOMPurify.sanitize(gallery.content);
   const [category] = gallery.categories;
@@ -103,7 +105,7 @@ export default function GalleryPhotoShowPage({
                 <BreadcrumbLink
                   render={
                     <Link href="/" className="relative">
-                      Home
+                      {t('portal.common.home')}
                     </Link>
                   }
                 />
@@ -113,7 +115,7 @@ export default function GalleryPhotoShowPage({
                 <BreadcrumbLink
                   render={
                     <Link href={galleryIndex()} className="relative">
-                      Photos
+                      {t('portal.photos.title')}
                     </Link>
                   }
                 />
@@ -211,7 +213,7 @@ export default function GalleryPhotoShowPage({
 
             <div className="mt-8 border-t pt-6">
               <p className="text-foreground mb-4 text-sm font-medium">
-                Share this photo:
+                {t('portal.photos.share')}
               </p>
 
               <ShareButtons gallery={gallery} />
@@ -225,7 +227,7 @@ export default function GalleryPhotoShowPage({
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex items-center justify-between gap-4">
               <h2 className="truncate text-[1.5rem] font-semibold tracking-tight">
-                Related Photos
+                {t('portal.photos.related')}
               </h2>
 
               <Link
@@ -235,7 +237,7 @@ export default function GalleryPhotoShowPage({
                   'w-auto',
                 )}
               >
-                View All
+                {t('portal.common.view_all')}
                 <ArrowRightIcon data-icon="inline-end" />
               </Link>
             </div>
@@ -254,6 +256,7 @@ export default function GalleryPhotoShowPage({
 
 function ShareButtons({ gallery }: { gallery: Gallery }) {
   const clipboard = useClipboard({ timeout: 500 });
+  const { t } = useLaravelReactI18n();
 
   const shareButtons = [
     {
@@ -334,10 +337,10 @@ function ShareButtons({ gallery }: { gallery: Gallery }) {
         onClick={() => clipboard.copy(galleryShow.url(gallery.slug))}
       >
         {clipboard.copied ? (
-          'Copied!'
+          t('portal.common.link_copied')
         ) : (
           <React.Fragment>
-            <CopyIcon data-icon="inline-start" /> Copy Link
+            <CopyIcon data-icon="inline-start" /> {t('portal.common.copy_link')}
           </React.Fragment>
         )}
       </Button>

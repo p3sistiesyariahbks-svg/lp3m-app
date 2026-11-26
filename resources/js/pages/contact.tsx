@@ -1,8 +1,8 @@
 import * as React from 'react';
-import { cn } from 'cn';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { ExternalLink, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { useLaravelReactI18n } from 'laravel-react-i18n';
+import { MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
+import { Card } from '@/components/ui/card';
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import {
   Map,
@@ -10,10 +10,7 @@ import {
   MapMarker,
   MarkerContent,
   MarkerLabel,
-  MarkerPopup,
-  MarkerTooltip,
 } from '@/components/ui/map';
-import { buttonVariants } from '@/components/ui/button';
 import type { ContactInfo, PageProps } from '@/types/contact';
 import type { GeneralSettings } from '@/types/settings';
 
@@ -26,23 +23,24 @@ export default function ContactPage() {
     seo,
     settings: { general },
   } = usePage<PageProps>().props;
+  const { t } = useLaravelReactI18n();
 
   const contactItems: ContactInfo[] = [
     {
       icon: MailIcon,
-      title: 'Email',
+      title: 'portal.contact.email',
       href: `mailto:${general.support_email}`,
       label: general.support_email,
     },
     {
       icon: MapPinIcon,
-      title: 'Office',
+      title: 'portal.contact.office',
       href: getGoogleMapsUrl(general.latitude, general.longitude),
       label: general.company_office,
     },
     {
       icon: PhoneIcon,
-      title: 'Phone',
+      title: 'portal.contact.phone',
       href: `tel:${general.support_phone}`,
       label: general.support_phone,
     },
@@ -69,11 +67,11 @@ export default function ContactPage() {
         <div className="relative mx-auto max-w-(--breakpoint-xl) px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="mb-4 text-4xl font-medium tracking-tight text-white">
-              Contact
+              {t('portal.contact.title')}
             </h2>
 
             <p className="mt-0 text-xl text-white/80 md:text-2xl">
-              Our friendly team is always here to chat
+              {t('portal.contact.description')}
             </p>
           </div>
         </div>
@@ -131,47 +129,6 @@ function MapInfoLocation({ general }: { general: GeneralSettings }) {
                 {general.site_name}
               </MarkerLabel>
             </MarkerContent>
-
-            <MarkerTooltip>Click me</MarkerTooltip>
-
-            <MarkerPopup className="w-56 p-0" closeButton>
-              <Card className="gap-0 overflow-hidden rounded-lg py-0 shadow-none">
-                <CardHeader className="relative p-0">
-                  <AspectRatio
-                    ratio={16 / 9}
-                    className="relative w-full overflow-hidden border-b"
-                  >
-                    <img
-                      className="bg-muted size-full object-cover"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=300&h=200&fit=crop"
-                      alt={general.site_name}
-                    />
-                  </AspectRatio>
-                </CardHeader>
-
-                <CardContent className="flex flex-col p-2">
-                  <h3 className="mt-0 text-base font-medium tracking-[-0.02em]">
-                    {general.site_name}
-                  </h3>
-
-                  <p className="text-muted-foreground mt-2 text-xs">
-                    {general.company_office}
-                  </p>
-
-                  <Link
-                    href={getGoogleMapsUrl(general.latitude, general.longitude)}
-                    className={cn(
-                      buttonVariants({ size: 'sm' }),
-                      'mt-4 w-full shadow-none',
-                    )}
-                    target="_blank"
-                  >
-                    Open Google Maps <ExternalLink data-icon="inline-end" />
-                  </Link>
-                </CardContent>
-              </Card>
-            </MarkerPopup>
           </MapMarker>
         </Map>
       </AspectRatio>
@@ -180,6 +137,8 @@ function MapInfoLocation({ general }: { general: GeneralSettings }) {
 }
 
 function ContactInfoItem({ item }: { item: ContactInfo }) {
+  const { t } = useLaravelReactI18n();
+
   return (
     <div className="bg-card flex size-full flex-row items-center gap-4 rounded-2xl border p-6 text-left md:flex-col md:text-center">
       <div className="border-border/30 bg-primary/5 text-primary dark:bg-primary/10 flex h-12 w-12 items-center justify-center rounded-full border shadow-xl/2">
@@ -187,7 +146,7 @@ function ContactInfoItem({ item }: { item: ContactInfo }) {
       </div>
 
       <div className="min-w-0 flex-1 space-y-2">
-        <h3 className="text-lg font-medium">{item.title}</h3>
+        <h3 className="text-lg font-medium">{t(item.title)}</h3>
 
         {item.label ? (
           <Link

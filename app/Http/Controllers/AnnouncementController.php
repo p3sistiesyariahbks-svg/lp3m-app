@@ -24,10 +24,10 @@ class AnnouncementController extends Controller
 
         views($announcement)->record();
 
-        $announcement = $announcement->toResource(AnnouncementResource::class);
+        $resource = $announcement->toResource(AnnouncementResource::class);
 
         return Inertia::render('announcements/show', [
-            'announcement' => $announcement,
-        ])->withSeo($announcement->resource);
+            'announcement' => $resource,
+        ])->withSeo($announcement);
     }
 }

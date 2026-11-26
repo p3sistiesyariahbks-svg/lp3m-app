@@ -54,8 +54,8 @@ class GalleryVideoController extends Controller
             'categories' => $categories,
             'filters' => ['sort_by' => $sortBy],
         ])->withSeo(new SEOData(
-            title: 'Videos',
-            description: 'Documentation of research and community service activities.',
+            title: __('portal.videos.title'),
+            description: __('portal.videos.description'),
         ));
     }
 
@@ -75,7 +75,7 @@ class GalleryVideoController extends Controller
 
         views($gallery)->record();
 
-        $gallery = $gallery->toResource(GalleryResource::class);
+        $resource = $gallery->toResource(GalleryResource::class);
 
         $suggestions = Inertia::once(fn () => Gallery::query()
             ->with(['categories', 'views', 'media', 'creator'])
@@ -92,8 +92,8 @@ class GalleryVideoController extends Controller
             ->as('gallery.videos.suggestions');
 
         return Inertia::render('gallery/videos/show', [
-            'gallery' => $gallery,
+            'gallery' => $resource,
             'suggestions' => $suggestions,
-        ])->withSeo($gallery->resource);
+        ])->withSeo($gallery);
     }
 }

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Head, Link, InfiniteScroll, router, usePage } from '@inertiajs/react';
+import { useLaravelReactI18n } from 'laravel-react-i18n';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -41,6 +42,9 @@ export default function GalleryPhotoCategoryPage() {
     categories,
     filters,
   } = usePage<PageProps<Gallery>>().props;
+  const { t, tChoice } = useLaravelReactI18n();
+
+  const sortItems = sorts.map((sort) => ({ ...sort, label: t(sort.label) }));
 
   function handleSortBy(value: string | null) {
     router.get(
@@ -83,7 +87,7 @@ export default function GalleryPhotoCategoryPage() {
                   className="hover:text-white"
                   render={
                     <Link href="/" className="relative">
-                      Home
+                      {t('portal.common.home')}
                     </Link>
                   }
                 />
@@ -94,7 +98,7 @@ export default function GalleryPhotoCategoryPage() {
                   className="hover:text-white"
                   render={
                     <Link href={galleryIndex()} className="relative">
-                      Photos
+                      {t('portal.photos.title')}
                     </Link>
                   }
                 />
@@ -110,7 +114,7 @@ export default function GalleryPhotoCategoryPage() {
 
           <div className="mx-auto max-w-3xl text-center">
             <span className="mb-2 block text-sm font-medium tracking-wide text-white/80 uppercase">
-              Category
+              {t('portal.common.category')}
             </span>
 
             <h1 className="mb-4 text-4xl font-medium tracking-tight text-white">
@@ -122,7 +126,7 @@ export default function GalleryPhotoCategoryPage() {
             </p>
 
             <p className="mt-4 text-sm text-white/80">
-              {galleries.meta.total} photos
+              {tChoice('portal.photos.count', galleries.meta.total)}
             </p>
           </div>
         </div>
@@ -133,22 +137,22 @@ export default function GalleryPhotoCategoryPage() {
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex items-center justify-between gap-4">
               <h2 className="truncate text-[1.5rem] font-semibold tracking-tight">
-                Photos
+                {t('portal.photos.title')}
               </h2>
 
               {galleries.data.length > 0 && (
                 <Select
-                  items={sorts}
+                  items={sortItems}
                   value={filters.sort_by || sorts[0].value}
                   onValueChange={handleSortBy}
                 >
                   <SelectTrigger className="w-full max-w-[180px]">
-                    <SelectValue placeholder="Sort by" />
+                    <SelectValue placeholder={t('portal.common.sort_by')} />
                   </SelectTrigger>
                   <SelectContent alignItemWithTrigger={false}>
                     <SelectGroup>
-                      <SelectLabel>Sort By</SelectLabel>
-                      {sorts.map((sort) => (
+                      <SelectLabel>{t('portal.common.sort_by')}</SelectLabel>
+                      {sortItems.map((sort) => (
                         <SelectItem key={sort.value} value={sort.value}>
                           {sort.label}
                         </SelectItem>
@@ -176,7 +180,7 @@ export default function GalleryPhotoCategoryPage() {
                         disabled={loading}
                       >
                         {loading && <Spinner data-icon="inline-start" />}
-                        Load more photos
+                        {t('portal.photos.load_more')}
                       </Button>
                     </div>
                   )
@@ -198,7 +202,7 @@ export default function GalleryPhotoCategoryPage() {
               <Card className="gap-4 p-6">
                 <CardHeader className="p-0">
                   <CardTitle className="text-xl font-medium tracking-tight">
-                    Categories
+                    {t('portal.common.categories')}
                   </CardTitle>
                 </CardHeader>
 

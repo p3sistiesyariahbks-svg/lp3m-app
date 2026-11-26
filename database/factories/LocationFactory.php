@@ -32,8 +32,8 @@ class LocationFactory extends Factory
                 )
                 ->bulletList()
                 ->toHtml(),
-            'lat' => fake()->latitude(),
-            'lng' => fake()->longitude(),
+            'latitude' => fake()->latitude(),
+            'longitude' => fake()->longitude(),
             'address' => fake()->address(),
             'is_active' => fake()->boolean(),
         ];

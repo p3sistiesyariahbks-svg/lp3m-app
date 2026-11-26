@@ -16,8 +16,8 @@ class ContactController extends Controller
     {
         return Inertia::render('contact', [])
             ->withSeo(new SEOData(
-                title: 'Contact',
-                description: 'Our friendly team is always here to chat.',
+                title: __('portal.contact.title'),
+                description: __('portal.contact.description'),
             ));
     }
 }

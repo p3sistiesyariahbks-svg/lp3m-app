@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from 'cn';
 import { Head, Link } from '@inertiajs/react';
+import { useLaravelReactI18n } from 'laravel-react-i18n';
 import {
   ArrowRightIcon,
   CalendarIcon,
@@ -60,6 +61,8 @@ export default function NewsShowPage({
   news: News;
   suggestions: News[];
 }) {
+  const { t } = useLaravelReactI18n();
+
   const content = DOMPurify.sanitize(news.content);
   const [category] = news.categories;
 
@@ -88,7 +91,7 @@ export default function NewsShowPage({
                 <BreadcrumbLink
                   render={
                     <Link href="/" className="relative">
-                      Home
+                      {t('portal.common.home')}
                     </Link>
                   }
                 />
@@ -98,7 +101,7 @@ export default function NewsShowPage({
                 <BreadcrumbLink
                   render={
                     <Link href={newsIndex()} className="relative">
-                      News
+                      {t('portal.news.title')}
                     </Link>
                   }
                 />
@@ -186,7 +189,7 @@ export default function NewsShowPage({
 
             <div className="mt-8 border-t pt-6">
               <p className="text-foreground mb-4 text-sm font-medium">
-                Share this news:
+                {t('portal.news.share')}
               </p>
 
               <ShareButtons news={news} />
@@ -200,7 +203,7 @@ export default function NewsShowPage({
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex items-center justify-between gap-4">
               <h2 className="truncate text-[1.5rem] font-semibold tracking-tight">
-                Related News
+                {t('portal.news.related')}
               </h2>
 
               <Link
@@ -210,7 +213,7 @@ export default function NewsShowPage({
                   'w-auto',
                 )}
               >
-                View All
+                {t('portal.common.view_all')}
                 <ArrowRightIcon data-icon="inline-end" />
               </Link>
             </div>
@@ -229,6 +232,7 @@ export default function NewsShowPage({
 
 function ShareButtons({ news }: { news: News }) {
   const clipboard = useClipboard({ timeout: 500 });
+  const { t } = useLaravelReactI18n();
 
   const shareButtons = [
     {
@@ -309,10 +313,10 @@ function ShareButtons({ news }: { news: News }) {
         onClick={() => clipboard.copy(newsShow.url(news.slug))}
       >
         {clipboard.copied ? (
-          'Copied!'
+          t('portal.common.link_copied')
         ) : (
           <React.Fragment>
-            <CopyIcon data-icon="inline-start" /> Copy Link
+            <CopyIcon data-icon="inline-start" /> {t('portal.common.copy_link')}
           </React.Fragment>
         )}
       </Button>

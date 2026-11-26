@@ -10,8 +10,8 @@ return new class extends SettingsMigration
         $this->migrator->add('general.site_name', 'Laravel');
         $this->migrator->add('general.company_office');
         $this->migrator->add('general.support_email');
-        $this->migrator->add('general.latitude', -6.2088);
-        $this->migrator->add('general.longitude', 106.8456);
+        $this->migrator->add('general.latitude', -2.5489);
+        $this->migrator->add('general.longitude', 118.0149);
         $this->migrator->add('general.support_phone');
         $this->migrator->add('general.footer_page');
         $this->migrator->add('general.site_logo');

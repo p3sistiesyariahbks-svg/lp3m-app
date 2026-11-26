@@ -73,8 +73,8 @@ class LocationForm
                                         ->live()
                                         ->afterStateUpdated(function (Set $set, GeoSearchResult $state): void {
                                             $set('coordinates', $state->coordinate);
-                                            $set('lat', $state->coordinate->lat);
-                                            $set('lng', $state->coordinate->lng);
+                                            $set('latitude', $state->coordinate->lat);
+                                            $set('longitude', $state->coordinate->lng);
                                             $set('address', $state->displayName);
                                         }),
                                     MapPicker::make('coordinates')
@@ -88,14 +88,14 @@ class LocationForm
                                         ->dehydrated(false),
                                     Grid::make(2)
                                         ->schema([
-                                            TextInput::make('lat')
+                                            TextInput::make('latitude')
                                                 ->required()
                                                 ->numeric()
                                                 ->minValue(-90)
                                                 ->maxValue(90)
                                                 ->label('Latitude')
                                                 ->readOnly(),
-                                            TextInput::make('lng')
+                                            TextInput::make('longitude')
                                                 ->required()
                                                 ->numeric()
                                                 ->minValue(-180)

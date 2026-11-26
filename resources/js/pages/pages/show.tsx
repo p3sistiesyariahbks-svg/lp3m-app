@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from 'cn';
 import { Head, Link } from '@inertiajs/react';
+import { useLaravelReactI18n } from 'laravel-react-i18n';
 import {
   CalendarIcon,
   CopyIcon,
@@ -43,6 +44,8 @@ import type { Page } from '@/types/page';
 import type { SEO } from '@/types/seo';
 
 export default function PagesShowPage({ seo, page }: { seo: SEO; page: Page }) {
+  const { t } = useLaravelReactI18n();
+
   const content = DOMPurify.sanitize(page.content);
 
   return (
@@ -70,7 +73,7 @@ export default function PagesShowPage({ seo, page }: { seo: SEO; page: Page }) {
                 <BreadcrumbLink
                   render={
                     <Link href="/" className="relative">
-                      Home
+                      {t('portal.common.home')}
                     </Link>
                   }
                 />
@@ -110,7 +113,7 @@ export default function PagesShowPage({ seo, page }: { seo: SEO; page: Page }) {
 
             <div className="mt-8 border-t pt-6">
               <p className="text-foreground mb-4 text-sm font-medium">
-                Share this page:
+                {t('portal.pages.share')}
               </p>
 
               <ShareButtons page={page} />
@@ -124,6 +127,7 @@ export default function PagesShowPage({ seo, page }: { seo: SEO; page: Page }) {
 
 function ShareButtons({ page }: { page: Page }) {
   const clipboard = useClipboard({ timeout: 500 });
+  const { t } = useLaravelReactI18n();
 
   const shareButtons = [
     {
@@ -204,10 +208,10 @@ function ShareButtons({ page }: { page: Page }) {
         onClick={() => clipboard.copy(pageShow.url(page.slug))}
       >
         {clipboard.copied ? (
-          'Copied!'
+          t('portal.common.link_copied')
         ) : (
           <React.Fragment>
-            <CopyIcon data-icon="inline-start" /> Copy Link
+            <CopyIcon data-icon="inline-start" /> {t('portal.common.copy_link')}
           </React.Fragment>
         )}
       </Button>

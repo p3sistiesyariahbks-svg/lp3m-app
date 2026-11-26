@@ -3,6 +3,8 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Workspace\Pages\Auth\EditProfile;
+use App\Filament\Workspace\Resources\Placements\PlacementResource;
+use App\Filament\Workspace\Resources\Registrations\RegistrationResource;
 use App\Settings\AppearanceSettings;
 use AzGasim\FilamentUnsavedChangesModal\FilamentUnsavedChangesModalPlugin;
 use Caresome\FilamentAuthDesigner\AuthDesignerPlugin;
@@ -13,10 +15,13 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationBuilder;
+use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Enums\Platform;
+use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -26,6 +31,8 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+
+use function Filament\Support\original_request;
 
 class WorkspacePanelProvider extends PanelProvider
 {
@@ -64,6 +71,17 @@ class WorkspacePanelProvider extends PanelProvider
                 Authenticate::class,
                 LogsOutBannedUser::class,
             ])
+            ->navigation(function (NavigationBuilder $builder): NavigationBuilder {
+                return $builder
+                    ->items([
+                        NavigationItem::make('Dashboard')
+                            ->icon(Heroicon::OutlinedHome)
+                            ->activeWhen(fn (): bool => original_request()->routeIs('filament.workspace.pages.dashboard'))
+                            ->url(fn (): string => Dashboard::getUrl()),
+                        ...PlacementResource::getNavigationItems(),
+                        ...RegistrationResource::getNavigationItems(),
+                    ]);
+            })
             ->profile(EditProfile::class, isSimple: false)
             ->plugins([
                 AuthDesignerPlugin::make()

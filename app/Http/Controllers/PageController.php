@@ -25,10 +25,10 @@ class PageController extends Controller
 
         views($page)->record();
 
-        $page = $page->toResource(PageResource::class);
+        $resource = $page->toResource(PageResource::class);
 
         return Inertia::render('pages/show', [
-            'page' => $page,
-        ])->withSeo($page->resource);
+            'page' => $resource,
+        ])->withSeo($page);
     }
 }

@@ -50,8 +50,8 @@ class NewsController extends Controller
             'categories' => $categories,
             'filters' => ['sort_by' => $sortBy],
         ])->withSeo(new SEOData(
-            title: 'News',
-            description: 'Fresh stories and updates, all in one place.',
+            title: __('portal.news.title'),
+            description: __('portal.news.description'),
         ));
     }
 
@@ -70,7 +70,7 @@ class NewsController extends Controller
 
         views($news)->record();
 
-        $news = $news->toResource(NewsResource::class);
+        $resource = $news->toResource(NewsResource::class);
 
         $suggestions = Inertia::once(fn () => News::query()
             ->with(['categories', 'views', 'media'])
@@ -84,8 +84,8 @@ class NewsController extends Controller
             ->as('news.suggestions');
 
         return Inertia::render('news/show', [
-            'news' => $news,
+            'news' => $resource,
             'suggestions' => $suggestions,
-        ])->withSeo($news->resource);
+        ])->withSeo($news);
     }
 }

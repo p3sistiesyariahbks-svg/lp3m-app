@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from 'cn';
 import { Head, Link, InfiniteScroll, usePage } from '@inertiajs/react';
+import { useLaravelReactI18n } from 'laravel-react-i18n';
 import { ArrowRightIcon, BadgeCheck, ChevronRightIcon } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -40,15 +41,16 @@ import { index as videosIndex } from '@/routes/gallery/videos';
 import type { PageProps } from '@/types/home';
 
 const statistics = [
-  { label: 'Research', value: 125 },
-  { label: 'Community Service', value: 85 },
-  { label: 'Scientific Publications', value: 240 },
-  { label: 'Collaborations', value: 32 },
+  { label: 'portal.home.impact.research', value: 125 },
+  { label: 'portal.home.impact.community_service', value: 85 },
+  { label: 'portal.home.impact.publications', value: 240 },
+  { label: 'portal.home.impact.collaborations', value: 32 },
 ] as const;
 
 export default function HomePage() {
   const { seo, news, photos, videos, announcements, partners } =
     usePage<PageProps>().props;
+  const { t } = useLaravelReactI18n();
 
   return (
     <React.Fragment>
@@ -75,16 +77,15 @@ export default function HomePage() {
               variant="secondary"
             >
               <BadgeCheck data-icon="inline-start" />
-              Official Portal
+              {t('portal.home.badge')}
             </Badge>
 
             <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-medium tracking-tight text-white sm:text-[2.75rem] md:text-6xl/[1.2]">
-              Research and Community Service
+              {t('portal.home.title')}
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-xl text-white/80 md:text-2xl/normal">
-              Advancing knowledge and serving communities through research and
-              collaboration.
+              {t('portal.home.description')}
             </p>
           </div>
         </div>
@@ -95,11 +96,10 @@ export default function HomePage() {
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex flex-col items-center justify-between gap-4">
               <h2 className="text-center text-4xl font-medium tracking-tight md:text-4xl">
-                Our Impact
+                {t('portal.home.impact.title')}
               </h2>
               <p className="text-muted-foreground mt-2 text-center text-xl md:text-2xl">
-                Summary of research, community service, scientific publications,
-                and collaborations.
+                {t('portal.home.impact.description')}
               </p>
             </div>
 
@@ -118,7 +118,7 @@ export default function HomePage() {
                   </NumberTicker>
 
                   <p className="text-foreground/80 mt-4 text-lg">
-                    {statistic.label}
+                    {t(statistic.label)}
                   </p>
                 </div>
               ))}
@@ -133,7 +133,7 @@ export default function HomePage() {
             <div className="m-0 block h-auto w-full p-0">
               <div className="flex items-center justify-between gap-4">
                 <h2 className="truncate text-[1.5rem] font-semibold tracking-tight">
-                  News
+                  {t('portal.home.sections.news')}
                 </h2>
 
                 <Link
@@ -143,7 +143,7 @@ export default function HomePage() {
                     'w-auto',
                   )}
                 >
-                  View All
+                  {t('portal.common.view_all')}
                   <ArrowRightIcon data-icon="inline-end" />
                 </Link>
               </div>
@@ -162,7 +162,7 @@ export default function HomePage() {
             <div className="m-0 block h-auto w-full p-0">
               <div className="flex items-center justify-between gap-4">
                 <h2 className="truncate text-[1.5rem] font-semibold tracking-tight">
-                  Photos
+                  {t('portal.home.sections.photos')}
                 </h2>
 
                 <Link
@@ -172,7 +172,7 @@ export default function HomePage() {
                     'w-auto',
                   )}
                 >
-                  View All
+                  {t('portal.common.view_all')}
                   <ArrowRightIcon data-icon="inline-end" />
                 </Link>
               </div>
@@ -191,7 +191,7 @@ export default function HomePage() {
             <div className="m-0 block h-auto w-full p-0">
               <div className="flex items-center justify-between gap-4">
                 <h2 className="truncate text-[1.5rem] font-semibold tracking-tight">
-                  Videos
+                  {t('portal.home.sections.videos')}
                 </h2>
 
                 <Link
@@ -201,7 +201,7 @@ export default function HomePage() {
                     'w-auto',
                   )}
                 >
-                  View All
+                  {t('portal.common.view_all')}
                   <ArrowRightIcon data-icon="inline-end" />
                 </Link>
               </div>
@@ -222,7 +222,7 @@ export default function HomePage() {
             <Card className="gap-4 p-6">
               <CardHeader className="p-0">
                 <CardTitle className="text-xl font-medium tracking-tight">
-                  Announcements
+                  {t('portal.home.sections.announcements')}
                 </CardTitle>
               </CardHeader>
 
@@ -281,16 +281,16 @@ export default function HomePage() {
           <div className="m-0 block h-auto w-full p-0">
             <div className="flex flex-col items-center justify-between gap-4">
               <h2 className="text-center text-4xl font-medium tracking-tight md:text-4xl">
-                Partners
+                {t('portal.home.partners.title')}
               </h2>
               <p className="text-muted-foreground mt-2 text-center text-xl md:text-2xl">
-                Working together to advance research and serve communities.
+                {t('portal.home.partners.description')}
               </p>
             </div>
 
             <Marquee
               className="relative z-0 mt-14 w-full"
-              aria-label="Partners"
+              aria-label={t('portal.home.partners.title')}
               pauseOnHover
               pauseOnKeyboard
             >
