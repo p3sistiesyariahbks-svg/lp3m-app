@@ -29,6 +29,8 @@ use Kisame76\FilamentAdvancedRichEditor\RichEditor\Plugins\SpatieMediaLibraryPlu
 use Mattiverse\Userstamps\Traits\Userstamps;
 use Mews\Purifier\Casts\CleanHtml;
 use Rankbeam\Seo\Traits\HasSEO;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
@@ -36,7 +38,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 class News extends Model implements HasMedia, HasRichContent, Viewable
 {
     /** @use HasFactory<NewsFactory> */
-    use HasFactory, HasSEO, HasTaxonomy, HasUuids, InteractsWithMedia, InteractsWithRichContent, InteractsWithViews, Sluggable, Userstamps;
+    use HasFactory, HasSEO, HasTaxonomy, HasUuids, InteractsWithMedia, InteractsWithRichContent, InteractsWithViews, LogsActivity, Sluggable, Userstamps;
 
     /**
      * The table associated with the model.
@@ -98,6 +100,19 @@ class News extends Model implements HasMedia, HasRichContent, Viewable
             'published_at' => 'datetime',
             'status' => StatusType::class,
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "News \"{$this->title}\" was {$eventName}")
+            ->useLogName('news');
     }
 
     /**

@@ -23,6 +23,7 @@ class PlacementsTable
                 Stack::make([
                     Split::make([
                         TextColumn::make('location.name')
+                            ->label('Location')
                             ->description(
                                 fn (Placement $record): ?string => $record->location?->address
                             )
@@ -32,6 +33,7 @@ class PlacementsTable
                             ->searchable()
                             ->sortable(),
                         TextColumn::make('period.program')
+                            ->label('Program')
                             ->badge()
                             ->searchable()
                             ->sortable()
@@ -45,6 +47,7 @@ class PlacementsTable
                                 ->state('Period')
                                 ->grow(false),
                             TextColumn::make('period.name')
+                                ->label('Period')
                                 ->searchable()
                                 ->sortable()
                                 ->wrap()
@@ -56,6 +59,7 @@ class PlacementsTable
                                 ->state('Program Date')
                                 ->grow(false),
                             TextColumn::make('period.program_starts_at')
+                                ->label('Program Date')
                                 ->formatStateUsing(
                                     fn (CarbonInterface $state, Placement $record): string => "{$state->toDateString()} – {$record->period->program_ends_at->toDateString()}",
                                 )
@@ -69,6 +73,7 @@ class PlacementsTable
                                 ->state('Registration Date')
                                 ->grow(false),
                             TextColumn::make('period.registration_opens_at')
+                                ->label('Registration Date')
                                 ->formatStateUsing(
                                     fn (CarbonInterface $state, Placement $record): string => "{$state->toDateString()} – {$record->period->registration_closes_at->toDateString()}",
                                 )
@@ -82,6 +87,7 @@ class PlacementsTable
                                 ->state('Supervisor')
                                 ->grow(false),
                             TextColumn::make('supervisor.name')
+                                ->label('Supervisor')
                                 ->searchable()
                                 ->sortable()
                                 ->wrap()

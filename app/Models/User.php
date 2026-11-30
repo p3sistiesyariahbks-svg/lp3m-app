@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
@@ -22,7 +24,7 @@ use Waguilar\FilamentGuardian\Facades\Guardian as FilamentGuardian;
 class User extends Authenticatable implements BannableInterface, HasMedia, HasRichContent
 {
     /** @use HasFactory<UserFactory> */
-    use Bannable, HasFactory, HasRoles, HasUuids, InteractsWithMedia, InteractsWithRichContent, Notifiable;
+    use Bannable, HasFactory, HasRoles, HasUuids, InteractsWithMedia, InteractsWithRichContent, LogsActivity, Notifiable;
 
     /**
      * The table associated with the model.
@@ -92,6 +94,20 @@ class User extends Authenticatable implements BannableInterface, HasMedia, HasRi
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->logExcept(['password', 'remember_token'])
+            ->setDescriptionForEvent(fn (string $eventName): string => "User \"{$this->name}\" was {$eventName}")
+            ->useLogName('user');
     }
 
     /**

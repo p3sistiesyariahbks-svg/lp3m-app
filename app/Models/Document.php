@@ -23,13 +23,15 @@ use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
 use Mattiverse\Userstamps\Traits\Userstamps;
 use Rankbeam\Seo\Traits\HasSEO;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Document extends Model implements HasMedia, Viewable
 {
     /** @use HasFactory<DocumentFactory> */
-    use HasFactory, HasSEO, HasTaxonomy, HasUuids, InteractsWithMedia, InteractsWithViews, Sluggable, Userstamps;
+    use HasFactory, HasSEO, HasTaxonomy, HasUuids, InteractsWithMedia, InteractsWithViews, LogsActivity, Sluggable, Userstamps;
 
     /**
      * The table associated with the model.
@@ -90,6 +92,19 @@ class Document extends Model implements HasMedia, Viewable
             'published_at' => 'datetime',
             'status' => StatusType::class,
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Document \"{$this->title}\" was {$eventName}")
+            ->useLogName('document');
     }
 
     /**

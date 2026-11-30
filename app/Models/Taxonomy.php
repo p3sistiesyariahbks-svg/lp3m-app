@@ -15,11 +15,13 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Mattiverse\Userstamps\Traits\Userstamps;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Taxonomy extends BaseTaxonomy
 {
     /** @use HasFactory<TaxonomyFactory> */
-    use HasFactory, HasUuids, Sluggable, Userstamps;
+    use HasFactory, HasUuids, LogsActivity, Sluggable, Userstamps;
 
     /**
      * The table associated with the model.
@@ -55,6 +57,19 @@ class Taxonomy extends BaseTaxonomy
      * @var bool
      */
     public $timestamps = true;
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Taxonomy \"{$this->name}\" was {$eventName}")
+            ->useLogName('taxonomy');
+    }
 
     /**
      * Get the taxonomy's slug source.

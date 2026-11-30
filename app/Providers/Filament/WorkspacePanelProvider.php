@@ -22,6 +22,7 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Enums\Platform;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\View\TablesIconAlias;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -46,6 +47,9 @@ class WorkspacePanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/workspace/theme.css')
             ->login()
             ->colors([])
+            ->icons([
+                TablesIconAlias::COLUMNS_COLLAPSE_BUTTON => Heroicon::ChevronUp,
+            ])
             ->discoverResources(in: app_path('Filament/Workspace/Resources'), for: 'App\Filament\Workspace\Resources')
             ->discoverPages(in: app_path('Filament/Workspace/Pages'), for: 'App\Filament\Workspace\Pages')
             ->pages([

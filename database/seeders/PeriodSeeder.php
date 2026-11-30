@@ -92,6 +92,31 @@ class PeriodSeeder extends Seeder
                     )
                     ->has(
                         Registration::factory()
+                            ->revision()
+                            ->state(fn (array $attributes): array => [
+                                'user_id' => User::factory()
+                                    ->has(
+                                        StudentProfile::factory()
+                                            ->state(fn (array $attributes, User $user): array => [
+                                                'name' => $user->name,
+                                            ]),
+                                        'studentProfile',
+                                    )
+                                    ->has(
+                                        Guardian::factory()
+                                            ->father(),
+                                        'guardians',
+                                    )
+                                    ->has(
+                                        Guardian::factory()
+                                            ->mother(),
+                                        'guardians',
+                                    ),
+                            ]),
+                        'registrations',
+                    )
+                    ->has(
+                        Registration::factory()
                             ->rejected()
                             ->state(fn (array $attributes): array => [
                                 'user_id' => User::factory()

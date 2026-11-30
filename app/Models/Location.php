@@ -14,13 +14,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Kisame76\FilamentAdvancedRichEditor\RichEditor\Plugins\SpatieMediaLibraryPlugin;
 use Mattiverse\Userstamps\Traits\Userstamps;
 use Mews\Purifier\Casts\CleanHtml;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Location extends Model implements HasMedia, HasRichContent
 {
     /** @use HasFactory<LocationFactory> */
-    use HasFactory, HasUuids, InteractsWithMedia, InteractsWithRichContent, Userstamps;
+    use HasFactory, HasUuids, InteractsWithMedia, InteractsWithRichContent, LogsActivity, Userstamps;
 
     /**
      * The table associated with the model.
@@ -87,6 +89,19 @@ class Location extends Model implements HasMedia, HasRichContent
             'coordinates' => Coordinate::class,
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Location \"{$this->name}\" was {$eventName}")
+            ->useLogName('location');
     }
 
     /**

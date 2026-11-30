@@ -52,6 +52,16 @@ class ListRegistrations extends ListRecords
                 ->modifyQueryUsing(
                     fn (Builder $query): Builder => $query->where('status', RegistrationStatus::Approved)
                 ),
+            'revision' => Tab::make('Revision')
+                ->badge(
+                    fn (): int => Registration::query()
+                        ->where('status', RegistrationStatus::Revision)
+                        ->count()
+                )
+                ->lazyLoadedBadge()
+                ->modifyQueryUsing(
+                    fn (Builder $query): Builder => $query->where('status', RegistrationStatus::Revision)
+                ),
             'rejected' => Tab::make('Rejected')
                 ->badge(
                     fn (): int => Registration::query()

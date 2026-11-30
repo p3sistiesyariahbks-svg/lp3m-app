@@ -8,13 +8,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Vite;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 class GalleryPhoto extends Model implements HasMedia
 {
     /** @use HasFactory<GalleryPhotoFactory> */
-    use HasFactory, HasUuids, InteractsWithMedia;
+    use HasFactory, HasUuids, InteractsWithMedia, LogsActivity;
 
     /**
      * The attributes that are mass assignable.
@@ -36,6 +38,19 @@ class GalleryPhoto extends Model implements HasMedia
         return [
             'sort_order' => 'integer',
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Gallery photo \"{$this->alt}\" was {$eventName}")
+            ->useLogName('gallery_photo');
     }
 
     /**

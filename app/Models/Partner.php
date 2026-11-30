@@ -9,13 +9,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Vite;
 use Mattiverse\Userstamps\Traits\Userstamps;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Partner extends Model implements HasMedia
 {
     /** @use HasFactory<PartnerFactory> */
-    use HasFactory, HasUuids, InteractsWithMedia, Userstamps;
+    use HasFactory, HasUuids, InteractsWithMedia, LogsActivity, Userstamps;
 
     /**
      * The table associated with the model.
@@ -75,6 +77,19 @@ class Partner extends Model implements HasMedia
             'published_at' => 'datetime',
             'status' => StatusType::class,
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Partner \"{$this->name}\" was {$eventName}")
+            ->useLogName('partner');
     }
 
     /**

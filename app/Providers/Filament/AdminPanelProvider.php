@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Filament\Admin\Pages\Auth\EditProfile;
 use App\Filament\Admin\Pages\ManageGeneral;
+use App\Filament\Admin\Resources\ActivityLogs\ActivityLogResource;
 use App\Filament\Admin\Resources\Announcements\AnnouncementResource;
 use App\Filament\Admin\Resources\Departments\DepartmentResource;
 use App\Filament\Admin\Resources\DocumentCategories\DocumentCategoryResource;
@@ -48,6 +49,7 @@ use Filament\PanelProvider;
 use Filament\Support\Enums\GridDirection;
 use Filament\Support\Enums\Platform;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\View\TablesIconAlias;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -74,6 +76,9 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->colors([])
+            ->icons([
+                TablesIconAlias::COLUMNS_COLLAPSE_BUTTON => Heroicon::ChevronUp,
+            ])
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\Filament\Admin\Resources')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')
             ->discoverClusters(in: app_path('Filament/Admin/Clusters'), for: 'App\Filament\Admin\Clusters')
@@ -198,6 +203,7 @@ class AdminPanelProvider extends PanelProvider
                                 ...MenuResource::getNavigationItems(),
                                 ...UserResource::getNavigationItems(),
                                 ...RoleResource::getNavigationItems(),
+                                ...ActivityLogResource::getNavigationItems(),
                                 NavigationItem::make(SettingsCluster::getNavigationLabel())
                                     ->icon(SettingsCluster::getNavigationIcon())
                                     ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.settings.*'))

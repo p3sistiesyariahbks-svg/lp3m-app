@@ -9,11 +9,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Mattiverse\Userstamps\Traits\Userstamps;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class StudyProgram extends Model
 {
     /** @use HasFactory<StudyProgramFactory> */
-    use HasFactory, HasUuids, Userstamps;
+    use HasFactory, HasUuids, LogsActivity, Userstamps;
 
     /**
      * The table associated with the model.
@@ -74,6 +76,19 @@ class StudyProgram extends Model
             'degree' => DegreeLevel::class,
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Study program \"{$this->name}\" was {$eventName}")
+            ->useLogName('study_program');
     }
 
     /**

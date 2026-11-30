@@ -4,7 +4,9 @@ namespace App\Filament\Workspace\Resources\Registrations;
 
 use App\Filament\Workspace\Resources\Registrations\Pages\EditRegistration;
 use App\Filament\Workspace\Resources\Registrations\Pages\ListRegistrations;
+use App\Filament\Workspace\Resources\Registrations\Pages\ViewRegistration;
 use App\Filament\Workspace\Resources\Registrations\Schemas\RegistrationForm;
+use App\Filament\Workspace\Resources\Registrations\Schemas\RegistrationInfolist;
 use App\Filament\Workspace\Resources\Registrations\Tables\RegistrationsTable;
 use App\Models\Registration;
 use BackedEnum;
@@ -25,6 +27,11 @@ class RegistrationResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return RegistrationForm::configure($schema);
+    }
+
+    public static function infolist(Schema $schema): Schema
+    {
+        return RegistrationInfolist::configure($schema);
     }
 
     public static function table(Table $table): Table
@@ -54,6 +61,7 @@ class RegistrationResource extends Resource
     {
         return [
             'index' => ListRegistrations::route('/'),
+            'view' => ViewRegistration::route('/{record}'),
             'edit' => EditRegistration::route('/{record}/edit'),
         ];
     }

@@ -6,11 +6,13 @@ use Database\Factories\MenuItemFactory;
 use Datlechin\FilamentMenuBuilder\Models\MenuItem as MenuItemBuilder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class MenuItem extends MenuItemBuilder
 {
     /** @use HasFactory<MenuItemFactory> */
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, LogsActivity;
 
     /**
      * The table associated with the model.
@@ -46,4 +48,17 @@ class MenuItem extends MenuItemBuilder
      * @var bool
      */
     public $timestamps = true;
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logUnguarded()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Menu item \"{$this->title}\" was {$eventName}")
+            ->useLogName('menu_item');
+    }
 }

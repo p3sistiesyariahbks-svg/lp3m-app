@@ -2,12 +2,26 @@
 
 namespace App\Filament\Workspace\Resources\Registrations\Tables;
 
+use App\Enums\RegistrationStatus;
 use App\Models\Registration;
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Infolists\Components\RepeatableEntry;
+use Filament\Infolists\Components\RepeatableEntry\TableColumn;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Support\Enums\Alignment;
+use Filament\Support\Enums\FontWeight;
+use Filament\Support\Enums\TextSize;
+use Filament\Support\Enums\Width;
+use Filament\Tables\Columns\Layout\Panel;
+use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Collection;
 
 class RegistrationsTable
 {
@@ -15,60 +29,143 @@ class RegistrationsTable
     {
         return $table
             ->columns([
-                TextColumn::make('period.name')
-                    ->label('Period')
-                    ->searchable()
-                    ->sortable(),
-                TextColumn::make('period.program')
-                    ->label('Program')
-                    ->badge()
-                    ->searchable()
-                    ->sortable(),
-                TextColumn::make('placement.location.name')
-                    ->label('Location')
-                    ->placeholder('Unassigned')
-                    ->description(fn (Registration $record): ?string => $record->placement?->location?->address)
-                    ->words(10)
-                    ->searchable()
-                    ->sortable(),
-                TextColumn::make('status')
-                    ->label('Status')
-                    ->badge()
-                    ->sortable(),
-                TextColumn::make('submitted_at')
-                    ->label('Submitted At')
-                    ->dateTime()
-                    ->since()
-                    ->isoDateTimeTooltip()
-                    ->placeholder('Not submitted')
-                    ->sortable(),
-                TextColumn::make('note')
-                    ->label('Note')
-                    ->placeholder('-')
-                    ->wrap(),
-                TextColumn::make('created_at')
-                    ->label('Created')
-                    ->dateTime()
-                    ->since()
-                    ->isoDateTimeTooltip()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->label('Updated')
-                    ->dateTime()
-                    ->since()
-                    ->isoDateTimeTooltip()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                Split::make([
+                    TextColumn::make('placement.location.name')
+                        ->label('Location')
+                        ->placeholder('Unassigned')
+                        ->description(
+                            fn (Registration $record): ?string => $record->placement?->location?->address
+                        )
+                        ->words(10)
+                        ->size(TextSize::Large)
+                        ->weight(FontWeight::Bold)
+                        ->searchable()
+                        ->sortable(),
+                    TextColumn::make('status')
+                        ->label('Status')
+                        ->badge()
+                        ->sortable()
+                        ->grow(false)
+                        ->alignEnd(),
+                ]),
+                Panel::make([
+                    Stack::make([
+                        Split::make([
+                            TextColumn::make('period_label')
+                                ->color('gray')
+                                ->state('Period')
+                                ->grow(false),
+                            TextColumn::make('period.name')
+                                ->label('Period')
+                                ->searchable()
+                                ->sortable()
+                                ->wrap()
+                                ->alignEnd(),
+                        ]),
+                        Split::make([
+                            TextColumn::make('program_label')
+                                ->color('gray')
+                                ->state('Program')
+                                ->grow(false),
+                            TextColumn::make('period.program')
+                                ->label('Program')
+                                ->badge()
+                                ->searchable()
+                                ->sortable()
+                                ->alignEnd(),
+                        ]),
+                        Split::make([
+                            TextColumn::make('submitted_at_label')
+                                ->color('gray')
+                                ->state('Submitted At')
+                                ->grow(false),
+                            TextColumn::make('submitted_at')
+                                ->label('Submitted At')
+                                ->dateTime()
+                                ->since()
+                                ->isoDateTimeTooltip()
+                                ->placeholder('Not submitted')
+                                ->sortable()
+                                ->alignEnd(),
+                        ]),
+                        Split::make([
+                            TextColumn::make('last_activity_label')
+                                ->color('gray')
+                                ->state('Last Activity')
+                                ->grow(false),
+                            TextColumn::make('updated_at')
+                                ->label('Last Activity')
+                                ->dateTime()
+                                ->since()
+                                ->isoDateTimeTooltip()
+                                ->sortable()
+                                ->alignEnd(),
+                        ]),
+                        Split::make([
+                            TextColumn::make('activity_log_label')
+                                ->color('gray')
+                                ->state('Activity Log'),
+                            TextColumn::make('activity_log')
+                                ->state('View Log')
+                                ->color('primary')
+                                ->weight(FontWeight::SemiBold)
+                                ->grow(false)
+                                ->action(
+                                    Action::make('activityLog')
+                                        ->modalHeading('Activity Log')
+                                        ->modalWidth(Width::TwoExtraLarge)
+                                        ->modalSubmitAction(false)
+                                        ->modalCancelAction(false)
+                                        ->schema([
+                                            RepeatableEntry::make('activities')
+                                                ->hiddenLabel()
+                                                ->state(fn (Registration $record): Collection => $record->activitiesAsSubject()
+                                                    ->with('causer')
+                                                    ->latest()
+                                                    ->get()
+                                                )
+                                                ->table([
+                                                    TableColumn::make('Date')
+                                                        ->wrapHeader()
+                                                        ->alignment(Alignment::Center),
+                                                    TableColumn::make('User')
+                                                        ->wrapHeader()
+                                                        ->alignment(Alignment::Center),
+                                                    TableColumn::make('Description')
+                                                        ->wrapHeader()
+                                                        ->alignment(Alignment::Center),
+                                                ])
+                                                ->schema([
+                                                    TextEntry::make('created_at')
+                                                        ->dateTime()
+                                                        ->since()
+                                                        ->isoDateTimeTooltip(),
+                                                    TextEntry::make('causer.name')
+                                                        ->placeholder('System'),
+                                                    TextEntry::make('description'),
+                                                ])
+                                                ->placeholder('No activity yet'),
+                                        ]),
+                                ),
+                        ]),
+                    ])
+                        ->space(1),
+                ])
+                    ->collapsible(),
             ])
             ->filters([
                 //
             ])
             ->recordActions([
                 ActionGroup::make([
+                    ViewAction::make()
+                        ->color('gray')
+                        ->hiddenLabel()
+                        ->visible(fn (Registration $record): bool => $record->status === RegistrationStatus::Approved),
                     EditAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->visible(fn (Registration $record): bool => $record->status !== RegistrationStatus::Approved),
                     DeleteAction::make()
                         ->color('gray')
                         ->hiddenLabel(),
@@ -78,6 +175,8 @@ class RegistrationsTable
             ->toolbarActions([
                 //
             ])
+            ->recordUrl(null)
+            ->reorderableColumns(false)
             ->queryStringIdentifier('registrations');
     }
 }

@@ -10,11 +10,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Mattiverse\Userstamps\Traits\Userstamps;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Period extends Model
 {
     /** @use HasFactory<PeriodFactory> */
-    use HasFactory, HasUuids, Userstamps;
+    use HasFactory, HasUuids, LogsActivity, Userstamps;
 
     /**
      * The table associated with the model.
@@ -84,6 +86,19 @@ class Period extends Model
             'published_at' => 'datetime',
             'status' => StatusType::class,
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Period \"{$this->name}\" was {$eventName}")
+            ->useLogName('period');
     }
 
     /**

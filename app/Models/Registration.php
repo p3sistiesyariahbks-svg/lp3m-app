@@ -10,14 +10,19 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
 use Mattiverse\Userstamps\Traits\Userstamps;
+use Spatie\Activitylog\Enums\ActivityEvent;
+use Spatie\Activitylog\Models\Activity;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Registration extends Model implements HasMedia
 {
     /** @use HasFactory<RegistrationFactory> */
-    use HasFactory, HasUuids, InteractsWithMedia, Userstamps;
+    use HasFactory, HasUuids, InteractsWithMedia, LogsActivity, Userstamps;
 
     /**
      * The table associated with the model.
@@ -84,6 +89,29 @@ class Registration extends Model implements HasMedia
             'submitted_at' => 'datetime',
             'reviewed_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Registration \"{$this->user?->name}\" was {$eventName}")
+            ->useLogName('registration');
+    }
+
+    /**
+     * Describe a status change by the new status instead of a generic update.
+     */
+    public function beforeActivityLogged(Activity $activity, ActivityEvent $eventName): void
+    {
+        if ($eventName === ActivityEvent::Updated && $this->wasChanged('status')) {
+            $activity->description = Str::chopEnd("Registration \"{$this->user?->name}\" was {$this->status->value}: {$this->note}", ': ');
+        }
     }
 
     /**

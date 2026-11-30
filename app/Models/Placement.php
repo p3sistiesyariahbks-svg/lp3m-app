@@ -9,11 +9,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Mattiverse\Userstamps\Traits\Userstamps;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Placement extends Model
 {
     /** @use HasFactory<PlacementFactory> */
-    use HasFactory, HasUuids, Userstamps;
+    use HasFactory, HasUuids, LogsActivity, Userstamps;
 
     /**
      * The table associated with the model.
@@ -74,6 +76,19 @@ class Placement extends Model
             'quota' => 'integer',
             'filled' => 'integer',
         ];
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Placement \"{$this->location?->name}\" was {$eventName}")
+            ->useLogName('placement');
     }
 
     /**

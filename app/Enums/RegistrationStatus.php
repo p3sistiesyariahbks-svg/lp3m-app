@@ -10,6 +10,7 @@ enum RegistrationStatus: string implements HasColor, HasLabel
     case Draft = 'draft';
     case Submitted = 'submitted';
     case Approved = 'approved';
+    case Revision = 'revision';
     case Rejected = 'rejected';
 
     public function getLabel(): string
@@ -18,6 +19,7 @@ enum RegistrationStatus: string implements HasColor, HasLabel
             self::Draft => 'Draft',
             self::Submitted => 'Submitted',
             self::Approved => 'Approved',
+            self::Revision => 'Revision',
             self::Rejected => 'Rejected',
         };
     }
@@ -28,6 +30,7 @@ enum RegistrationStatus: string implements HasColor, HasLabel
             self::Draft => 'gray',
             self::Submitted => 'info',
             self::Approved => 'success',
+            self::Revision => 'warning',
             self::Rejected => 'danger',
         };
     }

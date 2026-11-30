@@ -13,7 +13,7 @@ class RegisterPlacementAction
     {
         return Action::make('register')
             ->label('Register')
-            ->icon(Heroicon::OutlinedPencilSquare)
+            ->icon(Heroicon::PencilSquare)
             ->color('primary')
             ->button()
             ->requiresConfirmation()

@@ -118,6 +118,34 @@ class RegistrationFactory extends Factory
     }
 
     /**
+     * Indicate that the registration needs revision.
+     */
+    public function revision(): Factory
+    {
+        return $this->state(fn (array $attributes): array => [
+            'status' => RegistrationStatus::Revision,
+            'amount' => function (array $attributes): int {
+                return Period::find($attributes['period_id'])->fee;
+            },
+            'submitted_at' => now(),
+            'note' => 'Please re-upload a clearer ID card.',
+            'reviewed_by' => User::factory(),
+            'reviewed_at' => now(),
+        ])->afterCreating(function (Registration $registration) {
+            $registration->addMediaFromUrl('https://picsum.photos/200/300')
+                ->toMediaCollection('computer-certificate', 'local');
+            $registration->addMediaFromUrl('https://picsum.photos/200/300')
+                ->toMediaCollection('skpi-certificate', 'local');
+            $registration->addMediaFromUrl('https://picsum.photos/200/300')
+                ->toMediaCollection('parental-consent-letter', 'local');
+            $registration->addMediaFromUrl('https://picsum.photos/200/300')
+                ->toMediaCollection('id-card', 'local');
+            $registration->addMediaFromUrl('https://picsum.photos/200/300')
+                ->toMediaCollection('receipt', 'local');
+        });
+    }
+
+    /**
      * Indicate that the registration is rejected.
      */
     public function rejected(): Factory

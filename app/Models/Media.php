@@ -3,13 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Spatie\MediaLibrary\MediaCollections\Models\Media as SpatieMedia;
 
 class Media extends SpatieMedia
 {
-    /** @use HasFactory<MediaFactory> */
-    use HasFactory, HasUuids;
+    use HasUuids;
 
     /**
      * The table associated with the model.

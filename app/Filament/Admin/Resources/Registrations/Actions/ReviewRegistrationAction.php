@@ -6,8 +6,9 @@ use App\Enums\RegistrationStatus;
 use App\Models\Registration;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\ToggleButtons;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\Enums\Width;
-use Filament\Support\Icons\Heroicon;
 
 class ReviewRegistrationAction
 {
@@ -15,53 +16,61 @@ class ReviewRegistrationAction
     {
         return Action::make('review')
             ->label('Review Registration')
-            ->requiresConfirmation()
-            ->modalIcon(Heroicon::OutlinedClipboardDocumentCheck)
             ->modalHeading('Review Registration')
-            ->modalDescription(fn (Registration $record): string => "Are you sure you want to approve the registration of {$record->user->name} for {$record->period->name}?")
-            ->disabled(fn (Registration $record): bool => $record->status !== RegistrationStatus::Submitted)
-            ->modalSubmitAction(fn (Action $action): Action => $action->label('Approve')
-                ->color('success')
-            )
-            ->modalCancelAction(fn (Action $action): Action => $action->label('Cancel'))
-            ->action(function (Registration $record, Action $action): void {
+            ->modalDescription(fn (Registration $record): string => "{$record->user->name} · {$record->period->name}")
+            ->modalWidth(Width::Medium)
+            ->modalSubmitActionLabel('Submit')
+            ->modalCancelActionLabel('Cancel')
+            ->fillForm(fn (Registration $record): array => [
+                'status' => $record->status,
+                'note' => $record->note,
+            ])
+            ->schema([
+                ToggleButtons::make('status')
+                    ->label('Decision')
+                    ->enum(RegistrationStatus::class)
+                    ->options(fn (): array => [
+                        RegistrationStatus::Approved->value => 'Approve',
+                        RegistrationStatus::Revision->value => 'Revision',
+                        RegistrationStatus::Rejected->value => 'Reject',
+                    ])
+                    ->colors([
+                        RegistrationStatus::Approved->value => 'success',
+                        RegistrationStatus::Revision->value => 'warning',
+                        RegistrationStatus::Rejected->value => 'danger',
+                    ])
+                    ->validationAttribute('decision')
+                    ->inline()
+                    ->grouped()
+                    ->fullWidth()
+                    ->live()
+                    ->afterStateUpdated(function (?RegistrationStatus $state, Set $set): void {
+                        if ($state === RegistrationStatus::Approved) {
+                            $set('note', null);
+                        }
+                    }),
+                Textarea::make('note')
+                    ->label('Reason')
+                    ->requiredIf('status', [
+                        RegistrationStatus::Revision->value,
+                        RegistrationStatus::Rejected->value,
+                    ])
+                    ->string()
+                    ->minLength(3)
+                    ->maxLength(1024)
+                    ->autosize(),
+            ])
+            ->action(function (Registration $record, array $data, Action $action): void {
                 $record->update([
-                    'status' => RegistrationStatus::Approved,
-                    'note' => null,
+                    'status' => $data['status'],
+                    'note' => $data['note'],
                     'reviewed_by' => auth()->id(),
                     'reviewed_at' => now(),
                 ]);
 
                 $action->success();
             })
-            ->successNotificationTitle('Registration approved')
-            ->extraModalFooterActions([
-                Action::make('reject')
-                    ->label('Reject')
-                    ->color('danger')
-                    ->modalHeading('Reject Registration')
-                    ->modalWidth(Width::Medium)
-                    ->schema([
-                        Textarea::make('note')
-                            ->label('Reason')
-                            ->required()
-                            ->string()
-                            ->minLength(3)
-                            ->maxLength(1024)
-                            ->autosize(),
-                    ])
-                    ->action(function (Registration $record, array $data, Action $action): void {
-                        $record->update([
-                            'status' => RegistrationStatus::Rejected,
-                            'note' => $data['note'],
-                            'reviewed_by' => auth()->id(),
-                            'reviewed_at' => now(),
-                        ]);
-
-                        $action->success();
-                    })
-                    ->successNotificationTitle('Registration rejected')
-                    ->cancelParentActions(),
-            ]);
+            ->disabled(fn (Registration $record): bool => $record->status === RegistrationStatus::Draft)
+            ->successNotificationTitle('Registration reviewed');
     }
 }
