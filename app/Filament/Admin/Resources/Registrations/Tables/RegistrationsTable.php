@@ -130,16 +130,17 @@ class RegistrationsTable
                                                     ->latest()
                                                     ->get()
                                                 )
+                                                ->lazyLoadedState()
                                                 ->table([
                                                     TableColumn::make('Date')
                                                         ->wrapHeader()
-                                                        ->alignment(Alignment::Center),
+                                                        ->alignment(Alignment::Start),
                                                     TableColumn::make('User')
                                                         ->wrapHeader()
-                                                        ->alignment(Alignment::Center),
+                                                        ->alignment(Alignment::Start),
                                                     TableColumn::make('Description')
                                                         ->wrapHeader()
-                                                        ->alignment(Alignment::Center),
+                                                        ->alignment(Alignment::Start),
                                                 ])
                                                 ->schema([
                                                     TextEntry::make('created_at')
@@ -150,7 +151,8 @@ class RegistrationsTable
                                                         ->placeholder('System'),
                                                     TextEntry::make('description'),
                                                 ])
-                                                ->placeholder('No activity yet'),
+                                                ->placeholder('No activity yet')
+                                                ->maxItemsForProcessing(50),
                                         ]),
                                 ),
                         ]),

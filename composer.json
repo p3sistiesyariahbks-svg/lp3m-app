@@ -16,7 +16,7 @@
         "datlechin/filament-menu-builder": "1.1.1",
         "devletes/filament-progress-bar": "^1.2",
         "eduardoribeirodev/filament-leaflet": "6.2.0",
-        "filament/filament": "^5.11",
+        "filament/filament": "^5.12",
         "filament/spatie-laravel-media-library-plugin": "^5.7.8",
         "filament/spatie-laravel-settings-plugin": "^5.0",
         "hugomyb/filament-media-action": "^5.0",

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Workspace\Resources\Registrations;
 
+use App\Enums\RegistrationStatus;
 use App\Filament\Workspace\Resources\Registrations\Pages\EditRegistration;
 use App\Filament\Workspace\Resources\Registrations\Pages\ListRegistrations;
 use App\Filament\Workspace\Resources\Registrations\Pages\ViewRegistration;
@@ -15,6 +16,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 class RegistrationResource extends Resource
 {
@@ -55,6 +57,16 @@ class RegistrationResource extends Resource
         return [
             //
         ];
+    }
+
+    public static function canView(Model $record): bool
+    {
+        return $record->status === RegistrationStatus::Approved;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return $record->status !== RegistrationStatus::Approved;
     }
 
     public static function getPages(): array
