@@ -15,7 +15,6 @@ class ReviewRegistrationAction
     public static function make(): Action
     {
         return Action::make('review')
-            ->label('Review Registration')
             ->modalHeading('Review Registration')
             ->modalDescription(fn (Registration $record): string => "{$record->user->name} · {$record->period->name}")
             ->modalWidth(Width::Medium)
@@ -70,7 +69,6 @@ class ReviewRegistrationAction
 
                 $action->success();
             })
-            ->disabled(fn (Registration $record): bool => $record->status === RegistrationStatus::Draft)
             ->successNotificationTitle('Registration reviewed');
     }
 }

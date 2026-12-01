@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Registrations;
 
+use App\Enums\RegistrationStatus;
 use App\Filament\Admin\Resources\Registrations\Pages\ListRegistrations;
 use App\Filament\Admin\Resources\Registrations\Pages\ViewRegistration;
 use App\Filament\Admin\Resources\Registrations\Schemas\RegistrationInfolist;
@@ -13,6 +14,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
 class RegistrationResource extends Resource
 {
@@ -30,6 +32,11 @@ class RegistrationResource extends Resource
     public static function table(Table $table): Table
     {
         return RegistrationsTable::configure($table);
+    }
+
+    public static function canView(Model $record): bool
+    {
+        return $record->status !== RegistrationStatus::Draft;
     }
 
     public static function getEloquentQuery(): Builder

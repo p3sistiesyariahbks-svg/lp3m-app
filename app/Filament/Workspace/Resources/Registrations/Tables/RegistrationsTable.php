@@ -2,6 +2,7 @@
 
 namespace App\Filament\Workspace\Resources\Registrations\Tables;
 
+use AmjadIqbal\FilamentRecordPdf\Actions\DownloadPdfAction;
 use App\Enums\RegistrationStatus;
 use App\Models\Registration;
 use Filament\Actions\Action;
@@ -16,6 +17,7 @@ use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\TextSize;
 use Filament\Support\Enums\Width;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\Panel;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
@@ -160,17 +162,35 @@ class RegistrationsTable
             ])
             ->recordActions([
                 ActionGroup::make([
+                    DownloadPdfAction::make()
+                        ->color('gray')
+                        ->hiddenLabel()
+                        ->icon(Heroicon::OutlinedArrowDownTray)
+                        ->disabled(fn (Registration $record): bool => $record->status !== RegistrationStatus::Approved)
+                        ->pdfView('pdf.registration-proof')
+                        ->pdfData(fn (Registration $record) => [])
+                        ->pdfFilename(fn (Registration $record) => "Registration {$record->getKey()}")
+                        ->pdfFormat('a4')
+                        ->pdfDriver('dompdf')
+                        ->pdfAbility(['downloadPdf']),
                     ViewAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->visible(fn (Registration $record): bool => $record->status === RegistrationStatus::Approved),
+                        ->disabled(fn (Registration $record): bool => $record->status !== RegistrationStatus::Approved)
+                        ->authorizationTooltip()
+                        ->authorizationMessage('Available after approval'),
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->visible(fn (Registration $record): bool => $record->status !== RegistrationStatus::Approved),
+                        ->disabled(fn (Registration $record): bool => $record->status === RegistrationStatus::Approved)
+                        ->authorizationTooltip()
+                        ->authorizationMessage('Approved registrations cannot be edited'),
                     DeleteAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->disabled(fn (Registration $record): bool => $record->status !== RegistrationStatus::Draft)
+                        ->authorizationTooltip()
+                        ->authorizationMessage('Only draft registrations can be deleted'),
                 ])
                     ->buttonGroup(),
             ])
@@ -178,6 +198,7 @@ class RegistrationsTable
                 //
             ])
             ->recordUrl(null)
+            ->recordAction(null)
             ->reorderableColumns(false)
             ->queryStringIdentifier('registrations');
     }

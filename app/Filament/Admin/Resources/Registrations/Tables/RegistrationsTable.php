@@ -2,6 +2,8 @@
 
 namespace App\Filament\Admin\Resources\Registrations\Tables;
 
+use AmjadIqbal\FilamentRecordPdf\Actions\DownloadPdfAction;
+use App\Enums\RegistrationStatus;
 use App\Filament\Admin\Resources\Registrations\Actions\ReviewRegistrationAction;
 use App\Models\Period;
 use App\Models\Registration;
@@ -166,13 +168,28 @@ class RegistrationsTable
             ])
             ->recordActions([
                 ActionGroup::make([
+                    DownloadPdfAction::make()
+                        ->color('gray')
+                        ->hiddenLabel()
+                        ->icon(Heroicon::OutlinedArrowDownTray)
+                        ->disabled(fn (Registration $record): bool => $record->status !== RegistrationStatus::Approved)
+                        ->pdfView('pdf.registration-proof')
+                        ->pdfData(fn (Registration $record) => [])
+                        ->pdfFilename(fn (Registration $record) => "Registration {$record->getKey()}")
+                        ->pdfFormat('a4')
+                        ->pdfDriver('dompdf')
+                        ->pdfAbility(['downloadPdf']),
                     ViewAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->disabled(fn (Registration $record): bool => $record->status === RegistrationStatus::Draft)
+                        ->authorizationTooltip()
+                        ->authorizationMessage('Available after submission'),
                     ReviewRegistrationAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->icon(Heroicon::OutlinedCheckCircle),
+                        ->icon(Heroicon::OutlinedCheckCircle)
+                        ->disabled(fn (Registration $record): bool => $record->status === RegistrationStatus::Draft),
                 ])
                     ->buttonGroup(),
             ])
@@ -193,6 +210,7 @@ class RegistrationsTable
             ->defaultGroup('period.name', direction: 'desc')
             ->groupingSettingsHidden()
             ->recordUrl(null)
+            ->recordAction(null)
             ->reorderableColumns(false)
             ->queryStringIdentifier('registrations');
     }

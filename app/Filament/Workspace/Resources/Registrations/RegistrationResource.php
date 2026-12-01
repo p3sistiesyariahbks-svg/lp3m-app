@@ -69,6 +69,11 @@ class RegistrationResource extends Resource
         return $record->status !== RegistrationStatus::Approved;
     }
 
+    public static function canDelete(Model $record): bool
+    {
+        return $record->status === RegistrationStatus::Draft;
+    }
+
     public static function getPages(): array
     {
         return [
