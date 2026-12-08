@@ -19,7 +19,6 @@ class GalleryCategoryForm
             ->columns(1)
             ->components([
                 Section::make('Category')
-                    ->columns(1)
                     ->schema([
                         TextInput::make('name')
                             ->required()
@@ -33,7 +32,7 @@ class GalleryCategoryForm
                             ->relationship(
                                 'parent',
                                 'name',
-                                modifyQueryUsing: fn (Builder $query) => $query->where('type', TaxonomyType::Gallery),
+                                modifyQueryUsing: fn (Builder $query): Builder => $query->where('type', TaxonomyType::Gallery),
                             )
                             ->getOptionLabelFromRecordUsing(fn (Taxonomy $record): string => str_repeat('—', $record->depth)." {$record->name}")
                             ->native(false)
@@ -54,7 +53,8 @@ class GalleryCategoryForm
                             ->prefix('/category/')
                             ->visibleOn('edit')
                             ->helperText('Auto-generated from name'),
-                    ]),
+                    ])
+                    ->columns(1),
             ]);
     }
 }

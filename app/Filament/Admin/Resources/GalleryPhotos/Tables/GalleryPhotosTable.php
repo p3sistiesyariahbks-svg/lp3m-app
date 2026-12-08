@@ -48,10 +48,12 @@ class GalleryPhotosTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -83,7 +85,7 @@ class GalleryPhotosTable
             ->recordActions([
                 ActionGroup::make([
                     Action::make('preview')
-                        ->icon(Heroicon::OutlinedGlobeAlt)
+                        ->icon(Heroicon::GlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
                         ->url(fn (Gallery $record): string => route('gallery.photos.show', $record->slug))

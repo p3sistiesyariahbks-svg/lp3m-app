@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use AhmedAbdelrhman\FilamentMediaGallery\FilamentMediaGalleryPlugin;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Filament\Admin\Pages\Auth\EditProfile;
 use App\Filament\Admin\Pages\ManageGeneral;
@@ -20,6 +21,7 @@ use App\Filament\Admin\Resources\NewsCategories\NewsCategoryResource;
 use App\Filament\Admin\Resources\Pages\PageResource;
 use App\Filament\Admin\Resources\Partners\PartnerResource;
 use App\Filament\Admin\Resources\Periods\PeriodResource;
+use App\Filament\Admin\Resources\Programs\ProgramResource;
 use App\Filament\Admin\Resources\Registrations\RegistrationResource;
 use App\Filament\Admin\Resources\Roles\RoleResource;
 use App\Filament\Admin\Resources\Users\UserResource;
@@ -197,6 +199,7 @@ class AdminPanelProvider extends PanelProvider
                                 ...LocationResource::getNavigationItems(),
                                 ...PeriodResource::getNavigationItems(),
                                 ...RegistrationResource::getNavigationItems(),
+                                ...ProgramResource::getNavigationItems(),
                             ]),
                         NavigationGroup::make('Administrator')
                             ->items([
@@ -232,7 +235,7 @@ class AdminPanelProvider extends PanelProvider
                     ),
                 FilamentUnsavedChangesModalPlugin::make()
                     ->modalWidth('md')
-                    ->modalIcon('heroicon-o-exclamation-triangle')
+                    ->modalIcon(Heroicon::OutlinedExclamationTriangle)
                     ->modalIconColor('warning')
                     ->stayButtonColor('gray')
                     ->leaveButtonColor('danger'),
@@ -317,6 +320,7 @@ class AdminPanelProvider extends PanelProvider
                     ->usingMenuItemModel(MenuItem::class)
                     ->usingMenuLocationModel(MenuLocation::class)
                     ->usingResource(MenuResource::class),
+                FilamentMediaGalleryPlugin::make(),
             ])
             ->globalSearchFieldSuffix(fn (): ?string => match (Platform::detect()) {
                 Platform::Windows, Platform::Linux => 'CTRL+K',

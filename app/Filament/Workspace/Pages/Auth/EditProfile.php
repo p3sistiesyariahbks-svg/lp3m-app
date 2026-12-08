@@ -24,17 +24,16 @@ class EditProfile extends BaseEditProfile
             ->columns(1)
             ->components([
                 Section::make('User Information')
-                    ->columns(2)
                     ->schema([
                         Group::make([
                             SpatieMediaLibraryFileUpload::make('avatar')
-                                ->hiddenLabel()
                                 ->avatar()
                                 ->image()
-                                ->imageEditor()
-                                ->circleCropper()
                                 ->maxSize(2048)
                                 ->acceptedFileTypes(['image/png', 'image/jpeg'])
+                                ->hiddenLabel()
+                                ->imageEditor()
+                                ->circleCropper()
                                 ->collection('avatars')
                                 ->disk('public')
                                 ->visibility('public')
@@ -49,19 +48,20 @@ class EditProfile extends BaseEditProfile
                                 ->gap(false)
                                 ->extraAttributes(['class' => 'text-center']),
                         ])
-                            ->dense(false)
-                            ->columnSpanFull(),
-                        $this->getNameFormComponent()
-                            ->columnSpanFull(),
-                        $this->getEmailFormComponent()
-                            ->columnSpan(1),
-                        TextInput::make('phone_number')
-                            ->tel()
-                            ->minLength(6)
-                            ->maxLength(20)
-                            ->label('Phone Number')
-                            ->placeholder('+12345678900000')
-                            ->columnSpan(1),
+                            ->dense(false),
+                        $this->getNameFormComponent(),
+                        Grid::make(2)
+                            ->schema([
+                                $this->getEmailFormComponent()
+                                    ->columnSpan(1),
+                                TextInput::make('phone_number')
+                                    ->tel()
+                                    ->minLength(6)
+                                    ->maxLength(20)
+                                    ->label('Phone Number')
+                                    ->placeholder('+12345678900000')
+                                    ->columnSpan(1),
+                            ]),
                         Group::make([
                             Text::make('Leave blank to keep your current password'),
                             Grid::make(2)
@@ -81,9 +81,9 @@ class EditProfile extends BaseEditProfile
                                 ])
                                 ->dense(false),
                         ])
-                            ->dense(true)
-                            ->columnSpanFull(),
-                    ]),
+                            ->dense(true),
+                    ])
+                    ->columns(1),
             ]);
     }
 }

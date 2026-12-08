@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ProgramType;
+use App\Enums\Semester;
 use App\Enums\StatusType;
 use Database\Factories\PeriodFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -60,7 +61,9 @@ class Period extends Model
      */
     protected $fillable = [
         'name',
-        'program',
+        'program_type',
+        'academic_year',
+        'semester',
         'program_starts_at',
         'program_ends_at',
         'registration_opens_at',
@@ -78,7 +81,8 @@ class Period extends Model
     protected function casts(): array
     {
         return [
-            'program' => ProgramType::class,
+            'program_type' => ProgramType::class,
+            'semester' => Semester::class,
             'program_starts_at' => 'date',
             'program_ends_at' => 'date',
             'registration_opens_at' => 'date',
@@ -102,7 +106,7 @@ class Period extends Model
     }
 
     /**
-     * Get all of the placements for the periods.
+     * Get the placements for the period.
      */
     public function placements(): HasMany
     {
@@ -110,7 +114,7 @@ class Period extends Model
     }
 
     /**
-     * Get all of the registrations for the periods.
+     * Get the registrations for the period.
      */
     public function registrations(): HasMany
     {

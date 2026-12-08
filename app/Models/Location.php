@@ -116,7 +116,7 @@ class Location extends Model implements HasMedia, HasRichContent
     }
 
     /**
-     * Get all of the placements for the locations.
+     * Get the placements for the location.
      */
     public function placements(): HasMany
     {

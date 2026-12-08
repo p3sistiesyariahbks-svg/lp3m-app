@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             GallerySeeder::class,
             PartnerSeeder::class,
             PeriodSeeder::class,
+            ProgramSeeder::class,
         ]);
     }
 }

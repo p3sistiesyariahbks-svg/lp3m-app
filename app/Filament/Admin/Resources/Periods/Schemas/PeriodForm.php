@@ -3,12 +3,14 @@
 namespace App\Filament\Admin\Resources\Periods\Schemas;
 
 use App\Enums\ProgramType;
+use App\Enums\Semester;
 use App\Enums\StatusType;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
+use Filament\Forms\Components\ToggleButtons;
 use Filament\Schemas\Components\FusedGroup;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
@@ -36,57 +38,90 @@ class PeriodForm
                                         ->maxLength(100)
                                         ->label('Name')
                                         ->autofocus(),
-                                    Radio::make('program')
+                                    Radio::make('program_type')
                                         ->required()
                                         ->string()
                                         ->enum(ProgramType::class)
-                                        ->options(ProgramType::class)
+                                        ->options([
+                                            ProgramType::KKN->value => 'KKN',
+                                            ProgramType::Internship->value => 'Internship',
+                                            ProgramType::K2P->value => 'K2P',
+                                        ])
                                         ->default(ProgramType::KKN)
-                                        ->inline(),
+                                        ->inline()
+                                        ->validationAttribute('program type')
+                                        ->label('Program Type'),
+                                    Grid::make(2)
+                                        ->schema([
+                                            TextInput::make('academic_year')
+                                                ->required()
+                                                ->string()
+                                                ->regex('/^\d{4}\/\d{4}$/')
+                                                ->maxLength(9)
+                                                ->validationAttribute('academic year')
+                                                ->label('Academic Year')
+                                                ->placeholder('YYYY/YYYY'),
+                                            ToggleButtons::make('semester')
+                                                ->required()
+                                                ->enum(Semester::class)
+                                                ->options(Semester::class)
+                                                ->default(Semester::Odd)
+                                                ->inline()
+                                                ->grouped()
+                                                ->fullWidth()
+                                                ->validationAttribute('semester')
+                                                ->label('Semester'),
+                                        ]),
                                     Group::make([
                                         Text::make('Program Date'),
-                                        Grid::make(2)
-                                            ->schema([
-                                                DatePicker::make('program_starts_at')
-                                                    ->required()
-                                                    ->afterOrEqual('registration_closes_at')
-                                                    ->native(false)
-                                                    ->default(now()->addMonths(3))
-                                                    ->minDate(now())
-                                                    ->validationAttribute('start date')
-                                                    ->label('Start Date'),
-                                                DatePicker::make('program_ends_at')
-                                                    ->required()
-                                                    ->afterOrEqual('program_starts_at')
-                                                    ->native(false)
-                                                    ->default(now()->addMonths(6))
-                                                    ->minDate(now())
-                                                    ->validationAttribute('end date')
-                                                    ->label('End Date'),
-                                            ]),
+                                        Group::make([
+                                            Grid::make(2)
+                                                ->schema([
+                                                    DatePicker::make('program_starts_at')
+                                                        ->required()
+                                                        ->afterOrEqual('registration_closes_at')
+                                                        ->native(false)
+                                                        ->default(now()->addMonths(3))
+                                                        ->minDate(now())
+                                                        ->validationAttribute('start date')
+                                                        ->label('Start Date'),
+                                                    DatePicker::make('program_ends_at')
+                                                        ->required()
+                                                        ->afterOrEqual('program_starts_at')
+                                                        ->native(false)
+                                                        ->default(now()->addMonths(6))
+                                                        ->minDate(now())
+                                                        ->validationAttribute('end date')
+                                                        ->label('End Date'),
+                                                ]),
+                                        ])
+                                            ->dense(false),
                                     ])
                                         ->dense(),
                                     Group::make([
                                         Text::make('Registration Date'),
-                                        Grid::make(2)
-                                            ->schema([
-                                                DatePicker::make('registration_opens_at')
-                                                    ->required()
-                                                    ->afterOrEqual('today')
-                                                    ->native(false)
-                                                    ->default(now()->addDay())
-                                                    ->minDate(now())
-                                                    ->validationAttribute('open at')
-                                                    ->label('Open At'),
-                                                DatePicker::make('registration_closes_at')
-                                                    ->required()
-                                                    ->afterOrEqual('registration_opens_at')
-                                                    ->native(false)
-                                                    ->default(now()->addDay())
-                                                    ->minDate(now())
-                                                    ->validationAttribute('close at')
-                                                    ->label('Close At'),
-                                            ]),
+                                        Group::make([
+                                            Grid::make(2)
+                                                ->schema([
+                                                    DatePicker::make('registration_opens_at')
+                                                        ->required()
+                                                        ->afterOrEqual('today')
+                                                        ->native(false)
+                                                        ->default(now()->addDay())
+                                                        ->minDate(now())
+                                                        ->validationAttribute('open at')
+                                                        ->label('Open At'),
+                                                    DatePicker::make('registration_closes_at')
+                                                        ->required()
+                                                        ->afterOrEqual('registration_opens_at')
+                                                        ->native(false)
+                                                        ->default(now()->addDay())
+                                                        ->minDate(now())
+                                                        ->validationAttribute('close at')
+                                                        ->label('Close At'),
+                                                ]),
+                                        ])
+                                            ->dense(false),
                                     ])
                                         ->dense(),
                                     Grid::make(2)
@@ -113,6 +148,7 @@ class PeriodForm
                                         ->options(StatusType::class)
                                         ->native(false)
                                         ->default(StatusType::Draft)
+                                        ->label('Status')
                                         ->selectablePlaceholder(false)
                                         ->live(),
                                     FusedGroup::make([
@@ -133,7 +169,7 @@ class PeriodForm
                                     ])
                                         ->label('Publish Date & Time')
                                         ->columns(2)
-                                        ->helperText('The announcement will be published automatically at this date and time')
+                                        ->helperText('The period will be published automatically at this date and time')
                                         ->visible(fn (Get $get): bool => $get('status') === StatusType::Scheduled),
                                 ]),
                         ]),

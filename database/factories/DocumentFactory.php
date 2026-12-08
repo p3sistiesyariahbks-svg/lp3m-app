@@ -5,7 +5,6 @@ namespace Database\Factories;
 use App\Enums\StatusType;
 use App\Enums\TaxonomyType;
 use App\Models\Document;
-use App\Models\Page;
 use App\Models\Taxonomy;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -20,7 +19,7 @@ class DocumentFactory extends Factory
      */
     public function configure(): static
     {
-        return $this->afterCreating(function (Document $document) {
+        return $this->afterCreating(function (Document $document): void {
             $taxonomyIds = Taxonomy::where('type', TaxonomyType::Documents)
                 ->inRandomOrder()
                 ->limit(3)
@@ -44,7 +43,7 @@ class DocumentFactory extends Factory
     {
         return [
             'title' => fake()->sentence(),
-            'slug' => function (array $attributes) {
+            'slug' => function (array $attributes): string {
                 return Str::slug($attributes['title']);
             },
             'file_url' => 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
@@ -54,33 +53,33 @@ class DocumentFactory extends Factory
     }
 
     /**
-     * Indicate that the page is draft.
+     * Indicate that the document is draft.
      */
     public function draft(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Draft,
             'published_at' => null,
         ]);
     }
 
     /**
-     * Indicate that the page is published.
+     * Indicate that the document is published.
      */
     public function published(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Published,
             'published_at' => now(),
         ]);
     }
 
     /**
-     * Indicate that the page is scheduled.
+     * Indicate that the document is scheduled.
      */
     public function scheduled(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Scheduled,
             'published_at' => fake()->dateTimeBetween('now', '+1 week'),
         ]);

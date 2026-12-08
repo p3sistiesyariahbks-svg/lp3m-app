@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\ProgramType;
+use App\Enums\Semester;
 use App\Enums\StatusType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -13,10 +14,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('periods', function (Blueprint $table) {
+        Schema::create('periods', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->string('name');
-            $table->enum('program', ProgramType::cases());
+            $table->enum('program_type', [
+                ProgramType::KKN,
+                ProgramType::Internship,
+                ProgramType::K2P,
+            ]);
+            $table->string('academic_year');
+            $table->enum('semester', Semester::cases());
             $table->timestamp('program_starts_at');
             $table->timestamp('program_ends_at');
             $table->timestamp('registration_opens_at');

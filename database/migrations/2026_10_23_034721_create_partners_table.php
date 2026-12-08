@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('partners', function (Blueprint $table) {
+        Schema::create('partners', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->string('name');
             $table->string('url');

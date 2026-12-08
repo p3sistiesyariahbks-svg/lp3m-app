@@ -37,10 +37,12 @@ class NewsCategoriesTable
                             ->sortable()
                             ->alignEnd(),
                         TextColumn::make('creator.name')
+                            ->words(10)
                             ->searchable()
                             ->sortable()
                             ->toggleable(isToggledHiddenByDefault: true),
                         TextColumn::make('editor.name')
+                            ->words(10)
                             ->searchable()
                             ->sortable()
                             ->toggleable(isToggledHiddenByDefault: true),

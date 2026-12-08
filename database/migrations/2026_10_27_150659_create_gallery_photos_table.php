@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('gallery_photos', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->foreignUuid('gallery_id')
-                ->constrained('galleries')
-                ->onUpdate('cascade')
-                ->onDelete('cascade');
+                ->constrained('galleries', 'id')
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
             $table->string('alt')->nullable();
             $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();

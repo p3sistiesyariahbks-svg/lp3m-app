@@ -21,7 +21,7 @@ Route::get('pages/{slug}', PageController::class)
 Route::get('announcements/{slug}', AnnouncementController::class)
     ->where('slug', '[a-z0-9-]+')
     ->name('announcements.show');
-Route::get('/contact', ContactController::class)
+Route::get('contact', ContactController::class)
     ->name('contact');
 
 Route::get('news/category/{slug}', CategoryController::class)

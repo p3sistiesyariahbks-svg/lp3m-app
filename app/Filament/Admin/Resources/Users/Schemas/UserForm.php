@@ -23,17 +23,16 @@ class UserForm
             ->columns(1)
             ->components([
                 Section::make('User Information')
-                    ->columns(2)
                     ->schema([
                         Group::make([
                             SpatieMediaLibraryFileUpload::make('avatar')
-                                ->hiddenLabel()
                                 ->avatar()
                                 ->image()
-                                ->imageEditor()
-                                ->circleCropper()
                                 ->maxSize(2048)
                                 ->acceptedFileTypes(['image/png', 'image/jpeg'])
+                                ->hiddenLabel()
+                                ->imageEditor()
+                                ->circleCropper()
                                 ->collection('avatars')
                                 ->disk('public')
                                 ->visibility('public')
@@ -48,29 +47,31 @@ class UserForm
                                 ->gap(false)
                                 ->extraAttributes(['class' => 'text-center']),
                         ])
-                            ->dense(false)
-                            ->columnSpanFull(),
+                            ->dense(false),
                         TextInput::make('name')
                             ->required()
                             ->string()
                             ->minLength(3)
                             ->maxLength(255)
-                            ->autofocus()
-                            ->columnSpanFull(),
-                        TextInput::make('email')
-                            ->required()
-                            ->email()
-                            ->unique(table: 'users', column: 'email')
-                            ->live(debounce: 500)
-                            ->label('Email Address')
-                            ->columnSpan(1),
-                        TextInput::make('phone_number')
-                            ->tel()
-                            ->minLength(6)
-                            ->maxLength(20)
-                            ->label('Support Phone')
-                            ->placeholder('+12345678900000')
-                            ->columnSpan(1),
+                            ->label('Name')
+                            ->autofocus(),
+                        Grid::make(2)
+                            ->schema([
+                                TextInput::make('email')
+                                    ->required()
+                                    ->email()
+                                    ->unique(table: 'users', column: 'email')
+                                    ->label('Email Address')
+                                    ->live(debounce: 500)
+                                    ->columnSpan(1),
+                                TextInput::make('phone_number')
+                                    ->tel()
+                                    ->minLength(6)
+                                    ->maxLength(20)
+                                    ->label('Phone Number')
+                                    ->placeholder('+12345678900000')
+                                    ->columnSpan(1),
+                            ]),
                         Group::make([
                             Text::make(fn (string $operation): string => $operation === 'create'
                                 ? 'Set a secure password for the new user'
@@ -78,12 +79,13 @@ class UserForm
                             Grid::make(2)
                                 ->schema([
                                     TextInput::make('password')
-                                        ->password()
+                                        ->required(fn (string $operation): bool => $operation === 'create')
                                         ->minLength(8)
                                         ->maxLength(255)
-                                        ->required(fn (string $operation): bool => $operation === 'create')
                                         ->confirmed()
+                                        ->password()
                                         ->revealable()
+                                        ->label('Password')
                                         ->belowContent(Schema::start([
                                             Action::make('generatePassword')
                                                 ->action(function (Set $set): void {
@@ -93,24 +95,23 @@ class UserForm
                                                 }),
                                         ])),
                                     TextInput::make('password_confirmation')
-                                        ->password()
-                                        ->label('Password Confirmation')
                                         ->requiredWith('password')
+                                        ->password()
                                         ->revealable()
+                                        ->label('Password Confirmation')
                                         ->dehydrated(false),
                                 ])
                                 ->dense(false),
                         ])
-                            ->dense(true)
-                            ->columnSpanFull(),
+                            ->dense(true),
                         CheckboxList::make('roles')
                             ->required()
                             ->minItems(1)
-                            ->relationship('roles', 'name')
                             ->label('Roles')
-                            ->columns(3)
-                            ->columnSpanFull(),
-                    ]),
+                            ->relationship('roles', 'name')
+                            ->columns(3),
+                    ])
+                    ->columns(1),
             ]);
     }
 }

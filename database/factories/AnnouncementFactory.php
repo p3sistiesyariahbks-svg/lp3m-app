@@ -21,7 +21,7 @@ class AnnouncementFactory extends Factory
     {
         return [
             'title' => fake()->sentence(),
-            'slug' => function (array $attributes) {
+            'slug' => function (array $attributes): string {
                 return Str::slug($attributes['title']);
             },
             'content' => fake()
@@ -41,33 +41,33 @@ class AnnouncementFactory extends Factory
     }
 
     /**
-     * Indicate that the page is draft.
+     * Indicate that the announcement is draft.
      */
     public function draft(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Draft,
             'published_at' => null,
         ]);
     }
 
     /**
-     * Indicate that the page is published.
+     * Indicate that the announcement is published.
      */
     public function published(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Published,
             'published_at' => now(),
         ]);
     }
 
     /**
-     * Indicate that the page is scheduled.
+     * Indicate that the announcement is scheduled.
      */
     public function scheduled(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Scheduled,
             'published_at' => fake()->dateTimeBetween('now', '+1 week'),
         ]);

@@ -44,7 +44,7 @@ class DocumentForm
                                         ->label('Title')
                                         ->autofocus()
                                         ->live(true)
-                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation) {
+                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation): void {
                                             if ($operation === 'create') {
                                                 $slug = Str::slug($get('title'));
                                                 $set('slug', $slug);
@@ -83,7 +83,9 @@ class DocumentForm
                                                         ->requiredWithout('file_path')
                                                         ->prohibits('file_path')
                                                         ->markAsRequired()
+                                                        ->url()
                                                         ->activeUrl()
+                                                        ->maxLength(255)
                                                         ->validationAttribute('file url')
                                                         ->label('File URL')
                                                         ->placeholder('https://example.com')
@@ -142,6 +144,7 @@ class DocumentForm
                                         ->options(StatusType::class)
                                         ->native(false)
                                         ->default(StatusType::Draft)
+                                        ->label('Status')
                                         ->selectablePlaceholder(false)
                                         ->live(),
                                     FusedGroup::make([
@@ -201,7 +204,7 @@ class DocumentForm
                                                 ->relationship(
                                                     'parent',
                                                     'name',
-                                                    modifyQueryUsing: fn (Builder $query) => $query->where('type', TaxonomyType::Documents),
+                                                    modifyQueryUsing: fn (Builder $query): Builder => $query->where('type', TaxonomyType::Documents),
                                                 )
                                                 ->getOptionLabelFromRecordUsing(fn (Taxonomy $record): string => str_repeat('—', $record->depth)." {$record->name}")
                                                 ->native(false)
@@ -225,8 +228,7 @@ class DocumentForm
                                         ->native(false)
                                         ->preload(),
                                 ]),
-                        ])
-                            ->columnSpan(1),
+                        ]),
                     ]),
             ]);
     }

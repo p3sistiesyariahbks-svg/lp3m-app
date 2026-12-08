@@ -22,7 +22,7 @@ class GalleryFactory extends Factory
      */
     public function configure(): static
     {
-        return $this->afterMaking(function (Gallery $gallery) {
+        return $this->afterMaking(function (Gallery $gallery): void {
             $text = Html2Text::convert($gallery->content, [
                 'ignore_errors' => true,
                 'drop_links' => true,
@@ -33,7 +33,7 @@ class GalleryFactory extends Factory
                 (new SummaryTool($text))->getSummary(),
                 160
             );
-        })->afterCreating(function (Gallery $gallery) {
+        })->afterCreating(function (Gallery $gallery): void {
             $taxonomyIds = Taxonomy::where('type', TaxonomyType::Gallery)
                 ->inRandomOrder()
                 ->limit(3)

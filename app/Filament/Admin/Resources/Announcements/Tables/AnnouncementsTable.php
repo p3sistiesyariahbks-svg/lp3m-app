@@ -38,10 +38,12 @@ class AnnouncementsTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -75,7 +77,7 @@ class AnnouncementsTable
             ->recordActions([
                 ActionGroup::make([
                     Action::make('preview')
-                        ->icon(Heroicon::OutlinedGlobeAlt)
+                        ->icon(Heroicon::GlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
                         ->url(fn (Announcement $record): string => route('announcements.show', $record->slug))

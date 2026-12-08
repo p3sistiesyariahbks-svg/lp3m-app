@@ -4,8 +4,59 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9378c690329668f84341a156ec267753",
+    "content-hash": "3d59ee1aafb370bbf8952141436c37ae",
     "packages": [
+        {
+            "name": "ahmed-abdelrhman/filament-media-gallery",
+            "version": "v2.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ahmedabdelrhman2003/filament-media-gallery.git",
+                "reference": "ce270d30c032c765fc8eeb954a285a4d93455522"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ahmedabdelrhman2003/filament-media-gallery/zipball/ce270d30c032c765fc8eeb954a285a4d93455522",
+                "reference": "ce270d30c032c765fc8eeb954a285a4d93455522",
+                "shasum": ""
+            },
+            "require": {
+                "filament/filament": "^3.0 || ^4.0 || ^5.0",
+                "php": "^8.2",
+                "spatie/laravel-medialibrary": "^10.0|^11.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "AhmedAbdelrhman\\FilamentMediaGallery\\FilamentMediaGalleryServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "AhmedAbdelrhman\\FilamentMediaGallery\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "A Filament infolist entry that renders Spatie Media Library collections with image lightbox and PDF card support.",
+            "keywords": [
+                "filament",
+                "gallery",
+                "laravel",
+                "lightbox",
+                "media",
+                "spatie"
+            ],
+            "support": {
+                "issues": "https://github.com/ahmedabdelrhman2003/filament-media-gallery/issues",
+                "source": "https://github.com/ahmedabdelrhman2003/filament-media-gallery/tree/v2.1.1"
+            },
+            "time": "2026-10-30T19:02:37+00:00"
+        },
         {
             "name": "aliziodev/laravel-taxonomy",
             "version": "v2.13.0",

@@ -22,6 +22,7 @@ class DepartmentsTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('code')
+                    ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('study_programs_count')
@@ -36,10 +37,12 @@ class DepartmentsTable
                     ->sortable()
                     ->alignCenter(),
                 TextColumn::make('creator.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

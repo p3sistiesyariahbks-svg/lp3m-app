@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('documents', function (Blueprint $table) {
+        Schema::create('documents', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->string('title');
             $table->string('slug')->unique();

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('placements', function (Blueprint $table) {
+        Schema::create('placements', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->foreignUuid('period_id')
                 ->constrained('periods', 'id')

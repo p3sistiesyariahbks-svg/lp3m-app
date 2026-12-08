@@ -32,8 +32,8 @@ class PlacementsTable
                             ->weight(FontWeight::Bold)
                             ->searchable()
                             ->sortable(),
-                        TextColumn::make('period.program')
-                            ->label('Program')
+                        TextColumn::make('period.program_type')
+                            ->label('Program Type')
                             ->badge()
                             ->searchable()
                             ->sortable()
@@ -48,6 +48,7 @@ class PlacementsTable
                                 ->grow(false),
                             TextColumn::make('period.name')
                                 ->label('Period')
+                                ->words(10)
                                 ->searchable()
                                 ->sortable()
                                 ->wrap()
@@ -88,6 +89,7 @@ class PlacementsTable
                                 ->grow(false),
                             TextColumn::make('supervisor.name')
                                 ->label('Supervisor')
+                                ->words(10)
                                 ->searchable()
                                 ->sortable()
                                 ->wrap()

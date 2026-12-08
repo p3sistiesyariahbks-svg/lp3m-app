@@ -15,6 +15,7 @@ use App\Settings\AppearanceSettings;
 use App\Settings\SeoSettings;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Inertia\Response;
 use Rankbeam\Seo\Data\SEOData;
 
 class CategoryController extends Controller
@@ -30,7 +31,7 @@ class CategoryController extends Controller
         SeoSettings $seo,
         AppearanceSettings $appearance,
         ?GalleryType $gallery = null,
-    ) {
+    ): Response {
         $sortBy = $request->enum(
             'sort_by',
             SortByType::class,

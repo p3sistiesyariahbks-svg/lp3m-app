@@ -31,8 +31,8 @@ class ActivityLogsTable
                         ->dateTime()
                         ->since()
                         ->isoDateTimeTooltip()
-                        ->grow(false)
-                        ->sortable(),
+                        ->sortable()
+                        ->grow(false),
                     TextColumn::make('event')
                         ->badge()
                         ->formatStateUsing(fn (ActivityEvent $state): string => match ($state) {
@@ -47,8 +47,8 @@ class ActivityLogsTable
                             ActivityEvent::Deleted => 'danger',
                             ActivityEvent::Restored => 'info',
                         })
-                        ->grow(false)
-                        ->sortable(),
+                        ->sortable()
+                        ->grow(false),
                 ]),
                 Panel::make([
                     TextColumn::make('attribute_diff')

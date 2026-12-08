@@ -34,6 +34,7 @@ class DocumentsTable
                     ->sortable(),
                 TextColumn::make('file_url')
                     ->label('File URL')
+                    ->words(10)
                     ->openUrlInNewTab()
                     ->searchable(),
                 TextColumn::make('status')
@@ -48,10 +49,12 @@ class DocumentsTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -83,7 +86,7 @@ class DocumentsTable
             ->recordActions([
                 ActionGroup::make([
                     Action::make('preview')
-                        ->icon(Heroicon::OutlinedGlobeAlt)
+                        ->icon(Heroicon::GlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
                         ->url(fn (Document $record): string => route('documents.show', $record->slug))

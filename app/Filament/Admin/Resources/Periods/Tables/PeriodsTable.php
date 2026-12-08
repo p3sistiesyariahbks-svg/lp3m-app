@@ -22,8 +22,15 @@ class PeriodsTable
                     ->words(10)
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('program')
+                TextColumn::make('program_type')
+                    ->label('Program Type')
                     ->badge()
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('academic_year')
+                    ->label('Academic Year')
+                    ->description(fn (Period $record): string => $record->semester->getLabel())
+                    ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('placements_count')
@@ -60,10 +67,12 @@ class PeriodsTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

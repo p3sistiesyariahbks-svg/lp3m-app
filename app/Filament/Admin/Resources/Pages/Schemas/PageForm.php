@@ -41,7 +41,7 @@ class PageForm
                                         ->label('Title')
                                         ->autofocus()
                                         ->live(true)
-                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation) {
+                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation): void {
                                             if ($operation === 'create') {
                                                 $slug = Str::slug($get('title'));
                                                 $set('slug', $slug);
@@ -51,6 +51,7 @@ class PageForm
                                         ->required()
                                         ->minLength(3)
                                         ->maxLength(65535)
+                                        ->label('Content')
                                         ->toolbarAlignment(Alignment::Left)
                                         ->spatieMediaLibrary()
                                         ->mediaLibrary(false)
@@ -108,6 +109,7 @@ class PageForm
                                         ->options(StatusType::class)
                                         ->native(false)
                                         ->default(StatusType::Draft)
+                                        ->label('Status')
                                         ->selectablePlaceholder(false)
                                         ->live(),
                                     FusedGroup::make([
@@ -146,8 +148,7 @@ class PageForm
                                         ->downloadable()
                                         ->helperText('This image appears in page previews and social media shares.'),
                                 ]),
-                        ])
-                            ->columnSpan(1),
+                        ]),
                     ]),
             ]);
     }

@@ -26,7 +26,6 @@ class ReviewRegistrationAction
             ])
             ->schema([
                 ToggleButtons::make('status')
-                    ->label('Decision')
                     ->enum(RegistrationStatus::class)
                     ->options(fn (): array => [
                         RegistrationStatus::Approved->value => 'Approve',
@@ -38,10 +37,11 @@ class ReviewRegistrationAction
                         RegistrationStatus::Revision->value => 'warning',
                         RegistrationStatus::Rejected->value => 'danger',
                     ])
-                    ->validationAttribute('decision')
                     ->inline()
                     ->grouped()
                     ->fullWidth()
+                    ->validationAttribute('decision')
+                    ->label('Decision')
                     ->live()
                     ->afterStateUpdated(function (?RegistrationStatus $state, Set $set): void {
                         if ($state === RegistrationStatus::Approved) {
@@ -49,14 +49,14 @@ class ReviewRegistrationAction
                         }
                     }),
                 Textarea::make('note')
-                    ->label('Reason')
                     ->requiredIf('status', [
-                        RegistrationStatus::Revision->value,
-                        RegistrationStatus::Rejected->value,
+                        RegistrationStatus::Revision,
+                        RegistrationStatus::Rejected,
                     ])
                     ->string()
                     ->minLength(3)
                     ->maxLength(1024)
+                    ->label('Reason')
                     ->autosize(),
             ])
             ->action(function (Registration $record, array $data, Action $action): void {

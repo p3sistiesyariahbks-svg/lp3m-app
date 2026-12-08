@@ -21,7 +21,7 @@ class TaxonomyFactory extends Factory
     {
         return [
             'name' => fake()->word(),
-            'slug' => function (array $attributes) {
+            'slug' => function (array $attributes): string {
                 return Str::slug($attributes['name']);
             },
             'description' => fake()->sentence(),
@@ -32,9 +32,9 @@ class TaxonomyFactory extends Factory
     /**
      * Indicate that the taxonomy is news.
      */
-    public function news(): static
+    public function news(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'type' => TaxonomyType::News,
         ]);
     }
@@ -42,9 +42,9 @@ class TaxonomyFactory extends Factory
     /**
      * Indicate that the taxonomy is documents.
      */
-    public function documents(): static
+    public function documents(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'type' => TaxonomyType::Documents,
         ]);
     }
@@ -52,9 +52,9 @@ class TaxonomyFactory extends Factory
     /**
      * Indicate that the taxonomy is gallery.
      */
-    public function gallery(): static
+    public function gallery(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'type' => TaxonomyType::Gallery,
         ]);
     }

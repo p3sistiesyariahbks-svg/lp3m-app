@@ -77,7 +77,7 @@ class Taxonomy extends BaseTaxonomy
     protected function slugSource(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->slug ?: $this->name,
+            get: fn (): string => $this->slug ?: $this->name,
         );
     }
 

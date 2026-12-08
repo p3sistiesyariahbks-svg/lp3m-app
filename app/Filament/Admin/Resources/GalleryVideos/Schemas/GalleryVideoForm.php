@@ -44,7 +44,7 @@ class GalleryVideoForm
                                         ->label('Title')
                                         ->autofocus()
                                         ->live(true)
-                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation) {
+                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation): void {
                                             if ($operation === 'create') {
                                                 $slug = Str::slug($get('title'));
                                                 $set('slug', $slug);
@@ -52,7 +52,9 @@ class GalleryVideoForm
                                         }),
                                     TextInput::make('video_url')
                                         ->required()
+                                        ->url()
                                         ->activeUrl()
+                                        ->maxLength(255)
                                         ->validationAttribute('video url')
                                         ->label('Video URL')
                                         ->placeholder('https://example.com')
@@ -60,6 +62,7 @@ class GalleryVideoForm
                                     AdvancedRichEditor::make('content')
                                         ->nullable()
                                         ->maxLength(65535)
+                                        ->label('Content')
                                         ->toolbarAlignment(Alignment::Left)
                                         ->spatieMediaLibrary()
                                         ->mediaLibrary(false)
@@ -117,6 +120,7 @@ class GalleryVideoForm
                                         ->options(StatusType::class)
                                         ->native(false)
                                         ->default(StatusType::Draft)
+                                        ->label('Status')
                                         ->selectablePlaceholder(false)
                                         ->live(),
                                     FusedGroup::make([
@@ -125,7 +129,6 @@ class GalleryVideoForm
                                             ->afterOrEqual('today')
                                             ->hiddenLabel()
                                             ->native(false)
-                                            ->default(now()->addDay())
                                             ->default(now()->addDay())
                                             ->minDate(now())
                                             ->dehydrated(false),
@@ -177,7 +180,7 @@ class GalleryVideoForm
                                                 ->relationship(
                                                     'parent',
                                                     'name',
-                                                    modifyQueryUsing: fn (Builder $query) => $query->where('type', TaxonomyType::Gallery),
+                                                    modifyQueryUsing: fn (Builder $query): Builder => $query->where('type', TaxonomyType::Gallery),
                                                 )
                                                 ->getOptionLabelFromRecordUsing(fn (Taxonomy $record): string => str_repeat('—', $record->depth)." {$record->name}")
                                                 ->native(false)
@@ -201,8 +204,7 @@ class GalleryVideoForm
                                         ->native(false)
                                         ->preload(),
                                 ]),
-                        ])
-                            ->columnSpan(1),
+                        ]),
                     ]),
             ]);
     }

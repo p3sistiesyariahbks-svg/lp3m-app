@@ -40,7 +40,7 @@ class StudyProgramsRelationManager extends RelationManager
                     ->maxLength(100)
                     ->label('Name')
                     ->live(true)
-                    ->afterStateUpdated(function (Get $get, Set $set, string $operation) {
+                    ->afterStateUpdated(function (Get $get, Set $set, string $operation): void {
                         if ($operation === 'create') {
                             $code = Str::of($get('name'))
                                 ->acronym()
@@ -61,13 +61,13 @@ class StudyProgramsRelationManager extends RelationManager
                             ->required()
                             ->enum(DegreeLevel::class)
                             ->options(DegreeLevel::class)
-                            ->label('Degree')
-                            ->native(false),
+                            ->native(false)
+                            ->label('Degree'),
                     ]),
                 Toggle::make('is_active')
                     ->required()
                     ->label('Visibility')
-                    ->helperText('Controls whether this product appears in sales channels.')
+                    ->helperText('Controls whether this study program is active.')
                     ->inline(),
             ]);
     }
@@ -81,6 +81,7 @@ class StudyProgramsRelationManager extends RelationManager
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('code')
+                    ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('degree')

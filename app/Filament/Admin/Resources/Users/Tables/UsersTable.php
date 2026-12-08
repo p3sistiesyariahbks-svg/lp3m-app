@@ -32,16 +32,19 @@ class UsersTable
                     ->circular()
                     ->collection('avatars'),
                 TextColumn::make('name')
+                    ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('email')
                     ->label('Email Address')
+                    ->words(10)
                     ->copyable()
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('phone_number')
                     ->label('Phone Number')
                     ->placeholder('Not Provided')
+                    ->words(10)
                     ->copyable()
                     ->searchable()
                     ->sortable(),
@@ -86,8 +89,7 @@ class UsersTable
                 ActionGroup::make([
                     Impersonate::make()
                         ->color('gray')
-                        ->hiddenLabel()
-                        ->hidden(fn (User $record): bool => Guardian::userIsSuperAdmin($record)),
+                        ->hiddenLabel(),
                     Action::make('ban')
                         ->icon(Heroicon::NoSymbol)
                         ->color('gray')
@@ -97,8 +99,8 @@ class UsersTable
                         ->modalHeading(fn (Action $action): string => "Ban {$action->getRecordTitle()}")
                         ->action(fn (User $record) => $record->ban())
                         ->successNotificationTitle('Banned')
-                        ->hidden(
-                            fn (User $record): bool => $record->isBanned() || Guardian::userIsSuperAdmin($record),
+                        ->visible(
+                            fn (User $record): bool => $record->isNotBanned() && ! Guardian::userIsSuperAdmin($record),
                         ),
                     Action::make('unban')
                         ->icon(Heroicon::CheckCircle)
@@ -109,17 +111,17 @@ class UsersTable
                         ->modalHeading(fn (Action $action): string => "Unban {$action->getRecordTitle()}")
                         ->action(fn (User $record) => $record->unban())
                         ->successNotificationTitle('Unbanned')
-                        ->hidden(
-                            fn (User $record): bool => $record->isNotBanned() || Guardian::userIsSuperAdmin($record),
+                        ->visible(
+                            fn (User $record): bool => $record->isBanned() && ! Guardian::userIsSuperAdmin($record),
                         ),
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->hidden(fn (User $record): bool => Guardian::userIsSuperAdmin($record)),
+                        ->visible(fn (User $record): bool => ! Guardian::userIsSuperAdmin($record)),
                     DeleteAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->hidden(fn (User $record): bool => Guardian::userIsSuperAdmin($record)),
+                        ->visible(fn (User $record): bool => ! Guardian::userIsSuperAdmin($record)),
                 ])
                     ->buttonGroup(),
             ])

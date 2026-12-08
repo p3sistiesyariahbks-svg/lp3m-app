@@ -32,7 +32,7 @@ class DepartmentForm
                                         ->label('Name')
                                         ->autofocus()
                                         ->live(true)
-                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation) {
+                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation): void {
                                             if ($operation === 'create') {
                                                 $code = Str::of($get('name'))
                                                     ->acronym()
@@ -56,7 +56,7 @@ class DepartmentForm
                                     Toggle::make('is_active')
                                         ->required()
                                         ->label('Visibility')
-                                        ->helperText('Controls whether this product appears in sales channels.')
+                                        ->helperText('Controls whether this department is active.')
                                         ->inline(),
                                 ]),
                         ]),

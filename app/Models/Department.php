@@ -88,7 +88,7 @@ class Department extends Model
     }
 
     /**
-     * Get all of the study programs for the departments.
+     * Get the study programs for the department.
      */
     public function studyPrograms(): HasMany
     {

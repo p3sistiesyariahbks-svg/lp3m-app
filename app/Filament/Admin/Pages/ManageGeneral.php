@@ -71,6 +71,7 @@ class ManageGeneral extends SettingsPage
                                 ->nullable()
                                 ->minLength(0)
                                 ->maxLength(65535)
+                                ->label('Footer Page')
                                 ->toolbarAlignment(Alignment::Left)
                                 ->mediaLibrary(false)
                                 ->headingLevels([1, 2, 3, 4, 5, 6])
@@ -178,14 +179,13 @@ class ManageGeneral extends SettingsPage
                                 ->required()
                                 ->enum(SiteLanguage::class)
                                 ->options(SiteLanguage::class)
-                                ->label('Site Language')
                                 ->native(false)
+                                ->label('Site Language')
                                 ->columnSpanFull(),
                             Grid::make()
                                 ->schema([
                                     Select::make('timezone')
                                         ->required()
-                                        ->label('Timezone')
                                         ->options(function (): array {
                                             return collect(LocaleHelper::getTimezones())
                                                 ->mapWithKeys(fn (array $item, string $key) => [
@@ -194,11 +194,11 @@ class ManageGeneral extends SettingsPage
                                                 ->all();
                                         })
                                         ->native(false)
+                                        ->searchable()
                                         ->preload()
-                                        ->searchable(),
+                                        ->label('Timezone'),
                                     Select::make('date_format')
                                         ->required()
-                                        ->label('Date Format')
                                         ->options(function (): array {
                                             return collect(LocaleHelper::getDateFormats())
                                                 ->mapWithKeys(fn (array $item, string $key) => [
@@ -207,7 +207,8 @@ class ManageGeneral extends SettingsPage
                                                 ->all();
                                         })
                                         ->native(false)
-                                        ->preload(),
+                                        ->preload()
+                                        ->label('Date Format'),
                                 ]),
                         ]),
                 ]),

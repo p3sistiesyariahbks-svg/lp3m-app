@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Workspace\Pages\Auth\EditProfile;
 use App\Filament\Workspace\Resources\Placements\PlacementResource;
+use App\Filament\Workspace\Resources\Programs\ProgramResource;
 use App\Filament\Workspace\Resources\Registrations\RegistrationResource;
 use App\Settings\AppearanceSettings;
 use AzGasim\FilamentUnsavedChangesModal\FilamentUnsavedChangesModalPlugin;
@@ -84,6 +85,7 @@ class WorkspacePanelProvider extends PanelProvider
                             ->url(fn (): string => Dashboard::getUrl()),
                         ...PlacementResource::getNavigationItems(),
                         ...RegistrationResource::getNavigationItems(),
+                        ...ProgramResource::getNavigationItems(),
                     ]);
             })
             ->profile(EditProfile::class, isSimple: false)
@@ -107,7 +109,7 @@ class WorkspacePanelProvider extends PanelProvider
                     ),
                 FilamentUnsavedChangesModalPlugin::make()
                     ->modalWidth('md')
-                    ->modalIcon('heroicon-o-exclamation-triangle')
+                    ->modalIcon(Heroicon::OutlinedExclamationTriangle)
                     ->modalIconColor('warning')
                     ->stayButtonColor('gray')
                     ->leaveButtonColor('danger'),

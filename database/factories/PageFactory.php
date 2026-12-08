@@ -17,7 +17,7 @@ class PageFactory extends Factory
      */
     public function configure(): static
     {
-        return $this->afterCreating(function (Page $page) {
+        return $this->afterCreating(function (Page $page): void {
             $page->addMediaFromUrl('https://picsum.photos/200/300')
                 ->toMediaCollection('thumbnails', 'public');
         });
@@ -32,7 +32,7 @@ class PageFactory extends Factory
     {
         return [
             'title' => fake()->sentence(),
-            'slug' => function (array $attributes) {
+            'slug' => function (array $attributes): string {
                 return Str::slug($attributes['title']);
             },
             'content' => fake()
@@ -56,7 +56,7 @@ class PageFactory extends Factory
      */
     public function draft(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Draft,
             'published_at' => null,
         ]);
@@ -67,7 +67,7 @@ class PageFactory extends Factory
      */
     public function published(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Published,
             'published_at' => now(),
         ]);
@@ -78,7 +78,7 @@ class PageFactory extends Factory
      */
     public function scheduled(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Scheduled,
             'published_at' => fake()->dateTimeBetween('now', '+1 week'),
         ]);

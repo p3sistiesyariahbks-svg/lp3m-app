@@ -45,11 +45,13 @@ class LocationForm
                                         ->enum(RegionLevel::class)
                                         ->options(RegionLevel::class)
                                         ->default(RegionLevel::Regional)
-                                        ->inline(),
+                                        ->inline()
+                                        ->label('Level'),
                                     AdvancedRichEditor::make('content')
                                         ->required()
                                         ->minLength(3)
                                         ->maxLength(65535)
+                                        ->label('Content')
                                         ->toolbarAlignment(Alignment::Left)
                                         ->spatieMediaLibrary()
                                         ->mediaLibrary(false)
@@ -120,7 +122,7 @@ class LocationForm
                                     Toggle::make('is_active')
                                         ->required()
                                         ->label('Visibility')
-                                        ->helperText('Controls whether this product appears in sales channels.')
+                                        ->helperText('Controls whether this location is active.')
                                         ->inline(),
                                 ]),
                         ]),

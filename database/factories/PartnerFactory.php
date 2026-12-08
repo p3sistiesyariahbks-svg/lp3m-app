@@ -16,7 +16,7 @@ class PartnerFactory extends Factory
      */
     public function configure(): static
     {
-        return $this->afterCreating(function (Partner $partner) {
+        return $this->afterCreating(function (Partner $partner): void {
             $partner->addMediaFromUrl('https://picsum.photos/200/300')
                 ->toMediaCollection('logos', 'public');
         });
@@ -38,33 +38,33 @@ class PartnerFactory extends Factory
     }
 
     /**
-     * Indicate that the page is draft.
+     * Indicate that the partner is draft.
      */
     public function draft(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Draft,
             'published_at' => null,
         ]);
     }
 
     /**
-     * Indicate that the page is published.
+     * Indicate that the partner is published.
      */
     public function published(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Published,
             'published_at' => now(),
         ]);
     }
 
     /**
-     * Indicate that the page is scheduled.
+     * Indicate that the partner is scheduled.
      */
     public function scheduled(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Scheduled,
             'published_at' => fake()->dateTimeBetween('now', '+1 week'),
         ]);

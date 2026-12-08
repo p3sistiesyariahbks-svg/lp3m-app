@@ -49,7 +49,9 @@ class PartnerForm
                                         ->helperText('This image appears in the partners section.'),
                                     TextInput::make('url')
                                         ->required()
+                                        ->url()
                                         ->activeUrl()
+                                        ->maxLength(255)
                                         ->label('URL')
                                         ->placeholder('https://example.com')
                                         ->helperText('Make sure the URL is publicly accessible.'),
@@ -66,6 +68,7 @@ class PartnerForm
                                         ->options(StatusType::class)
                                         ->native(false)
                                         ->default(StatusType::Draft)
+                                        ->label('Status')
                                         ->selectablePlaceholder(false)
                                         ->live(),
                                     FusedGroup::make([

@@ -13,14 +13,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('galleries', function (Blueprint $table) {
+        Schema::create('galleries', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->enum('type', GalleryType::cases());
             $table->string('title');
             $table->string('slug')->unique();
             $table->longText('content')->nullable();
             $table->text('description')->nullable();
-            $table->text('video_url')->nullable();
+            $table->string('video_url')->nullable();
             $table->enum('status', StatusType::cases())->default(StatusType::Draft);
             $table->timestamp('published_at')->nullable();
             $table->userstampsUuid();

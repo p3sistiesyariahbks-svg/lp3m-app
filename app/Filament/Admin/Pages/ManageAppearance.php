@@ -44,7 +44,6 @@ class ManageAppearance extends SettingsPage
                                         ->required()
                                         ->string()
                                         ->enum(ThemeMode::class)
-                                        ->label('Default Theme')
                                         ->options([
                                             ThemeMode::System->value => 'System',
                                             ThemeMode::Light->value => 'Light',
@@ -55,6 +54,7 @@ class ManageAppearance extends SettingsPage
                                             ThemeMode::Light->value => 'Always start in light mode',
                                             ThemeMode::Dark->value => 'Always start in dark mode',
                                         ])
+                                        ->label('Default Theme')
                                         ->columnSpanFull(),
                                     ColorPicker::make('brand_color')
                                         ->required()
@@ -88,7 +88,6 @@ class ManageAppearance extends SettingsPage
                                     ->required()
                                     ->string()
                                     ->enum(MediaPosition::class)
-                                    ->label('Layout Style')
                                     ->options([
                                         MediaPosition::Cover->value => 'Cover',
                                         MediaPosition::Left->value => 'Left',
@@ -96,6 +95,7 @@ class ManageAppearance extends SettingsPage
                                         MediaPosition::Top->value => 'Top',
                                         MediaPosition::Bottom->value => 'Bottom',
                                     ])
+                                    ->label('Layout Style')
                                     ->live()
                                     ->columnSpanFull(),
                                 FileUpload::make('media_path')

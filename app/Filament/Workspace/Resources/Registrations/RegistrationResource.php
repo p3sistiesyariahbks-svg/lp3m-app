@@ -41,6 +41,21 @@ class RegistrationResource extends Resource
         return RegistrationsTable::configure($table);
     }
 
+    public static function canView(Model $record): bool
+    {
+        return $record->status === RegistrationStatus::Approved;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return $record->status !== RegistrationStatus::Approved;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return $record->status === RegistrationStatus::Draft;
+    }
+
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
@@ -57,21 +72,6 @@ class RegistrationResource extends Resource
         return [
             //
         ];
-    }
-
-    public static function canView(Model $record): bool
-    {
-        return $record->status === RegistrationStatus::Approved;
-    }
-
-    public static function canEdit(Model $record): bool
-    {
-        return $record->status !== RegistrationStatus::Approved;
-    }
-
-    public static function canDelete(Model $record): bool
-    {
-        return $record->status === RegistrationStatus::Draft;
     }
 
     public static function getPages(): array

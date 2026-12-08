@@ -80,8 +80,7 @@ class NewsController extends Controller
             ->limit(4)
             ->get()
             ->toResourceCollection(NewsResource::class)
-        )
-            ->as('news.suggestions');
+        )->as('news.suggestions');
 
         return Inertia::render('news/show', [
             'news' => $resource,

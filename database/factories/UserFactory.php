@@ -37,9 +37,9 @@ class UserFactory extends Factory
     /**
      * Indicate that the model's email address should be unverified.
      */
-    public function unverified(): static
+    public function unverified(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'email_verified_at' => null,
         ]);
     }
@@ -49,11 +49,11 @@ class UserFactory extends Factory
      */
     public function superAdmin(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'name' => 'Admin',
             'email' => 'admin@domain.com',
             'password' => Hash::make('password'),
-        ])->afterCreating(function (User $user) {
+        ])->afterCreating(function (User $user): void {
             Guardian::createSuperAdminRole('admin');
             Guardian::assignSuperAdminTo($user, 'admin');
         });

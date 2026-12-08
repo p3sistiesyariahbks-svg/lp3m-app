@@ -36,8 +36,7 @@ class HomeController extends Controller
             ->limit(6)
             ->get()
             ->toResourceCollection(NewsResource::class)
-        )
-            ->as('home.news');
+        )->as('home.news');
 
         $photos = Inertia::once(fn () => Gallery::query()
             ->with(['categories', 'photos.media'])
@@ -49,8 +48,7 @@ class HomeController extends Controller
             ->limit(6)
             ->get()
             ->toResourceCollection(GalleryResource::class)
-        )
-            ->as('home.gallery.photos');
+        )->as('home.gallery.photos');
 
         $videos = Inertia::once(fn () => Gallery::query()
             ->with(['categories', 'media'])
@@ -62,8 +60,7 @@ class HomeController extends Controller
             ->limit(6)
             ->get()
             ->toResourceCollection(GalleryResource::class)
-        )
-            ->as('home.gallery.videos');
+        )->as('home.gallery.videos');
 
         $announcements = Inertia::scroll(fn () => Announcement::query()
             ->where('status', StatusType::Published)

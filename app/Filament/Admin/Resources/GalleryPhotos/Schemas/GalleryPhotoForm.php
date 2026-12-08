@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\GalleryPhotos\Schemas;
 use App\Enums\StatusType;
 use App\Enums\TaxonomyType;
 use App\Models\Taxonomy;
+use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -45,7 +46,7 @@ class GalleryPhotoForm
                                         ->label('Title')
                                         ->autofocus()
                                         ->live(true)
-                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation) {
+                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation): void {
                                             if ($operation === 'create') {
                                                 $slug = Str::slug($get('title'));
                                                 $set('slug', $slug);
@@ -78,14 +79,20 @@ class GalleryPhotoForm
                                         ->label('Images')
                                         ->defaultItems(1)
                                         ->addActionLabel('Add image')
+                                        ->addActionAlignment(Alignment::Center)
+                                        ->deleteAction(
+                                            fn (Action $action) => $action->requiresConfirmation(),
+                                        )
                                         ->reorderableWithButtons()
                                         ->collapsible()
                                         ->itemLabel(fn (array $state): ?string => $state['alt'])
                                         ->minItems(1)
-                                        ->maxItems(10),
+                                        ->maxItems(10)
+                                        ->maxItemsForProcessing(50),
                                     AdvancedRichEditor::make('content')
                                         ->nullable()
                                         ->maxLength(65535)
+                                        ->label('Content')
                                         ->toolbarAlignment(Alignment::Left)
                                         ->spatieMediaLibrary()
                                         ->mediaLibrary(false)
@@ -143,6 +150,7 @@ class GalleryPhotoForm
                                         ->options(StatusType::class)
                                         ->native(false)
                                         ->default(StatusType::Draft)
+                                        ->label('Status')
                                         ->selectablePlaceholder(false)
                                         ->live(),
                                     FusedGroup::make([
@@ -186,7 +194,7 @@ class GalleryPhotoForm
                                                 ->relationship(
                                                     'parent',
                                                     'name',
-                                                    modifyQueryUsing: fn (Builder $query) => $query->where('type', TaxonomyType::Gallery),
+                                                    modifyQueryUsing: fn (Builder $query): Builder => $query->where('type', TaxonomyType::Gallery),
                                                 )
                                                 ->getOptionLabelFromRecordUsing(fn (Taxonomy $record): string => str_repeat('—', $record->depth)." {$record->name}")
                                                 ->native(false)
@@ -210,8 +218,7 @@ class GalleryPhotoForm
                                         ->native(false)
                                         ->preload(),
                                 ]),
-                        ])
-                            ->columnSpan(1),
+                        ]),
                     ]),
             ]);
     }

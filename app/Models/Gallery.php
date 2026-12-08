@@ -126,7 +126,7 @@ class Gallery extends Model implements HasMedia, HasRichContent, Viewable
     protected function slugSource(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->slug ?: $this->title,
+            get: fn (): string => $this->slug ?: $this->title,
         );
     }
 
@@ -211,7 +211,7 @@ class Gallery extends Model implements HasMedia, HasRichContent, Viewable
     }
 
     /**
-     * Get all of the photos for the gallery.
+     * Get the photos for the gallery.
      */
     public function photos(): HasMany
     {

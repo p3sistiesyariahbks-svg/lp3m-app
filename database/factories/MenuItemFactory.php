@@ -40,11 +40,11 @@ class MenuItemFactory extends Factory
      */
     public function page(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'linkable_type' => Page::class,
             'linkable_id' => Page::factory()->published(),
             'panel' => Page::class,
-            'title' => function (array $attributes) {
+            'title' => function (array $attributes): string {
                 return Page::find($attributes['linkable_id'])->title;
             },
             'url' => null,
@@ -56,7 +56,7 @@ class MenuItemFactory extends Factory
      */
     public function staticMenu(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'panel' => 'static-menu',
         ]);
     }
@@ -66,7 +66,7 @@ class MenuItemFactory extends Factory
      */
     public function customLink(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'icon' => 'heroicon-o-home',
             'classes' => 'text-sm font-bold',
             'rel' => 'nofollow noopener noreferrer',
@@ -78,7 +78,7 @@ class MenuItemFactory extends Factory
      */
     public function customText(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'url' => null,
         ]);
     }

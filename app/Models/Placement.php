@@ -116,7 +116,7 @@ class Placement extends Model
     }
 
     /**
-     * Get all of the registrations for the placements.
+     * Get the registrations for the placement.
      */
     public function registrations(): HasMany
     {

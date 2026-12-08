@@ -44,10 +44,12 @@ class PagesTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -81,7 +83,7 @@ class PagesTable
             ->recordActions([
                 ActionGroup::make([
                     Action::make('preview')
-                        ->icon(Heroicon::OutlinedGlobeAlt)
+                        ->icon(Heroicon::GlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
                         ->url(fn (Page $record): string => route('pages.show', $record->slug))

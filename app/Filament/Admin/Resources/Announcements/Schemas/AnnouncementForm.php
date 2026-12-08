@@ -40,7 +40,7 @@ class AnnouncementForm
                                         ->label('Title')
                                         ->autofocus()
                                         ->live(true)
-                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation) {
+                                        ->afterStateUpdated(function (Get $get, Set $set, string $operation): void {
                                             if ($operation === 'create') {
                                                 $slug = Str::slug($get('title'));
                                                 $set('slug', $slug);
@@ -50,6 +50,7 @@ class AnnouncementForm
                                         ->required()
                                         ->minLength(3)
                                         ->maxLength(65535)
+                                        ->label('Content')
                                         ->toolbarAlignment(Alignment::Left)
                                         ->spatieMediaLibrary()
                                         ->mediaLibrary(false)
@@ -107,6 +108,7 @@ class AnnouncementForm
                                         ->options(StatusType::class)
                                         ->native(false)
                                         ->default(StatusType::Draft)
+                                        ->label('Status')
                                         ->selectablePlaceholder(false)
                                         ->live(),
                                     FusedGroup::make([

@@ -16,7 +16,7 @@ class GalleryPhotoFactory extends Factory
      */
     public function configure(): static
     {
-        return $this->afterCreating(function (GalleryPhoto $photo) {
+        return $this->afterCreating(function (GalleryPhoto $photo): void {
             $photo->addMediaFromUrl('https://picsum.photos/200/300')
                 ->toMediaCollection('images', 'public');
         });

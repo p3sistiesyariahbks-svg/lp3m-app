@@ -59,18 +59,41 @@ class RegistrationsTable
                                 ->grow(false),
                             TextColumn::make('period.name')
                                 ->label('Period')
+                                ->words(10)
                                 ->searchable()
                                 ->sortable()
                                 ->wrap()
                                 ->alignEnd(),
                         ]),
                         Split::make([
-                            TextColumn::make('program_label')
+                            TextColumn::make('academic_year_label')
                                 ->color('gray')
-                                ->state('Program')
+                                ->state('Academic Year')
                                 ->grow(false),
-                            TextColumn::make('period.program')
-                                ->label('Program')
+                            TextColumn::make('period.academic_year')
+                                ->label('Academic Year')
+                                ->words(10)
+                                ->searchable()
+                                ->sortable()
+                                ->alignEnd(),
+                        ]),
+                        Split::make([
+                            TextColumn::make('semester_label')
+                                ->color('gray')
+                                ->state('Semester')
+                                ->grow(false),
+                            TextColumn::make('period.semester')
+                                ->label('Semester')
+                                ->sortable()
+                                ->alignEnd(),
+                        ]),
+                        Split::make([
+                            TextColumn::make('program_type_label')
+                                ->color('gray')
+                                ->state('Program Type')
+                                ->grow(false),
+                            TextColumn::make('period.program_type')
+                                ->label('Program Type')
                                 ->badge()
                                 ->searchable()
                                 ->sortable()
@@ -108,8 +131,8 @@ class RegistrationsTable
                                 ->color('gray')
                                 ->state('Activity Log'),
                             TextColumn::make('activity_log')
-                                ->state('View Log')
                                 ->color('primary')
+                                ->state('View Log')
                                 ->weight(FontWeight::SemiBold)
                                 ->grow(false)
                                 ->action(
@@ -165,7 +188,7 @@ class RegistrationsTable
                     DownloadPdfAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->icon(Heroicon::OutlinedArrowDownTray)
+                        ->icon(Heroicon::ArrowDownTray)
                         ->disabled(fn (Registration $record): bool => $record->status !== RegistrationStatus::Approved)
                         ->pdfView('pdf.registration-proof')
                         ->pdfData(fn (Registration $record) => [])

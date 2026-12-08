@@ -19,7 +19,6 @@ class DocumentCategoryForm
             ->columns(1)
             ->components([
                 Section::make('Category')
-                    ->columns(1)
                     ->schema([
                         TextInput::make('name')
                             ->required()
@@ -33,7 +32,7 @@ class DocumentCategoryForm
                             ->relationship(
                                 'parent',
                                 'name',
-                                modifyQueryUsing: fn (Builder $query) => $query->where('type', TaxonomyType::Documents),
+                                modifyQueryUsing: fn (Builder $query): Builder => $query->where('type', TaxonomyType::Documents),
                             )
                             ->getOptionLabelFromRecordUsing(fn (Taxonomy $record): string => str_repeat('—', $record->depth)." {$record->name}")
                             ->native(false)
@@ -54,7 +53,8 @@ class DocumentCategoryForm
                             ->prefix('/category/')
                             ->visibleOn('edit')
                             ->helperText('Auto-generated from name'),
-                    ]),
+                    ])
+                    ->columns(1),
             ]);
     }
 }

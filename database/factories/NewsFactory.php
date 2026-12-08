@@ -5,7 +5,6 @@ namespace Database\Factories;
 use App\Enums\StatusType;
 use App\Enums\TaxonomyType;
 use App\Models\News;
-use App\Models\Page;
 use App\Models\Taxonomy;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -23,7 +22,7 @@ class NewsFactory extends Factory
      */
     public function configure(): static
     {
-        return $this->afterMaking(function (News $news) {
+        return $this->afterMaking(function (News $news): void {
             $text = Html2Text::convert($news->content, [
                 'ignore_errors' => true,
                 'drop_links' => true,
@@ -39,7 +38,7 @@ class NewsFactory extends Factory
                 ->omitSeconds()
                 ->wpm(230)
                 ->get();
-        })->afterCreating(function (News $news) {
+        })->afterCreating(function (News $news): void {
             $taxonomyIds = Taxonomy::where('type', TaxonomyType::News)
                 ->inRandomOrder()
                 ->limit(3)
@@ -61,7 +60,7 @@ class NewsFactory extends Factory
     {
         return [
             'title' => fake()->sentence(),
-            'slug' => function (array $attributes) {
+            'slug' => function (array $attributes): string {
                 return Str::slug($attributes['title']);
             },
             'content' => fake()
@@ -81,33 +80,33 @@ class NewsFactory extends Factory
     }
 
     /**
-     * Indicate that the page is draft.
+     * Indicate that the news is draft.
      */
     public function draft(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Draft,
             'published_at' => null,
         ]);
     }
 
     /**
-     * Indicate that the page is published.
+     * Indicate that the news is published.
      */
     public function published(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Published,
             'published_at' => now(),
         ]);
     }
 
     /**
-     * Indicate that the page is scheduled.
+     * Indicate that the news is scheduled.
      */
     public function scheduled(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Scheduled,
             'published_at' => fake()->dateTimeBetween('now', '+1 week'),
         ]);

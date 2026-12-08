@@ -20,7 +20,7 @@ class MenuLocationFactory extends Factory
     {
         return [
             'menu_id' => Menu::factory(),
-            'location' => function (array $attributes) {
+            'location' => function (array $attributes): string {
                 return Menu::find($attributes['menu_id'])->name;
             },
         ];
@@ -31,7 +31,7 @@ class MenuLocationFactory extends Factory
      */
     public function header(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'location' => 'header',
         ]);
     }
@@ -41,7 +41,7 @@ class MenuLocationFactory extends Factory
      */
     public function footer(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'location' => 'footer',
         ]);
     }

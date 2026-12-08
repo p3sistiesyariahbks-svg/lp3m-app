@@ -34,6 +34,7 @@ class GalleryVideosTable
                     ->sortable(),
                 TextColumn::make('video_url')
                     ->label('Video URL')
+                    ->words(10)
                     ->openUrlInNewTab()
                     ->searchable(),
                 TextColumn::make('status')
@@ -48,10 +49,12 @@ class GalleryVideosTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -83,7 +86,7 @@ class GalleryVideosTable
             ->recordActions([
                 ActionGroup::make([
                     Action::make('preview')
-                        ->icon(Heroicon::OutlinedGlobeAlt)
+                        ->icon(Heroicon::GlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
                         ->url(fn (Gallery $record): string => route('gallery.videos.show', $record->slug))

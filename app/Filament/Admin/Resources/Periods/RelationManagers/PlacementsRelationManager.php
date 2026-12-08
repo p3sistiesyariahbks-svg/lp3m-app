@@ -36,7 +36,7 @@ class PlacementsRelationManager extends RelationManager
                     ->relationship(
                         'location',
                         'name',
-                        modifyQueryUsing: fn (Builder $query) => $query->where('is_active', true),
+                        modifyQueryUsing: fn (Builder $query): Builder => $query->where('is_active', true),
                     )
                     ->native(false)
                     ->searchable()
@@ -78,6 +78,7 @@ class PlacementsRelationManager extends RelationManager
                     ->sortable(),
                 TextColumn::make('supervisor.name')
                     ->label('Supervisor')
+                    ->words(10)
                     ->searchable()
                     ->sortable(),
                 ProgressBarColumn::make('filled')

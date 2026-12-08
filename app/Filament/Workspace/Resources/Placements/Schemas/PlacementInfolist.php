@@ -29,17 +29,24 @@ class PlacementInfolist
                         Group::make([
                             Section::make('Location Information')
                                 ->schema([
-                                    TextEntry::make('location.name')
-                                        ->label('Name'),
-                                    TextEntry::make('location.level')
-                                        ->label('Level')
-                                        ->badge(),
-                                    TextEntry::make('location.address')
-                                        ->label('Address'),
-                                    TextEntry::make('supervisor.name')
-                                        ->label('Supervisor'),
+                                    Grid::make(2)
+                                        ->schema([
+                                            TextEntry::make('location.name')
+                                                ->label('Name')
+                                                ->columnSpan(1),
+                                            TextEntry::make('location.level')
+                                                ->label('Level')
+                                                ->badge()
+                                                ->columnSpan(1),
+                                            TextEntry::make('location.address')
+                                                ->label('Address')
+                                                ->columnSpan(1),
+                                            TextEntry::make('supervisor.name')
+                                                ->label('Supervisor')
+                                                ->columnSpan(1),
+                                        ]),
                                 ])
-                                ->columns(2),
+                                ->columns(1),
                             Section::make('Description')
                                 ->schema([
                                     AdvancedRichEntry::make('location.content')

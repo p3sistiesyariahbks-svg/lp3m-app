@@ -28,7 +28,7 @@ class MenuFactory extends Factory
      */
     public function hidden(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'is_visible' => false,
         ]);
     }

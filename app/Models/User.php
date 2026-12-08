@@ -127,11 +127,19 @@ class User extends Authenticatable implements BannableInterface, HasMedia, HasRi
     }
 
     /**
-     * Get all of the placements for the users.
+     * Get the placements supervised by the user.
      */
-    public function placements(): HasMany
+    public function supervisions(): HasMany
     {
         return $this->hasMany(Placement::class, 'supervisor_id');
+    }
+
+    /**
+     * Get the registrations for the user.
+     */
+    public function registrations(): HasMany
+    {
+        return $this->hasMany(Registration::class);
     }
 
     /**
@@ -143,10 +151,18 @@ class User extends Authenticatable implements BannableInterface, HasMedia, HasRi
     }
 
     /**
-     * Get all of the guardians for the users.
+     * Get the guardians for the user.
      */
     public function guardians(): HasMany
     {
         return $this->hasMany(Guardian::class);
+    }
+
+    /**
+     * Get the programs for the user.
+     */
+    public function programs(): HasMany
+    {
+        return $this->hasMany(Program::class);
     }
 }

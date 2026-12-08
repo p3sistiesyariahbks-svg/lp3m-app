@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('locations', function (Blueprint $table) {
+        Schema::create('locations', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->string('name');
             $table->enum('level', RegionLevel::cases());

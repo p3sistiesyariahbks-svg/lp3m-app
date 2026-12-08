@@ -23,6 +23,7 @@ class RolesTable extends BaseRolesTable
             ->columns([
                 TextColumn::make('name')
                     ->label('Name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->grow(),
@@ -63,11 +64,11 @@ class RolesTable extends BaseRolesTable
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->hidden(fn (Role $record): bool => Guardian::isSuperAdminRole($record)),
+                        ->visible(fn (Role $record): bool => ! Guardian::isSuperAdminRole($record)),
                     DeleteAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->hidden(fn (Role $record): bool => Guardian::isSuperAdminRole($record)),
+                        ->visible(fn (Role $record): bool => ! Guardian::isSuperAdminRole($record)),
                 ])
                     ->buttonGroup(),
             ])

@@ -46,7 +46,7 @@ class GalleryPhotoController extends Controller
             ->root()
             ->ordered()
             ->get()
-            ->toResourceCollection(CategoryResource::class),
+            ->toResourceCollection(CategoryResource::class)
         )->as('gallery.categories');
 
         return Inertia::render('gallery/photos/list', [
@@ -88,8 +88,7 @@ class GalleryPhotoController extends Controller
             ->limit(4)
             ->get()
             ->toResourceCollection(GalleryResource::class)
-        )
-            ->as('gallery.photos.suggestions');
+        )->as('gallery.photos.suggestions');
 
         return Inertia::render('gallery/photos/show', [
             'gallery' => $resource,

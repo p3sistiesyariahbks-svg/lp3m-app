@@ -17,7 +17,6 @@ class MenuForm
             ->columns(1)
             ->components([
                 Section::make('Menu Details')
-                    ->columns(1)
                     ->schema([
                         Grid::make(4)
                             ->schema([
@@ -31,13 +30,14 @@ class MenuForm
                                     ->columnSpan(3),
                                 ToggleButtons::make('is_visible')
                                     ->required()
-                                    ->label('Visibility')
                                     ->boolean(trueLabel: 'Visible', falseLabel: 'Hidden')
                                     ->colors([1 => 'primary', 0 => 'danger'])
+                                    ->default(true)
                                     ->grouped()
-                                    ->default(true),
+                                    ->label('Visibility'),
                             ]),
-                    ]),
+                    ])
+                    ->columns(1),
             ]);
     }
 }

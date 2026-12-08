@@ -18,6 +18,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
@@ -43,6 +44,10 @@ class RegistrationForm
         return $schema
             ->columns(1)
             ->components([
+                Callout::make('Note')
+                    ->description(fn (?Registration $record): ?string => $record?->note)
+                    ->warning()
+                    ->visible(fn (?Registration $record): bool => $record?->note !== null),
                 Wizard::make([
                     Step::make('Personal Information')
                         ->key('personalInformationStep')
@@ -76,17 +81,17 @@ class RegistrationForm
                                                         ->columnSpan(1),
                                                     Select::make('study_program_id')
                                                         ->required()
+                                                        ->validationAttribute('study program')
+                                                        ->label('Study Program')
                                                         ->relationship(
                                                             name: 'studyProgram',
                                                             titleAttribute: 'name',
-                                                            modifyQueryUsing: fn (Builder $query) => $query->where('is_active', true),
+                                                            modifyQueryUsing: fn (Builder $query): Builder => $query->where('is_active', true),
                                                         )
                                                         ->getOptionLabelFromRecordUsing(fn (StudyProgram $record): string => "{$record->degree->getLabel()} - {$record->name}")
+                                                        ->native(false)
                                                         ->searchable()
                                                         ->preload()
-                                                        ->native(false)
-                                                        ->validationAttribute('study program')
-                                                        ->label('Study Program')
                                                         ->columnSpan(1),
                                                 ]),
                                             Grid::make(4)
@@ -105,8 +110,8 @@ class RegistrationForm
                                                         ->string()
                                                         ->enum(Gender::class)
                                                         ->options(Gender::class)
-                                                        ->default(Gender::Male)
                                                         ->native(false)
+                                                        ->default(Gender::Male)
                                                         ->label('Gender')
                                                         ->columnSpan(1),
                                                 ]),
@@ -134,8 +139,8 @@ class RegistrationForm
                                                         ->string()
                                                         ->enum(Religion::class)
                                                         ->options(Religion::class)
-                                                        ->default(Religion::Islam)
                                                         ->native(false)
+                                                        ->default(Religion::Islam)
                                                         ->label('Religion')
                                                         ->columnSpan(1),
                                                 ]),
@@ -158,17 +163,17 @@ class RegistrationForm
                                                         ->required()
                                                         ->string()
                                                         ->enum(LivingWith::class)
-                                                        ->validationAttribute('living with')
                                                         ->options(LivingWith::class)
-                                                        ->default(LivingWith::Parents)
                                                         ->native(false)
+                                                        ->default(LivingWith::Parents)
+                                                        ->validationAttribute('living with')
+                                                        ->label('Living With')
                                                         ->live()
                                                         ->afterStateUpdated(function (Set $set, ?LivingWith $state): void {
                                                             if ($state !== LivingWith::Other) {
                                                                 $set('living_with_other', null);
                                                             }
                                                         })
-                                                        ->label('Living With')
                                                         ->columnSpan(1),
                                                     TextInput::make('living_with_other')
                                                         ->requiredIf('living_with', LivingWith::Other)
@@ -186,19 +191,22 @@ class RegistrationForm
                                         ->schema([
                                             Group::make([
                                                 Group::make([
-                                                    Text::make('Father Detail'),
-                                                    Grid::make(4)
-                                                        ->schema([
-                                                            TextInput::make('name')
-                                                                ->nullable()
-                                                                ->string()
-                                                                ->minLength(3)
-                                                                ->maxLength(255)
-                                                                ->validationAttribute('father name')
-                                                                ->label('Father Name')
-                                                                ->live(onBlur: true)
-                                                                ->columnSpan(2),
-                                                        ]),
+                                                    Text::make('Father'),
+                                                    Group::make([
+                                                        Grid::make(4)
+                                                            ->schema([
+                                                                TextInput::make('name')
+                                                                    ->nullable()
+                                                                    ->string()
+                                                                    ->minLength(3)
+                                                                    ->maxLength(255)
+                                                                    ->validationAttribute('father name')
+                                                                    ->label('Name')
+                                                                    ->live(onBlur: true)
+                                                                    ->columnSpan(2),
+                                                            ]),
+                                                    ])
+                                                        ->dense(false),
                                                 ])
                                                     ->dense(),
                                                 Grid::make(4)
@@ -254,19 +262,22 @@ class RegistrationForm
                                                 ->relationship('father'),
                                             Group::make([
                                                 Group::make([
-                                                    Text::make('Mother Detail'),
-                                                    Grid::make(4)
-                                                        ->schema([
-                                                            TextInput::make('name')
-                                                                ->nullable()
-                                                                ->string()
-                                                                ->minLength(3)
-                                                                ->maxLength(255)
-                                                                ->validationAttribute('mother name')
-                                                                ->label('Mother Name')
-                                                                ->live(onBlur: true)
-                                                                ->columnSpan(2),
-                                                        ]),
+                                                    Text::make('Mother'),
+                                                    Group::make([
+                                                        Grid::make(4)
+                                                            ->schema([
+                                                                TextInput::make('name')
+                                                                    ->nullable()
+                                                                    ->string()
+                                                                    ->minLength(3)
+                                                                    ->maxLength(255)
+                                                                    ->validationAttribute('mother name')
+                                                                    ->label('Name')
+                                                                    ->live(onBlur: true)
+                                                                    ->columnSpan(2),
+                                                            ]),
+                                                    ])
+                                                        ->dense(false),
                                                 ])
                                                     ->dense(),
                                                 Grid::make(4)
@@ -361,12 +372,12 @@ class RegistrationForm
                                                 ->schema([
                                                     SpatieMediaLibraryFileUpload::make('computer_certificate')
                                                         ->required()
+                                                        ->maxSize(5120)
                                                         ->acceptedFileTypes([
                                                             'image/jpeg',
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
-                                                        ->maxSize(5120)
                                                         ->validationAttribute('computer certificate')
                                                         ->label('Computer Certificate')
                                                         ->collection('computer-certificate')
@@ -380,12 +391,12 @@ class RegistrationForm
                                                 ->schema([
                                                     SpatieMediaLibraryFileUpload::make('skpi_certificate')
                                                         ->required()
+                                                        ->maxSize(5120)
                                                         ->acceptedFileTypes([
                                                             'image/jpeg',
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
-                                                        ->maxSize(5120)
                                                         ->validationAttribute('SKPI certificate')
                                                         ->label('SKPI Certificate')
                                                         ->collection('skpi-certificate')
@@ -399,12 +410,12 @@ class RegistrationForm
                                                 ->schema([
                                                     SpatieMediaLibraryFileUpload::make('parental_consent')
                                                         ->required()
+                                                        ->maxSize(5120)
                                                         ->acceptedFileTypes([
                                                             'image/jpeg',
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
-                                                        ->maxSize(5120)
                                                         ->validationAttribute('parental consent letter')
                                                         ->label('Parental Consent Letter')
                                                         ->collection('parental-consent-letter')
@@ -430,12 +441,12 @@ class RegistrationForm
                                                 ->schema([
                                                     SpatieMediaLibraryFileUpload::make('id_card')
                                                         ->required()
+                                                        ->maxSize(5120)
                                                         ->acceptedFileTypes([
                                                             'image/jpeg',
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
-                                                        ->maxSize(5120)
                                                         ->validationAttribute('ID card')
                                                         ->label('ID Card')
                                                         ->collection('id-card')
@@ -453,12 +464,12 @@ class RegistrationForm
                                                 ->schema([
                                                     SpatieMediaLibraryFileUpload::make('receipt')
                                                         ->required()
+                                                        ->maxSize(5120)
                                                         ->acceptedFileTypes([
                                                             'image/jpeg',
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
-                                                        ->maxSize(5120)
                                                         ->label('Receipt')
                                                         ->collection('receipt')
                                                         ->multiple(false)
@@ -507,21 +518,15 @@ class RegistrationForm
                                                         )
                                                         ->placeholder('-')
                                                         ->columnSpan(1),
-                                                ]),
-                                            Grid::make(4)
-                                                ->schema([
                                                     TextEntry::make('studentProfile.name')
                                                         ->label('Full Name')
                                                         ->placeholder('-')
-                                                        ->columnSpan(2),
+                                                        ->columnSpan(1),
                                                     TextEntry::make('studentProfile.gender')
                                                         ->label('Gender')
                                                         ->badge()
                                                         ->placeholder('-')
                                                         ->columnSpan(1),
-                                                ]),
-                                            Grid::make(4)
-                                                ->schema([
                                                     TextEntry::make('studentProfile.birth_place')
                                                         ->label('Place of Birth')
                                                         ->placeholder('-')
@@ -535,9 +540,6 @@ class RegistrationForm
                                                         ->label('Religion')
                                                         ->placeholder('-')
                                                         ->columnSpan(1),
-                                                ]),
-                                            Grid::make(4)
-                                                ->schema([
                                                     TextEntry::make('studentProfile.address')
                                                         ->label('Residential Address')
                                                         ->placeholder('-')
@@ -556,207 +558,219 @@ class RegistrationForm
                                     Section::make('Parent Information')
                                         ->schema([
                                             Group::make([
-                                                Text::make('Father Detail'),
-                                                Grid::make(4)
-                                                    ->schema([
-                                                        TextEntry::make('father.name')
-                                                            ->label('Name')
-                                                            ->placeholder('-')
-                                                            ->columnSpan(1),
-                                                        TextEntry::make('father.birth_place')
-                                                            ->label('Place of Birth')
-                                                            ->placeholder('-')
-                                                            ->columnSpan(1),
-                                                        TextEntry::make('father.birth_date')
-                                                            ->label('Date of Birth')
-                                                            ->date()
-                                                            ->placeholder('-')
-                                                            ->columnSpan(1),
-                                                        TextEntry::make('father.education')
-                                                            ->label('Education')
-                                                            ->placeholder('-')
-                                                            ->columnSpan(1),
-                                                    ]),
+                                                Text::make('Father'),
+                                                Group::make([
+                                                    Grid::make(4)
+                                                        ->schema([
+                                                            TextEntry::make('father.name')
+                                                                ->label('Name')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('father.birth_place')
+                                                                ->label('Place of Birth')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('father.birth_date')
+                                                                ->label('Date of Birth')
+                                                                ->date()
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('father.education')
+                                                                ->label('Education')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('father.occupation')
+                                                                ->label('Occupation')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('father.address')
+                                                                ->label('Full Address')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                        ]),
+                                                ])
+                                                    ->dense(false),
                                             ])
                                                 ->dense(),
-                                            Grid::make(4)
-                                                ->schema([
-                                                    TextEntry::make('father.occupation')
-                                                        ->label('Occupation')
-                                                        ->placeholder('-')
-                                                        ->columnSpan(1),
-                                                    TextEntry::make('father.address')
-                                                        ->label('Full Address')
-                                                        ->placeholder('-')
-                                                        ->columnSpan(1),
-                                                ]),
                                             Group::make([
-                                                Text::make('Mother Detail'),
-                                                Grid::make(4)
-                                                    ->schema([
-                                                        TextEntry::make('mother.name')
-                                                            ->label('Name')
-                                                            ->placeholder('-')
-                                                            ->columnSpan(1),
-                                                        TextEntry::make('mother.birth_place')
-                                                            ->label('Place of Birth')
-                                                            ->placeholder('-')
-                                                            ->columnSpan(1),
-                                                        TextEntry::make('mother.birth_date')
-                                                            ->label('Date of Birth')
-                                                            ->date()
-                                                            ->placeholder('-')
-                                                            ->columnSpan(1),
-                                                        TextEntry::make('mother.education')
-                                                            ->label('Education')
-                                                            ->placeholder('-')
-                                                            ->columnSpan(1),
-                                                    ]),
+                                                Text::make('Mother'),
+                                                Group::make([
+                                                    Grid::make(4)
+                                                        ->schema([
+                                                            TextEntry::make('mother.name')
+                                                                ->label('Name')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('mother.birth_place')
+                                                                ->label('Place of Birth')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('mother.birth_date')
+                                                                ->label('Date of Birth')
+                                                                ->date()
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('mother.education')
+                                                                ->label('Education')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('mother.occupation')
+                                                                ->label('Occupation')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                            TextEntry::make('mother.address')
+                                                                ->label('Full Address')
+                                                                ->placeholder('-')
+                                                                ->columnSpan(1),
+                                                        ]),
+                                                ])
+                                                    ->dense(false),
                                             ])
                                                 ->dense(),
+                                        ])
+                                        ->columns(1),
+                                    Section::make('Contact Information')
+                                        ->schema([
                                             Grid::make(4)
                                                 ->schema([
-                                                    TextEntry::make('mother.occupation')
-                                                        ->label('Occupation')
+                                                    TextEntry::make('user.email')
+                                                        ->label('Email Address')
                                                         ->placeholder('-')
                                                         ->columnSpan(1),
-                                                    TextEntry::make('mother.address')
-                                                        ->label('Full Address')
+                                                    TextEntry::make('user.phone_number')
+                                                        ->label('Phone Number')
                                                         ->placeholder('-')
                                                         ->columnSpan(1),
                                                 ]),
                                         ])
                                         ->columns(1),
-                                    Section::make('Contact Information')
-                                        ->schema([
-                                            TextEntry::make('user.email')
-                                                ->label('Email Address')
-                                                ->placeholder('-')
-                                                ->columnSpan(1),
-                                            TextEntry::make('user.phone_number')
-                                                ->label('Phone Number')
-                                                ->placeholder('-')
-                                                ->columnSpan(1),
-                                        ])
-                                        ->columns(4),
                                     Section::make('Documents')
                                         ->schema([
-                                            Actions::make([
-                                                MediaAction::make('computer_certificate')
-                                                    ->label('View Computer Certificate')
-                                                    ->link()
-                                                    ->icon(Heroicon::OutlinedDocumentText)
-                                                    ->modalHeading('Computer Certificate')
-                                                    ->modalWidth(Width::TwoExtraLarge)
-                                                    ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
-                                                    ->media(fn (Registration $record): ?string => $record->getFirstMedia('computer-certificate')
-                                                        ?->getTemporaryUrl(now()->addMinutes(5)),
-                                                    )
-                                                    ->disabled(fn (Registration $record): bool => ! $record->hasMedia('computer-certificate')),
-                                            ])
-                                                ->label('Computer Certificate')
-                                                ->columnSpan(1),
-                                            Actions::make([
-                                                MediaAction::make('skpi_certificate')
-                                                    ->label('View SKPI Certificate')
-                                                    ->link()
-                                                    ->icon(Heroicon::OutlinedDocumentText)
-                                                    ->modalHeading('SKPI Certificate')
-                                                    ->modalWidth(Width::TwoExtraLarge)
-                                                    ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
-                                                    ->media(fn (Registration $record): ?string => $record->getFirstMedia('skpi-certificate')
-                                                        ?->getTemporaryUrl(now()->addMinutes(5)),
-                                                    )
-                                                    ->disabled(fn (Registration $record): bool => ! $record->hasMedia('skpi-certificate')),
-                                            ])
-                                                ->label('SKPI Certificate')
-                                                ->columnSpan(1),
-                                            Actions::make([
-                                                MediaAction::make('parental_consent_letter')
-                                                    ->label('View Parental Consent Letter')
-                                                    ->link()
-                                                    ->icon(Heroicon::OutlinedDocumentText)
-                                                    ->modalHeading('Parental Consent Letter')
-                                                    ->modalWidth(Width::TwoExtraLarge)
-                                                    ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
-                                                    ->media(fn (Registration $record): ?string => $record->getFirstMedia('parental-consent-letter')
-                                                        ?->getTemporaryUrl(now()->addMinutes(5)),
-                                                    )
-                                                    ->disabled(fn (Registration $record): bool => ! $record->hasMedia('parental-consent-letter')),
-                                            ])
-                                                ->label('Parental Consent Letter')
-                                                ->columnSpan(1),
+                                            Grid::make(4)
+                                                ->schema([
+                                                    Actions::make([
+                                                        MediaAction::make('computer_certificate')
+                                                            ->label('View Computer Certificate')
+                                                            ->link()
+                                                            ->icon(Heroicon::OutlinedDocumentText)
+                                                            ->modalHeading('Computer Certificate')
+                                                            ->modalWidth(Width::TwoExtraLarge)
+                                                            ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
+                                                            ->media(fn (Registration $record): ?string => $record->getFirstMedia('computer-certificate')
+                                                                ?->getTemporaryUrl(now()->addMinutes(5)),
+                                                            )
+                                                            ->disabled(fn (Registration $record): bool => ! $record->hasMedia('computer-certificate')),
+                                                    ])
+                                                        ->label('Computer Certificate')
+                                                        ->columnSpan(1),
+                                                    Actions::make([
+                                                        MediaAction::make('skpi_certificate')
+                                                            ->label('View SKPI Certificate')
+                                                            ->link()
+                                                            ->icon(Heroicon::OutlinedDocumentText)
+                                                            ->modalHeading('SKPI Certificate')
+                                                            ->modalWidth(Width::TwoExtraLarge)
+                                                            ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
+                                                            ->media(fn (Registration $record): ?string => $record->getFirstMedia('skpi-certificate')
+                                                                ?->getTemporaryUrl(now()->addMinutes(5)),
+                                                            )
+                                                            ->disabled(fn (Registration $record): bool => ! $record->hasMedia('skpi-certificate')),
+                                                    ])
+                                                        ->label('SKPI Certificate')
+                                                        ->columnSpan(1),
+                                                    Actions::make([
+                                                        MediaAction::make('parental_consent_letter')
+                                                            ->label('View Parental Consent Letter')
+                                                            ->link()
+                                                            ->icon(Heroicon::OutlinedDocumentText)
+                                                            ->modalHeading('Parental Consent Letter')
+                                                            ->modalWidth(Width::TwoExtraLarge)
+                                                            ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
+                                                            ->media(fn (Registration $record): ?string => $record->getFirstMedia('parental-consent-letter')
+                                                                ?->getTemporaryUrl(now()->addMinutes(5)),
+                                                            )
+                                                            ->disabled(fn (Registration $record): bool => ! $record->hasMedia('parental-consent-letter')),
+                                                    ])
+                                                        ->label('Parental Consent Letter')
+                                                        ->columnSpan(1),
+                                                ]),
                                         ])
-                                        ->columns(4),
+                                        ->columns(1),
                                     Section::make('Payment')
                                         ->schema([
-                                            Actions::make([
-                                                MediaAction::make('id_card')
-                                                    ->label('View ID Card')
-                                                    ->link()
-                                                    ->icon(Heroicon::OutlinedDocumentText)
-                                                    ->modalHeading('ID Card')
-                                                    ->modalWidth(Width::TwoExtraLarge)
-                                                    ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
-                                                    ->media(fn (Registration $record): ?string => $record->getFirstMedia('id-card')
-                                                        ?->getTemporaryUrl(now()->addMinutes(5)),
-                                                    )
-                                                    ->disabled(fn (Registration $record): bool => ! $record->hasMedia('id-card')),
-                                            ])
-                                                ->label('ID Card')
-                                                ->columnSpan(1),
-                                            Actions::make([
-                                                MediaAction::make('receipt')
-                                                    ->label('View Receipt')
-                                                    ->link()
-                                                    ->icon(Heroicon::OutlinedDocumentText)
-                                                    ->modalHeading('Receipt')
-                                                    ->modalWidth(Width::TwoExtraLarge)
-                                                    ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
-                                                    ->media(fn (Registration $record): ?string => $record->getFirstMedia('receipt')
-                                                        ?->getTemporaryUrl(now()->addMinutes(5)),
-                                                    )
-                                                    ->disabled(fn (Registration $record): bool => ! $record->hasMedia('receipt')),
-                                            ])
-                                                ->label('Receipt')
-                                                ->columnSpan(1),
-                                            TextEntry::make('period.fee')
-                                                ->label('Bill')
-                                                ->money('IDR', locale: 'id', decimalPlaces: 0)
-                                                ->placeholder('-')
-                                                ->columnSpan(1),
-                                            TextEntry::make('amount')
-                                                ->label('Paid')
-                                                ->money('IDR', locale: 'id', decimalPlaces: 0)
-                                                ->placeholder('-')
-                                                ->columnSpan(1),
+                                            Grid::make(4)
+                                                ->schema([
+                                                    Actions::make([
+                                                        MediaAction::make('id_card')
+                                                            ->label('View ID Card')
+                                                            ->link()
+                                                            ->icon(Heroicon::OutlinedDocumentText)
+                                                            ->modalHeading('ID Card')
+                                                            ->modalWidth(Width::TwoExtraLarge)
+                                                            ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
+                                                            ->media(fn (Registration $record): ?string => $record->getFirstMedia('id-card')
+                                                                ?->getTemporaryUrl(now()->addMinutes(5)),
+                                                            )
+                                                            ->disabled(fn (Registration $record): bool => ! $record->hasMedia('id-card')),
+                                                    ])
+                                                        ->label('ID Card')
+                                                        ->columnSpan(1),
+                                                    Actions::make([
+                                                        MediaAction::make('receipt')
+                                                            ->label('View Receipt')
+                                                            ->link()
+                                                            ->icon(Heroicon::OutlinedDocumentText)
+                                                            ->modalHeading('Receipt')
+                                                            ->modalWidth(Width::TwoExtraLarge)
+                                                            ->modalContent(fn (MediaAction $action): View|Htmlable => $action->getContentView())
+                                                            ->media(fn (Registration $record): ?string => $record->getFirstMedia('receipt')
+                                                                ?->getTemporaryUrl(now()->addMinutes(5)),
+                                                            )
+                                                            ->disabled(fn (Registration $record): bool => ! $record->hasMedia('receipt')),
+                                                    ])
+                                                        ->label('Receipt')
+                                                        ->columnSpan(1),
+                                                    TextEntry::make('period.fee')
+                                                        ->label('Bill')
+                                                        ->money('IDR', locale: 'id', decimalPlaces: 0)
+                                                        ->placeholder('-')
+                                                        ->columnSpan(1),
+                                                    TextEntry::make('amount')
+                                                        ->label('Paid')
+                                                        ->money('IDR', locale: 'id', decimalPlaces: 0)
+                                                        ->placeholder('-')
+                                                        ->columnSpan(1),
+                                                ]),
                                         ])
-                                        ->columns(4),
+                                        ->columns(1),
                                     Section::make('Location Information')
                                         ->schema([
-                                            TextEntry::make('placement.location.name')
-                                                ->label('Name')
-                                                ->placeholder('-')
-                                                ->columnSpan(1),
-                                            TextEntry::make('placement.location.level')
-                                                ->label('Level')
-                                                ->badge()
-                                                ->placeholder('-')
-                                                ->columnSpan(1),
-                                            TextEntry::make('placement.location.address')
-                                                ->label('Address')
-                                                ->placeholder('-')
-                                                ->columnSpan(1),
-                                            TextEntry::make('placement.supervisor.name')
-                                                ->label('Supervisor')
-                                                ->placeholder('-')
-                                                ->columnSpan(1),
+                                            Grid::make(4)
+                                                ->schema([
+                                                    TextEntry::make('placement.location.name')
+                                                        ->label('Name')
+                                                        ->placeholder('-')
+                                                        ->columnSpan(1),
+                                                    TextEntry::make('placement.location.level')
+                                                        ->label('Level')
+                                                        ->badge()
+                                                        ->placeholder('-')
+                                                        ->columnSpan(1),
+                                                    TextEntry::make('placement.location.address')
+                                                        ->label('Address')
+                                                        ->placeholder('-')
+                                                        ->columnSpan(1),
+                                                    TextEntry::make('placement.supervisor.name')
+                                                        ->label('Supervisor')
+                                                        ->placeholder('-')
+                                                        ->columnSpan(1),
+                                                ]),
                                         ])
-                                        ->columns(4),
+                                        ->columns(1),
                                     Checkbox::make('agreement')
-                                        ->label('I declare that all the information I have provided is true and correct.')
                                         ->accepted()
                                         ->validationMessages(['accepted' => 'You must confirm that your data is correct before finishing.'])
+                                        ->label('I declare that all the information I have provided is true and correct.')
                                         ->dehydrated(false),
                                 ])
                                 ->lazyLoaded(),

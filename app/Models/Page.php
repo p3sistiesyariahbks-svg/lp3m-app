@@ -114,7 +114,7 @@ class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Vie
     protected function slugSource(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->slug ?: $this->title,
+            get: fn (): string => $this->slug ?: $this->title,
         );
     }
 

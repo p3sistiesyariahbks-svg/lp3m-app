@@ -46,7 +46,7 @@ class GalleryVideoController extends Controller
             ->root()
             ->ordered()
             ->get()
-            ->toResourceCollection(CategoryResource::class),
+            ->toResourceCollection(CategoryResource::class)
         )->as('gallery.categories');
 
         return Inertia::render('gallery/videos/list', [
@@ -88,8 +88,7 @@ class GalleryVideoController extends Controller
             ->limit(4)
             ->get()
             ->toResourceCollection(GalleryResource::class)
-        )
-            ->as('gallery.videos.suggestions');
+        )->as('gallery.videos.suggestions');
 
         return Inertia::render('gallery/videos/show', [
             'gallery' => $resource,

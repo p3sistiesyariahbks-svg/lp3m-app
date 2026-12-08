@@ -20,7 +20,7 @@ class DepartmentFactory extends Factory
     {
         return [
             'name' => fake()->words(4, true),
-            'code' => function (array $attributes) {
+            'code' => function (array $attributes): string {
                 return Str::of($attributes['name'])
                     ->acronym()
                     ->upper()
@@ -35,7 +35,7 @@ class DepartmentFactory extends Factory
      */
     public function active(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'is_active' => true,
         ]);
     }
@@ -45,7 +45,7 @@ class DepartmentFactory extends Factory
      */
     public function inactive(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'is_active' => false,
         ]);
     }

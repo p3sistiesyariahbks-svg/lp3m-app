@@ -19,7 +19,7 @@ class RegistrationFactory extends Factory
      */
     public function configure(): static
     {
-        return $this->afterCreating(function (Registration $registration) {
+        return $this->afterCreating(function (Registration $registration): void {
             $registration->placement?->increment('filled');
         });
     }
@@ -75,7 +75,7 @@ class RegistrationFactory extends Factory
             'note' => null,
             'reviewed_by' => null,
             'reviewed_at' => null,
-        ])->afterCreating(function (Registration $registration) {
+        ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
                 ->toMediaCollection('computer-certificate', 'local');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
@@ -103,7 +103,7 @@ class RegistrationFactory extends Factory
             'note' => null,
             'reviewed_by' => User::factory(),
             'reviewed_at' => now(),
-        ])->afterCreating(function (Registration $registration) {
+        ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
                 ->toMediaCollection('computer-certificate', 'local');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
@@ -131,7 +131,7 @@ class RegistrationFactory extends Factory
             'note' => 'Please re-upload a clearer ID card.',
             'reviewed_by' => User::factory(),
             'reviewed_at' => now(),
-        ])->afterCreating(function (Registration $registration) {
+        ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
                 ->toMediaCollection('computer-certificate', 'local');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
@@ -159,7 +159,7 @@ class RegistrationFactory extends Factory
             'note' => 'Registration documents are incomplete.',
             'reviewed_by' => User::factory(),
             'reviewed_at' => now(),
-        ])->afterCreating(function (Registration $registration) {
+        ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
                 ->toMediaCollection('computer-certificate', 'local');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')

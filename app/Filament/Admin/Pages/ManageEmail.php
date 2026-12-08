@@ -42,10 +42,10 @@ class ManageEmail extends SettingsPage
                                         ->required()
                                         ->string()
                                         ->enum(MailDriver::class)
-                                        ->validationAttribute('mail driver')
-                                        ->label('Mail Driver')
                                         ->options(MailDriver::class)
                                         ->native(false)
+                                        ->validationAttribute('mail driver')
+                                        ->label('Mail Driver')
                                         ->selectablePlaceholder(false)
                                         ->live(),
                                     TextInput::make('postmark_api_key')
@@ -81,7 +81,7 @@ class ManageEmail extends SettingsPage
                                         ->maxLength(100)
                                         ->validationAttribute('smtp host')
                                         ->label('SMTP Host')
-                                        ->prefixIcon(Heroicon::OutlinedServerStack)
+                                        ->prefixIcon(Heroicon::ServerStack)
                                         ->placeholder('smtp.example.com'),
                                     TextInput::make('smtp_port')
                                         ->requiredIf('mail_driver', MailDriver::Smtp)

@@ -37,7 +37,7 @@ class GuardianFactory extends Factory
      */
     public function father(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'relation' => GuardianRelation::Father,
         ]);
     }
@@ -47,7 +47,7 @@ class GuardianFactory extends Factory
      */
     public function mother(): Factory
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'relation' => GuardianRelation::Mother,
         ]);
     }

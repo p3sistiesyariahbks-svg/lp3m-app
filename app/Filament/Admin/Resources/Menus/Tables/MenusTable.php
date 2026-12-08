@@ -20,6 +20,7 @@ class MenusTable
             ->columns([
                 TextColumn::make('name')
                     ->label('Name')
+                    ->words(10)
                     ->searchable()
                     ->sortable()
                     ->grow(),
