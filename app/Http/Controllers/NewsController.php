@@ -40,7 +40,7 @@ class NewsController extends Controller
         $categories = Inertia::once(fn () => Taxonomy::query()
             ->type(TaxonomyType::News->value)
             ->root()
-            ->ordered()
+            ->orderBy('lft')
             ->get()
             ->toResourceCollection(CategoryResource::class)
         )->as('news.categories');
@@ -61,19 +61,17 @@ class NewsController extends Controller
     public function show(string $slug): Response
     {
         $news = News::query()
-            ->with(['categories', 'views', 'media'])
-            ->where([
-                'slug' => $slug,
-                'status' => StatusType::Published,
-            ])
+            ->with(['categories', 'media'])
+            ->where('slug', $slug)
+            ->where('status', StatusType::Published)
             ->firstOrFail();
 
-        views($news)->record();
+        views($news)->cooldown(now()->addHour())->record();
 
         $resource = $news->toResource(NewsResource::class);
 
         $suggestions = Inertia::once(fn () => News::query()
-            ->with(['categories', 'views', 'media'])
+            ->with(['categories', 'media'])
             ->where('status', StatusType::Published)
             ->whereKeyNot($news->getKey())
             ->inRandomOrder()

@@ -14,8 +14,6 @@ class RegisterPlacementAction
         return Action::make('register')
             ->label('Register')
             ->icon(Heroicon::PencilSquare)
-            ->color('primary')
-            ->button()
             ->requiresConfirmation()
             ->modalHeading('Confirm Registration')
             ->modalDescription(fn (Placement $record): string => "Are you sure you want to register for {$record->location->name}?")

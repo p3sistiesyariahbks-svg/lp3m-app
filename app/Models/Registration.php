@@ -120,20 +120,15 @@ class Registration extends Model implements HasMedia
      */
     public function registerMediaCollections(): void
     {
-        $this
-            ->addMediaCollection('computer-certificate')
+        $this->addMediaCollection('computer-certificate')
             ->useDisk('local');
-        $this
-            ->addMediaCollection('skpi-certificate')
+        $this->addMediaCollection('skpi-certificate')
             ->useDisk('local');
-        $this
-            ->addMediaCollection('parental-consent-letter')
+        $this->addMediaCollection('parental-consent-letter')
             ->useDisk('local');
-        $this
-            ->addMediaCollection('id-card')
+        $this->addMediaCollection('id-card')
             ->useDisk('local');
-        $this
-            ->addMediaCollection('receipt')
+        $this->addMediaCollection('receipt')
             ->useDisk('local');
     }
 

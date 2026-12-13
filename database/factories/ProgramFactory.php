@@ -67,6 +67,8 @@ class ProgramFactory extends Factory
             'note' => null,
             'reviewed_by' => null,
             'reviewed_at' => null,
+            'graded_by' => null,
+            'graded_at' => null,
         ];
     }
 

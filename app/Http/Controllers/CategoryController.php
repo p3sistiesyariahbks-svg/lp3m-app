@@ -60,10 +60,8 @@ class CategoryController extends Controller
                 ->toResourceCollection(DocumentResource::class),
             TaxonomyType::Gallery => $category->galleries()
                 ->with(['categories', 'media', 'photos.media'])
-                ->where([
-                    'galleries.type' => $gallery,
-                    'galleries.status' => StatusType::Published,
-                ])
+                ->where('galleries.type', $gallery)
+                ->where('galleries.status', StatusType::Published)
                 ->sortBy($sortBy)
                 ->paginate(perPage: $appearance->items_per_page)
                 ->withQueryString()
@@ -75,7 +73,7 @@ class CategoryController extends Controller
         $categories = Inertia::once(fn () => Taxonomy::query()
             ->type($type->value)
             ->root()
-            ->ordered()
+            ->orderBy('lft')
             ->get()
             ->toResourceCollection(CategoryResource::class)
         )->as("{$type->value}.categories");

@@ -17,7 +17,8 @@ class ListNewsCategories extends ListRecords implements HasExpandableRows
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()
+                ->label('New Category'),
         ];
     }
 }

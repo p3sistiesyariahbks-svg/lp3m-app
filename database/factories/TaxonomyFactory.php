@@ -20,7 +20,7 @@ class TaxonomyFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->word(),
+            'name' => fake()->unique()->word(),
             'slug' => function (array $attributes): string {
                 return Str::slug($attributes['name']);
             },

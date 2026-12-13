@@ -19,11 +19,13 @@ class LocationsTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('Name')
                     ->description(fn (Location $record): ?string => $record->address)
                     ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('level')
+                    ->label('Level')
                     ->badge()
                     ->searchable()
                     ->sortable(),
@@ -32,24 +34,26 @@ class LocationsTable
                     ->sortable()
                     ->alignCenter(),
                 TextColumn::make('creator.name')
+                    ->label('Creator')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->label('Editor')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
-                    ->label('Created')
+                    ->label('Created At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->label('Updated')
+                    ->label('Updated At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -72,9 +76,12 @@ class LocationsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->label('Delete Selected'),
                 ]),
             ])
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('locations')
             ->queryStringIdentifier('locations');
     }
 }

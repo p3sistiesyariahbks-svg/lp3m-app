@@ -14,7 +14,8 @@ class ListMenus extends BaseListMenus
     {
         return [
             $this->getLocationAction(),
-            CreateAction::make(),
+            CreateAction::make()
+                ->label('New Menu'),
         ];
     }
 }

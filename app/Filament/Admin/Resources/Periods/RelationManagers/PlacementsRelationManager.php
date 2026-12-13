@@ -82,6 +82,7 @@ class PlacementsRelationManager extends RelationManager
                     ->searchable()
                     ->sortable(),
                 ProgressBarColumn::make('filled')
+                    ->label('Filled')
                     ->state(fn (Placement $record) => [
                         'current' => $record->filled,
                         'total' => $record->quota,
@@ -98,7 +99,8 @@ class PlacementsRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                CreateAction::make(),
+                CreateAction::make()
+                    ->label('New Placement'),
             ])
             ->recordActions([
                 ActionGroup::make([
@@ -113,9 +115,12 @@ class PlacementsRelationManager extends RelationManager
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->label('Delete Selected'),
                 ]),
             ])
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('placements')
             ->queryStringIdentifier('placements');
     }
 }

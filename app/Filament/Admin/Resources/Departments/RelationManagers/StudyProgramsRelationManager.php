@@ -77,14 +77,17 @@ class StudyProgramsRelationManager extends RelationManager
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('Name')
                     ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('code')
+                    ->label('Code')
                     ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('degree')
+                    ->label('Degree')
                     ->badge()
                     ->searchable()
                     ->sortable(),
@@ -97,7 +100,8 @@ class StudyProgramsRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                CreateAction::make(),
+                CreateAction::make()
+                    ->label('New Study Program'),
             ])
             ->recordActions([
                 ActionGroup::make([
@@ -112,9 +116,12 @@ class StudyProgramsRelationManager extends RelationManager
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->label('Delete Selected'),
                 ]),
             ])
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('study-programs')
             ->queryStringIdentifier('study-programs');
     }
 }

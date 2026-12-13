@@ -193,8 +193,7 @@ class Gallery extends Model implements HasMedia, HasRichContent, Viewable
      */
     public function registerMediaCollections(): void
     {
-        $this
-            ->addMediaCollection('thumbnails')
+        $this->addMediaCollection('thumbnails')
             ->useFallbackUrl(Vite::asset('resources/images/placeholder.webp'))
             ->useFallbackPath(resource_path('images/placeholder.webp'));
     }

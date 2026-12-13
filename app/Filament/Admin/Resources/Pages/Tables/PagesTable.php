@@ -23,20 +23,24 @@ class PagesTable
         return $table
             ->columns([
                 SpatieMediaLibraryImageColumn::make('thumbnail')
+                    ->label('Thumbnail')
                     ->alt(fn (Page $record): string => $record->title)
                     ->imageHeight(40)
                     ->square()
                     ->collection('thumbnails'),
                 TextColumn::make('title')
+                    ->label('Title')
                     ->description(fn (Page $record): string => $record->slug)
                     ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('status')
+                    ->label('Status')
                     ->badge()
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('published_at')
+                    ->label('Published At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -44,31 +48,33 @@ class PagesTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->label('Creator')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->label('Editor')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('hits')
+                TextColumn::make('views_count')
                     ->label('Hits')
-                    ->getStateUsing(fn (Page $record): int => views($record)->count())
+                    ->counts('views')
                     ->numeric()
                     ->default(0)
                     ->sortable()
                     ->alignEnd(),
                 TextColumn::make('created_at')
-                    ->label('Created')
+                    ->label('Created At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->label('Updated')
+                    ->label('Updated At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -77,6 +83,7 @@ class PagesTable
             ])
             ->filters([
                 SelectFilter::make('status')
+                    ->label('Status')
                     ->options(StatusType::class)
                     ->native(false),
             ])
@@ -100,9 +107,12 @@ class PagesTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->label('Delete Selected'),
                 ]),
             ])
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('pages')
             ->queryStringIdentifier('pages');
     }
 }

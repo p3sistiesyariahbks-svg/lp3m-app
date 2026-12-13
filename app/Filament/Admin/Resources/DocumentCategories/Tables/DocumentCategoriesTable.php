@@ -19,6 +19,7 @@ class DocumentCategoriesTable
         return ExpandableRows::make()
             ->parentKey('parent_id')
             ->childrenRelationship('children')
+            ->defaultSort('lft', direction: 'asc')
             ->applyTo(
                 $table
                     ->columns([
@@ -37,24 +38,26 @@ class DocumentCategoriesTable
                             ->sortable()
                             ->alignEnd(),
                         TextColumn::make('creator.name')
+                            ->label('Creator')
                             ->words(10)
                             ->searchable()
                             ->sortable()
                             ->toggleable(isToggledHiddenByDefault: true),
                         TextColumn::make('editor.name')
+                            ->label('Editor')
                             ->words(10)
                             ->searchable()
                             ->sortable()
                             ->toggleable(isToggledHiddenByDefault: true),
                         TextColumn::make('created_at')
-                            ->label('Created')
+                            ->label('Created At')
                             ->dateTime()
                             ->since()
                             ->isoDateTimeTooltip()
                             ->sortable()
                             ->toggleable(isToggledHiddenByDefault: true),
                         TextColumn::make('updated_at')
-                            ->label('Updated')
+                            ->label('Updated At')
                             ->dateTime()
                             ->since()
                             ->isoDateTimeTooltip()
@@ -77,10 +80,12 @@ class DocumentCategoriesTable
                     ])
                     ->toolbarActions([
                         BulkActionGroup::make([
-                            DeleteBulkAction::make(),
+                            DeleteBulkAction::make()
+                                ->label('Delete Selected'),
                         ]),
                     ])
             )
+            ->identifier('document-categories')
             ->queryStringIdentifier('document-categories');
     }
 }

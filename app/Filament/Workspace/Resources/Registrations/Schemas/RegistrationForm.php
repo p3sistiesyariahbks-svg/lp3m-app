@@ -86,7 +86,9 @@ class RegistrationForm
                                                         ->relationship(
                                                             name: 'studyProgram',
                                                             titleAttribute: 'name',
-                                                            modifyQueryUsing: fn (Builder $query): Builder => $query->where('is_active', true),
+                                                            modifyQueryUsing: fn (Builder $query): Builder => $query->where('is_active', true)
+                                                                ->orderBy('degree')
+                                                                ->orderBy('name'),
                                                         )
                                                         ->getOptionLabelFromRecordUsing(fn (StudyProgram $record): string => "{$record->degree->getLabel()} - {$record->name}")
                                                         ->native(false)

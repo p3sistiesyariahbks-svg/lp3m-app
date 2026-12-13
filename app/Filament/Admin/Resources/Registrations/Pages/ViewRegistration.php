@@ -28,9 +28,7 @@ class ViewRegistration extends ViewRecord
                 ->pdfFormat('a4')
                 ->pdfDriver('dompdf')
                 ->pdfAbility(['downloadPdf']),
-            ReviewRegistrationAction::make()
-                ->label('Review Registration')
-                ->disabled(fn (Registration $record): bool => $record->status === RegistrationStatus::Draft),
+            ReviewRegistrationAction::make(),
         ];
     }
 }

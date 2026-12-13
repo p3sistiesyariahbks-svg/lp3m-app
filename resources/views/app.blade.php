@@ -19,6 +19,13 @@
                 @seo(null)
             @endif
         </x-inertia::head>
+
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKQ737PX"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
     </head>
     <body class="font-sans antialiased">
         <x-inertia::app />

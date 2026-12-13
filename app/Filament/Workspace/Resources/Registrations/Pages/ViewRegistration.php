@@ -21,7 +21,7 @@ class ViewRegistration extends ViewRecord
                 ->outlined()
                 ->icon(Heroicon::OutlinedArrowDownTray)
                 ->disabled(fn (Registration $record): bool => $record->status !== RegistrationStatus::Approved)
-                ->pdfView('pdf.registration-proof')
+                ->pdfView('pdf.registration')
                 ->pdfData(fn (Registration $record) => [])
                 ->pdfFilename(fn (Registration $record) => "Registration {$record->getKey()}")
                 ->pdfFormat('a4')

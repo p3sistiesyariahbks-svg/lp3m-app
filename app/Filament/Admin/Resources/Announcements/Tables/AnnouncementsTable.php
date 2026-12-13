@@ -22,15 +22,18 @@ class AnnouncementsTable
         return $table
             ->columns([
                 TextColumn::make('title')
+                    ->label('Title')
                     ->description(fn (Announcement $record): string => $record->slug)
                     ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('status')
+                    ->label('Status')
                     ->badge()
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('published_at')
+                    ->label('Published At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -38,31 +41,33 @@ class AnnouncementsTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->label('Creator')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->label('Editor')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('hits')
+                TextColumn::make('views_count')
                     ->label('Hits')
-                    ->getStateUsing(fn (Announcement $record): int => views($record)->count())
+                    ->counts('views')
                     ->numeric()
                     ->default(0)
                     ->sortable()
                     ->alignEnd(),
                 TextColumn::make('created_at')
-                    ->label('Created')
+                    ->label('Created At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->label('Updated')
+                    ->label('Updated At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -71,6 +76,7 @@ class AnnouncementsTable
             ])
             ->filters([
                 SelectFilter::make('status')
+                    ->label('Status')
                     ->options(StatusType::class)
                     ->native(false),
             ])
@@ -94,9 +100,12 @@ class AnnouncementsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->label('Delete Selected'),
                 ]),
             ])
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('announcements')
             ->queryStringIdentifier('announcements');
     }
 }

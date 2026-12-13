@@ -92,8 +92,7 @@ class ProgramForm
                                     ->relationship(
                                         name: 'registration',
                                         titleAttribute: 'id',
-                                        modifyQueryUsing: fn (Builder $query, Get $get): Builder => $query
-                                            ->where('user_id', auth()->id())
+                                        modifyQueryUsing: fn (Builder $query, Get $get): Builder => $query->where('user_id', auth()->id())
                                             ->where('status', RegistrationStatus::Approved)
                                             ->whereRelation('period', 'program_type', $get('program_type')),
                                     )
@@ -385,7 +384,9 @@ class ProgramForm
                                             ->relationship(
                                                 name: 'studyProgram',
                                                 titleAttribute: 'name',
-                                                modifyQueryUsing: fn (Builder $query): Builder => $query->where('is_active', true),
+                                                modifyQueryUsing: fn (Builder $query): Builder => $query->where('is_active', true)
+                                                    ->orderBy('degree')
+                                                    ->orderBy('name'),
                                             )
                                             ->getOptionLabelFromRecordUsing(fn (StudyProgram $record): string => "{$record->degree->getLabel()} - {$record->name}")
                                             ->native(false)

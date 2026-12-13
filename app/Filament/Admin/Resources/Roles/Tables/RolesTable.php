@@ -42,14 +42,14 @@ class RolesTable extends BaseRolesTable
                     ->sortable()
                     ->alignEnd(),
                 TextColumn::make('created_at')
-                    ->label('Created')
+                    ->label('Created At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->label('Updated')
+                    ->label('Updated At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -74,9 +74,12 @@ class RolesTable extends BaseRolesTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->label('Delete Selected'),
                 ]),
             ])
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('roles')
             ->queryStringIdentifier('roles');
     }
 }

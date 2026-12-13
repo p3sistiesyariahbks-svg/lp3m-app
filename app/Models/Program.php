@@ -10,6 +10,9 @@ use App\Enums\RecognitionCategory;
 use App\Enums\RegionLevel;
 use App\Enums\Semester;
 use Database\Factories\ProgramFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -94,6 +97,8 @@ class Program extends Model implements HasMedia
         'note',
         'reviewed_by',
         'reviewed_at',
+        'graded_by',
+        'graded_at',
     ];
 
     /**
@@ -116,6 +121,7 @@ class Program extends Model implements HasMedia
             'status' => ProgramStatus::class,
             'submitted_at' => 'datetime',
             'reviewed_at' => 'datetime',
+            'graded_at' => 'datetime',
         ];
     }
 
@@ -147,19 +153,54 @@ class Program extends Model implements HasMedia
      */
     public function registerMediaCollections(): void
     {
-        $this
-            ->addMediaCollection('assignment-letter')
+        $this->addMediaCollection('assignment-letter')
             ->useDisk('local');
-        $this
-            ->addMediaCollection('reply-letter')
+        $this->addMediaCollection('reply-letter')
             ->useDisk('local');
-        $this
-            ->addMediaCollection('documentation')
+        $this->addMediaCollection('documentation')
             ->useDisk('public');
     }
 
     /**
-     * Get the user that owns the program.
+     * Determine whether the program has grades.
+     */
+    protected function hasGrades(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): bool => match ($this->program_type) {
+                ProgramType::KKN, ProgramType::K2P, ProgramType::Internship => true,
+                default => false,
+            },
+        );
+    }
+
+    /**
+     * Scope a query to only include approved programs matching the recap filters.
+     */
+    #[Scope]
+    protected function recap(Builder $query, array $filters): void
+    {
+        $query->where('status', ProgramStatus::Approved)
+            ->when(
+                $filters['academic_year'],
+                fn (Builder $query, string $academicYear): Builder => $query->where('academic_year', $academicYear)
+            )
+            ->when(
+                $filters['semester'],
+                fn (Builder $query, string $semester): Builder => $query->where('semester', $semester)
+            )
+            ->when(
+                $filters['location_level'],
+                fn (Builder $query, string $locationLevel): Builder => $query->where('location_level', $locationLevel)
+            )
+            ->when(
+                $filters['program_type'],
+                fn (Builder $query, string $programType): Builder => $query->where('program_type', $programType)
+            );
+    }
+
+    /**
+/     * Get the user that owns the program.
      */
     public function user(): BelongsTo
     {
@@ -180,6 +221,14 @@ class Program extends Model implements HasMedia
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    /**
+     * Get the user that graded the program.
+     */
+    public function grader(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'graded_by');
     }
 
     /**

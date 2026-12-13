@@ -97,8 +97,7 @@ class Partner extends Model implements HasMedia
      */
     public function registerMediaCollections(): void
     {
-        $this
-            ->addMediaCollection('logos')
+        $this->addMediaCollection('logos')
             ->useFallbackUrl(Vite::asset('resources/images/placeholder.webp'))
             ->useFallbackPath(resource_path('images/placeholder.webp'));
     }

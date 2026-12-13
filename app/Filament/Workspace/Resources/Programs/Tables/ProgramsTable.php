@@ -51,6 +51,7 @@ class ProgramsTable
                     Stack::make([
                         Split::make([
                             TextColumn::make('academic_year_label')
+                                ->label('Academic Year')
                                 ->color('gray')
                                 ->state('Academic Year')
                                 ->grow(false),
@@ -63,6 +64,7 @@ class ProgramsTable
                         ]),
                         Split::make([
                             TextColumn::make('semester_label')
+                                ->label('Semester')
                                 ->color('gray')
                                 ->state('Semester')
                                 ->grow(false),
@@ -73,6 +75,7 @@ class ProgramsTable
                         ]),
                         Split::make([
                             TextColumn::make('program_type_label')
+                                ->label('Program Type')
                                 ->color('gray')
                                 ->state('Program Type')
                                 ->grow(false),
@@ -85,6 +88,7 @@ class ProgramsTable
                         ]),
                         Split::make([
                             TextColumn::make('submitted_at_label')
+                                ->label('Submitted At')
                                 ->color('gray')
                                 ->state('Submitted At')
                                 ->grow(false),
@@ -99,6 +103,7 @@ class ProgramsTable
                         ]),
                         Split::make([
                             TextColumn::make('last_activity_label')
+                                ->label('Last Activity')
                                 ->color('gray')
                                 ->state('Last Activity')
                                 ->grow(false),
@@ -112,15 +117,18 @@ class ProgramsTable
                         ]),
                         Split::make([
                             TextColumn::make('activity_log_label')
+                                ->label('Activity Log')
                                 ->color('gray')
                                 ->state('Activity Log'),
                             TextColumn::make('activity_log')
+                                ->label('Activity Log')
                                 ->color('primary')
                                 ->state('View Log')
                                 ->weight(FontWeight::SemiBold)
                                 ->grow(false)
                                 ->action(
                                     Action::make('activityLog')
+                                        ->label('Activity Log')
                                         ->modalHeading('Activity Log')
                                         ->modalWidth(Width::TwoExtraLarge)
                                         ->modalSubmitAction(false)
@@ -147,12 +155,15 @@ class ProgramsTable
                                                 ])
                                                 ->schema([
                                                     TextEntry::make('created_at')
+                                                        ->label('Date')
                                                         ->dateTime()
                                                         ->since()
                                                         ->isoDateTimeTooltip(),
                                                     TextEntry::make('causer.name')
+                                                        ->label('User')
                                                         ->placeholder('System'),
-                                                    TextEntry::make('description'),
+                                                    TextEntry::make('description')
+                                                        ->label('Description'),
                                                 ])
                                                 ->placeholder('No activity yet')
                                                 ->maxItemsForProcessing(50),
@@ -196,6 +207,8 @@ class ProgramsTable
             ->recordUrl(null)
             ->recordAction(null)
             ->reorderableColumns(false)
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('programs')
             ->queryStringIdentifier('programs');
     }
 }

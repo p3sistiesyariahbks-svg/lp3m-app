@@ -15,7 +15,8 @@ class EditRole extends BaseEditRole
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->label('Delete'),
         ];
     }
 }

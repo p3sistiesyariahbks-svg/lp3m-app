@@ -17,13 +17,11 @@ class PageController extends Controller
     {
         $page = Page::query()
             ->with(['media'])
-            ->where([
-                'slug' => $slug,
-                'status' => StatusType::Published,
-            ])
+            ->where('slug', $slug)
+            ->where('status', StatusType::Published)
             ->firstOrFail();
 
-        views($page)->record();
+        views($page)->cooldown(now()->addHour())->record();
 
         $resource = $page->toResource(PageResource::class);
 

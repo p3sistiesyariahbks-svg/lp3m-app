@@ -116,7 +116,7 @@ class Taxonomy extends BaseTaxonomy
      */
     public function children(): HasMany
     {
-        return $this->hasMany(static::class, 'parent_id', 'id');
+        return $this->hasMany(static::class, 'parent_id', 'id')->orderBy('lft');
     }
 
     /**

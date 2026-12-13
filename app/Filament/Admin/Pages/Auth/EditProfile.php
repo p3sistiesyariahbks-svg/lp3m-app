@@ -69,6 +69,7 @@ class EditProfile extends BaseEditProfile
                                     $this->getPasswordFormComponent()
                                         ->belowContent(Schema::start([
                                             Action::make('generatePassword')
+                                                ->label('Generate Password')
                                                 ->action(function (Set $set): void {
                                                     $password = Str::password(16);
                                                     $set('password', $password);

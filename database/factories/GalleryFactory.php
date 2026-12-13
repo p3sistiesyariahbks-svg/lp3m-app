@@ -55,7 +55,7 @@ class GalleryFactory extends Factory
     {
         return [
             'type' => fake()->randomElement(GalleryType::class),
-            'title' => fake()->sentence(),
+            'title' => fake()->unique()->sentence(),
             'slug' => function (array $attributes): string {
                 return Str::slug($attributes['title']);
             },

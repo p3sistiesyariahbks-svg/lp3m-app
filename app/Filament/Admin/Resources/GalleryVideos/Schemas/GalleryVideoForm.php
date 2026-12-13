@@ -165,7 +165,11 @@ class GalleryVideoForm
                                     Select::make('categories')
                                         ->required()
                                         ->label('Name')
-                                        ->relationship('categories', 'name')
+                                        ->relationship(
+                                            'categories',
+                                            'name',
+                                            modifyQueryUsing: fn (Builder $query): Builder => $query->orderBy('lft'),
+                                        )
                                         ->getOptionLabelFromRecordUsing(fn (Taxonomy $record): string => str_repeat('—', $record->depth)." {$record->name}")
                                         ->createOptionModalHeading('Category')
                                         ->createOptionForm([
@@ -180,7 +184,8 @@ class GalleryVideoForm
                                                 ->relationship(
                                                     'parent',
                                                     'name',
-                                                    modifyQueryUsing: fn (Builder $query): Builder => $query->where('type', TaxonomyType::Gallery),
+                                                    modifyQueryUsing: fn (Builder $query): Builder => $query->where('type', TaxonomyType::Gallery)
+                                                        ->orderBy('lft'),
                                                 )
                                                 ->getOptionLabelFromRecordUsing(fn (Taxonomy $record): string => str_repeat('—', $record->depth)." {$record->name}")
                                                 ->native(false)

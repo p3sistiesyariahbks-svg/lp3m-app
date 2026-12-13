@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Models\Department;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Department>
@@ -20,12 +19,7 @@ class DepartmentFactory extends Factory
     {
         return [
             'name' => fake()->words(4, true),
-            'code' => function (array $attributes): string {
-                return Str::of($attributes['name'])
-                    ->acronym()
-                    ->upper()
-                    ->toString();
-            },
+            'code' => fake()->unique()->numerify('#####'),
             'is_active' => fake()->boolean(),
         ];
     }

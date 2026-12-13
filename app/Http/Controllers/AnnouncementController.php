@@ -16,13 +16,11 @@ class AnnouncementController extends Controller
     public function __invoke(string $slug): Response
     {
         $announcement = Announcement::query()
-            ->where([
-                'slug' => $slug,
-                'status' => StatusType::Published,
-            ])
+            ->where('slug', $slug)
+            ->where('status', StatusType::Published)
             ->firstOrFail();
 
-        views($announcement)->record();
+        views($announcement)->cooldown(now()->addHour())->record();
 
         $resource = $announcement->toResource(AnnouncementResource::class);
 

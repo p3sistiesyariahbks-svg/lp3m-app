@@ -28,6 +28,9 @@ class ProgramMemberFactory extends Factory
             'identity_number' => fake()->unique()->numerify('##########'),
             'study_program_id' => StudyProgram::factory(),
             'member_role' => fake()->randomElement(MemberRole::class),
+            'activeness_score' => null,
+            'discipline_score' => null,
+            'ethics_score' => null,
             'sort_order' => 0,
         ];
     }
@@ -49,6 +52,18 @@ class ProgramMemberFactory extends Factory
     {
         return $this->state(fn (array $attributes): array => [
             'member_type' => MemberType::Student,
+        ]);
+    }
+
+    /**
+     * Indicate that the member is graded.
+     */
+    public function graded(): Factory
+    {
+        return $this->state(fn (array $attributes): array => [
+            'activeness_score' => fake()->numberBetween(60, 100),
+            'discipline_score' => fake()->numberBetween(60, 100),
+            'ethics_score' => fake()->numberBetween(60, 100),
         ]);
     }
 }

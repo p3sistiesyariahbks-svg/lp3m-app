@@ -34,6 +34,7 @@ class ActivityLogsTable
                         ->sortable()
                         ->grow(false),
                     TextColumn::make('event')
+                        ->label('Event')
                         ->badge()
                         ->formatStateUsing(fn (ActivityEvent $state): string => match ($state) {
                             ActivityEvent::Created => 'Created',
@@ -52,6 +53,7 @@ class ActivityLogsTable
                 ]),
                 Panel::make([
                     TextColumn::make('attribute_diff')
+                        ->label('Attribute Diff')
                         ->markdown()
                         ->listWithLineBreaks()
                         ->limitList(5)
@@ -62,6 +64,7 @@ class ActivityLogsTable
             ])
             ->filters([
                 SelectFilter::make('event')
+                    ->label('Event')
                     ->options(ActivityEvent::class)
                     ->native(false),
             ])
@@ -73,14 +76,17 @@ class ActivityLogsTable
             ])
             ->groups([
                 Group::make('created_at')
-                    ->label('Created')
+                    ->label('Created At')
                     ->date()
                     ->collapsible(),
             ])
             ->defaultGroup('created_at', direction: 'desc')
             ->groupingSettingsHidden()
             ->recordUrl(null)
+            ->recordAction(null)
             ->reorderableColumns(false)
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('activity-logs')
             ->queryStringIdentifier('activity-logs');
     }
 }

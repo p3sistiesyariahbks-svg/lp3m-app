@@ -2,10 +2,13 @@
 
 namespace App\Providers\Filament;
 
+use AhmedAbdelrhman\FilamentMediaGallery\FilamentMediaGalleryPlugin;
 use App\Filament\Workspace\Pages\Auth\EditProfile;
+use App\Filament\Workspace\Pages\Dashboard;
 use App\Filament\Workspace\Resources\Placements\PlacementResource;
 use App\Filament\Workspace\Resources\Programs\ProgramResource;
 use App\Filament\Workspace\Resources\Registrations\RegistrationResource;
+use App\Filament\Workspace\Resources\Supervisions\SupervisionResource;
 use App\Settings\AppearanceSettings;
 use AzGasim\FilamentUnsavedChangesModal\FilamentUnsavedChangesModalPlugin;
 use Caresome\FilamentAuthDesigner\AuthDesignerPlugin;
@@ -17,15 +20,13 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationBuilder;
+use Filament\Navigation\NavigationGroup;
 use Filament\Navigation\NavigationItem;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Enums\Platform;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\View\TablesIconAlias;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -53,14 +54,9 @@ class WorkspacePanelProvider extends PanelProvider
             ])
             ->discoverResources(in: app_path('Filament/Workspace/Resources'), for: 'App\Filament\Workspace\Resources')
             ->discoverPages(in: app_path('Filament/Workspace/Pages'), for: 'App\Filament\Workspace\Pages')
-            ->pages([
-                Dashboard::class,
-            ])
+            ->pages([])
             ->discoverWidgets(in: app_path('Filament/Workspace/Widgets'), for: 'App\Filament\Workspace\Widgets')
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-            ])
+            ->widgets([])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -79,13 +75,22 @@ class WorkspacePanelProvider extends PanelProvider
             ->navigation(function (NavigationBuilder $builder): NavigationBuilder {
                 return $builder
                     ->items([
-                        NavigationItem::make('Dashboard')
-                            ->icon(Heroicon::OutlinedHome)
+                        NavigationItem::make(Dashboard::getNavigationLabel())
+                            ->icon(Dashboard::getNavigationIcon())
                             ->activeWhen(fn (): bool => original_request()->routeIs('filament.workspace.pages.dashboard'))
                             ->url(fn (): string => Dashboard::getUrl()),
-                        ...PlacementResource::getNavigationItems(),
-                        ...RegistrationResource::getNavigationItems(),
-                        ...ProgramResource::getNavigationItems(),
+                    ])
+                    ->groups([
+                        NavigationGroup::make('Fieldwork')
+                            ->items([
+                                ...PlacementResource::getNavigationItems(),
+                                ...RegistrationResource::getNavigationItems(),
+                            ]),
+                        NavigationGroup::make()
+                            ->items([
+                                ...ProgramResource::getNavigationItems(),
+                                ...SupervisionResource::getNavigationItems(),
+                            ]),
                     ]);
             })
             ->profile(EditProfile::class, isSimple: false)
@@ -113,6 +118,7 @@ class WorkspacePanelProvider extends PanelProvider
                     ->modalIconColor('warning')
                     ->stayButtonColor('gray')
                     ->leaveButtonColor('danger'),
+                FilamentMediaGalleryPlugin::make(),
             ])
             ->globalSearchFieldSuffix(fn (): ?string => match (Platform::detect()) {
                 Platform::Windows, Platform::Linux => 'CTRL+K',

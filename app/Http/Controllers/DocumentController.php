@@ -40,7 +40,7 @@ class DocumentController extends Controller
         $categories = Inertia::once(fn () => Taxonomy::query()
             ->type(TaxonomyType::Documents->value)
             ->root()
-            ->ordered()
+            ->orderBy('lft')
             ->get()
             ->toResourceCollection(CategoryResource::class)
         )->as('documents.categories');
@@ -62,13 +62,11 @@ class DocumentController extends Controller
     {
         $document = Document::query()
             ->with('media')
-            ->where([
-                'slug' => $slug,
-                'status' => StatusType::Published,
-            ])
+            ->where('slug', $slug)
+            ->where('status', StatusType::Published)
             ->firstOrFail();
 
-        views($document)->record();
+        views($document)->cooldown(now()->addHour())->record();
 
         $resource = $document->toResource(DocumentResource::class);
 

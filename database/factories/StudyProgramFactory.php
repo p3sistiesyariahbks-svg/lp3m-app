@@ -6,7 +6,6 @@ use App\Enums\DegreeLevel;
 use App\Models\Department;
 use App\Models\StudyProgram;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Str;
 
 /**
  * @extends Factory<StudyProgram>
@@ -23,12 +22,7 @@ class StudyProgramFactory extends Factory
         return [
             'department_id' => Department::factory(),
             'name' => fake()->words(4, true),
-            'code' => function (array $attributes): string {
-                return Str::of($attributes['name'])
-                    ->acronym()
-                    ->upper()
-                    ->toString();
-            },
+            'code' => fake()->unique()->numerify('#####'),
             'degree' => fake()->randomElement(DegreeLevel::class),
             'is_active' => fake()->boolean(),
         ];

@@ -31,7 +31,7 @@ class PageFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => fake()->sentence(),
+            'title' => fake()->unique()->sentence(),
             'slug' => function (array $attributes): string {
                 return Str::slug($attributes['title']);
             },

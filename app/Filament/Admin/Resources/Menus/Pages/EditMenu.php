@@ -14,7 +14,8 @@ class EditMenu extends BaseEditMenu
     {
         return [
             $this->getLocationAction(),
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->label('Delete'),
         ];
     }
 }

@@ -37,8 +37,7 @@ class PlacementResource extends Resource
     {
         return parent::getEloquentQuery()
             ->with(['location', 'period', 'supervisor'])
-            ->whereHas('period', fn (Builder $query): Builder => $query
-                ->where('status', StatusType::Published)
+            ->whereHas('period', fn (Builder $query): Builder => $query->where('status', StatusType::Published)
                 ->whereDate('registration_opens_at', '<=', today())
                 ->whereDate('registration_closes_at', '>=', today()));
     }

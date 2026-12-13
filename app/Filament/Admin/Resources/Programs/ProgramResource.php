@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Programs;
 
 use App\Enums\ProgramStatus;
 use App\Filament\Admin\Resources\Programs\Pages\ListPrograms;
+use App\Filament\Admin\Resources\Programs\Pages\ManageProgramGrades;
 use App\Filament\Admin\Resources\Programs\Pages\ViewProgram;
 use App\Filament\Admin\Resources\Programs\Schemas\ProgramInfolist;
 use App\Filament\Admin\Resources\Programs\Tables\ProgramsTable;
@@ -59,6 +60,7 @@ class ProgramResource extends Resource
         return [
             'index' => ListPrograms::route('/'),
             'view' => ViewProgram::route('/{record}'),
+            'grades' => ManageProgramGrades::route('/{record}/grades'),
         ];
     }
 }

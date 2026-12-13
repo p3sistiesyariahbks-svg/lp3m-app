@@ -32,7 +32,9 @@ class DocumentCategoryForm
                             ->relationship(
                                 'parent',
                                 'name',
-                                modifyQueryUsing: fn (Builder $query): Builder => $query->where('type', TaxonomyType::Documents),
+                                modifyQueryUsing: fn (Builder $query): Builder => $query->where('type', TaxonomyType::Documents)
+                                    ->orderBy('lft'),
+                                ignoreRecord: true,
                             )
                             ->getOptionLabelFromRecordUsing(fn (Taxonomy $record): string => str_repeat('—', $record->depth)." {$record->name}")
                             ->native(false)

@@ -175,6 +175,139 @@ class PeriodSeeder extends Seeder
                                         'reports',
                                     ),
                                 'programs',
+                            )
+                            ->has(
+                                Program::factory()
+                                    ->approved()
+                                    ->state(fn (array $attributes, Registration $registration): array => [
+                                        'user_id' => $registration->user_id,
+                                        'program_type' => $registration->period->program_type,
+                                        'academic_year' => $registration->period->academic_year,
+                                        'semester' => $registration->period->semester,
+                                        'location_name' => $registration->placement->location->name,
+                                        'program_starts_at' => $registration->period->program_starts_at,
+                                        'program_ends_at' => $registration->period->program_ends_at,
+                                    ])
+                                    ->has(
+                                        ProgramMember::factory()
+                                            ->lecturer(),
+                                        'members',
+                                    )
+                                    ->has(
+                                        ProgramMember::factory()
+                                            ->count(2)
+                                            ->student()
+                                            ->graded(),
+                                        'members',
+                                    )
+                                    ->has(
+                                        ProgramOutput::factory()
+                                            ->journal(),
+                                        'outputs',
+                                    )
+                                    ->has(
+                                        ProgramOutput::factory()
+                                            ->book(),
+                                        'outputs',
+                                    )
+                                    ->has(
+                                        ProgramOutput::factory()
+                                            ->intellectualProperty(),
+                                        'outputs',
+                                    )
+                                    ->has(
+                                        ProgramReport::factory(),
+                                        'reports',
+                                    ),
+                                'programs',
+                            )
+                            ->has(
+                                Program::factory()
+                                    ->revision()
+                                    ->state(fn (array $attributes, Registration $registration): array => [
+                                        'user_id' => $registration->user_id,
+                                        'program_type' => $registration->period->program_type,
+                                        'academic_year' => $registration->period->academic_year,
+                                        'semester' => $registration->period->semester,
+                                        'location_name' => $registration->placement->location->name,
+                                        'program_starts_at' => $registration->period->program_starts_at,
+                                        'program_ends_at' => $registration->period->program_ends_at,
+                                    ])
+                                    ->has(
+                                        ProgramMember::factory()
+                                            ->lecturer(),
+                                        'members',
+                                    )
+                                    ->has(
+                                        ProgramMember::factory()
+                                            ->count(2)
+                                            ->student(),
+                                        'members',
+                                    )
+                                    ->has(
+                                        ProgramOutput::factory()
+                                            ->journal(),
+                                        'outputs',
+                                    )
+                                    ->has(
+                                        ProgramOutput::factory()
+                                            ->book(),
+                                        'outputs',
+                                    )
+                                    ->has(
+                                        ProgramOutput::factory()
+                                            ->intellectualProperty(),
+                                        'outputs',
+                                    )
+                                    ->has(
+                                        ProgramReport::factory(),
+                                        'reports',
+                                    ),
+                                'programs',
+                            )
+                            ->has(
+                                Program::factory()
+                                    ->rejected()
+                                    ->state(fn (array $attributes, Registration $registration): array => [
+                                        'user_id' => $registration->user_id,
+                                        'program_type' => $registration->period->program_type,
+                                        'academic_year' => $registration->period->academic_year,
+                                        'semester' => $registration->period->semester,
+                                        'location_name' => $registration->placement->location->name,
+                                        'program_starts_at' => $registration->period->program_starts_at,
+                                        'program_ends_at' => $registration->period->program_ends_at,
+                                    ])
+                                    ->has(
+                                        ProgramMember::factory()
+                                            ->lecturer(),
+                                        'members',
+                                    )
+                                    ->has(
+                                        ProgramMember::factory()
+                                            ->count(2)
+                                            ->student(),
+                                        'members',
+                                    )
+                                    ->has(
+                                        ProgramOutput::factory()
+                                            ->journal(),
+                                        'outputs',
+                                    )
+                                    ->has(
+                                        ProgramOutput::factory()
+                                            ->book(),
+                                        'outputs',
+                                    )
+                                    ->has(
+                                        ProgramOutput::factory()
+                                            ->intellectualProperty(),
+                                        'outputs',
+                                    )
+                                    ->has(
+                                        ProgramReport::factory(),
+                                        'reports',
+                                    ),
+                                'programs',
                             ),
                         'registrations',
                     )

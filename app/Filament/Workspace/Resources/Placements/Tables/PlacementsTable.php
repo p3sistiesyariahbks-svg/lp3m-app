@@ -9,6 +9,7 @@ use Devletes\FilamentProgressBar\Tables\Columns\ProgressBarColumn;
 use Filament\Actions\ViewAction;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\TextSize;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
@@ -43,6 +44,7 @@ class PlacementsTable
                     Stack::make([
                         Split::make([
                             TextColumn::make('period_label')
+                                ->label('Period')
                                 ->color('gray')
                                 ->state('Period')
                                 ->grow(false),
@@ -56,6 +58,7 @@ class PlacementsTable
                         ]),
                         Split::make([
                             TextColumn::make('program_date_label')
+                                ->label('Program Date')
                                 ->color('gray')
                                 ->state('Program Date')
                                 ->grow(false),
@@ -70,6 +73,7 @@ class PlacementsTable
                         ]),
                         Split::make([
                             TextColumn::make('registration_date_label')
+                                ->label('Registration Date')
                                 ->color('gray')
                                 ->state('Registration Date')
                                 ->grow(false),
@@ -84,6 +88,7 @@ class PlacementsTable
                         ]),
                         Split::make([
                             TextColumn::make('supervisor_label')
+                                ->label('Supervisor')
                                 ->color('gray')
                                 ->state('Supervisor')
                                 ->grow(false),
@@ -98,6 +103,7 @@ class PlacementsTable
                     ])
                         ->space(1),
                     ProgressBarColumn::make('filled')
+                        ->label('Filled')
                         ->state(fn (Placement $record) => [
                             'current' => $record->filled,
                             'total' => $record->quota,
@@ -125,13 +131,20 @@ class PlacementsTable
                     ->icon(null)
                     ->color('gray')
                     ->button(),
-                RegisterPlacementAction::make(),
+                RegisterPlacementAction::make()
+                    ->label('Register')
+                    ->icon(Heroicon::PencilSquare)
+                    ->color('primary')
+                    ->button(),
             ])
             ->toolbarActions([
                 //
             ])
+            ->paginated(false)
             ->recordUrl(null)
             ->reorderableColumns(false)
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('placements')
             ->queryStringIdentifier('placements');
     }
 }

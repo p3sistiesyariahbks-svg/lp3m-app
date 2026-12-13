@@ -54,6 +54,12 @@ return new class extends Migration
                 ->nullOnUpdate()
                 ->nullOnDelete();
             $table->timestamp('reviewed_at')->nullable();
+            $table->foreignUuid('graded_by')
+                ->nullable()
+                ->constrained('users', 'id')
+                ->nullOnUpdate()
+                ->nullOnDelete();
+            $table->timestamp('graded_at')->nullable();
             $table->userstampsUuid();
             $table->timestamps();
         });

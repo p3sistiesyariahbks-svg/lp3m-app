@@ -21,20 +21,24 @@ class PartnersTable
         return $table
             ->columns([
                 SpatieMediaLibraryImageColumn::make('logo')
+                    ->label('Logo')
                     ->alt(fn (Partner $record): string => $record->name)
                     ->imageHeight(40)
                     ->square()
                     ->collection('logos'),
                 TextColumn::make('name')
+                    ->label('Name')
                     ->description(fn (Partner $record): string => $record->url)
                     ->words(10)
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('status')
+                    ->label('Status')
                     ->badge()
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('published_at')
+                    ->label('Published At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -42,22 +46,26 @@ class PartnersTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->label('Creator')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->label('Editor')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
+                    ->label('Created At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
+                    ->label('Updated At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -66,6 +74,7 @@ class PartnersTable
             ])
             ->filters([
                 SelectFilter::make('status')
+                    ->label('Status')
                     ->options(StatusType::class)
                     ->native(false),
             ])
@@ -82,9 +91,12 @@ class PartnersTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->label('Delete Selected'),
                 ]),
             ])
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('partners')
             ->queryStringIdentifier('partners');
     }
 }

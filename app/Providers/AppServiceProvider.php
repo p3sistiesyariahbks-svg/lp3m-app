@@ -9,6 +9,7 @@ use App\Models\Document;
 use App\Models\Gallery;
 use App\Models\News;
 use App\Models\Page;
+use App\Settings\AnalyticsSettings;
 use App\Settings\AppearanceSettings;
 use App\Settings\EmailSettings;
 use App\Settings\GeneralSettings;
@@ -187,6 +188,16 @@ class AppServiceProvider extends ServiceProvider
                 'mail.from.name' => app(EmailSettings::class)->from_name,
                 'services.postmark.key' => app(EmailSettings::class)->postmark_api_key,
                 'services.resend.key' => app(EmailSettings::class)->resend_api_key,
+            ]);
+
+            Config::set([
+                'analytics.measurement_id' => app(AnalyticsSettings::class)->measurement_id,
+                'analytics.property_id' => app(AnalyticsSettings::class)->property_id,
+                'analytics.service_account_credentials_json' => transform(
+                    app(AnalyticsSettings::class)->service_account_credentials,
+                    fn (string $credentials) => json_decode($credentials, true),
+                ),
+                'analytics.cache_lifetime_in_minutes' => app(AnalyticsSettings::class)->cache_duration,
             ]);
         }
     }

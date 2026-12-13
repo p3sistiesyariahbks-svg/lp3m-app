@@ -31,10 +31,8 @@ class GalleryVideoController extends Controller
 
         $gallery = Inertia::scroll(fn () => Gallery::query()
             ->with(['categories', 'media'])
-            ->where([
-                'type' => GalleryType::Videos,
-                'status' => StatusType::Published,
-            ])
+            ->where('type', GalleryType::Videos)
+            ->where('status', StatusType::Published)
             ->sortBy($sortBy)
             ->paginate(perPage: $appearance->items_per_page)
             ->withQueryString()
@@ -44,7 +42,7 @@ class GalleryVideoController extends Controller
         $categories = Inertia::once(fn () => Taxonomy::query()
             ->type(TaxonomyType::Gallery->value)
             ->root()
-            ->ordered()
+            ->orderBy('lft')
             ->get()
             ->toResourceCollection(CategoryResource::class)
         )->as('gallery.categories');
@@ -65,24 +63,20 @@ class GalleryVideoController extends Controller
     public function show(string $slug): Response
     {
         $gallery = Gallery::query()
-            ->with(['categories', 'views', 'media'])
-            ->where([
-                'slug' => $slug,
-                'type' => GalleryType::Videos,
-                'status' => StatusType::Published,
-            ])
+            ->with(['categories', 'media'])
+            ->where('slug', $slug)
+            ->where('type', GalleryType::Videos)
+            ->where('status', StatusType::Published)
             ->firstOrFail();
 
-        views($gallery)->record();
+        views($gallery)->cooldown(now()->addHour())->record();
 
         $resource = $gallery->toResource(GalleryResource::class);
 
         $suggestions = Inertia::once(fn () => Gallery::query()
-            ->with(['categories', 'views', 'media', 'creator'])
-            ->where([
-                'type' => GalleryType::Videos,
-                'status' => StatusType::Published,
-            ])
+            ->with(['categories', 'media', 'creator'])
+            ->where('type', GalleryType::Videos)
+            ->where('status', StatusType::Published)
             ->whereKeyNot($gallery->getKey())
             ->inRandomOrder()
             ->limit(4)

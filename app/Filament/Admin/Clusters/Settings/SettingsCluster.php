@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Clusters\Settings;
 
+use App\Filament\Admin\Pages\ManageAnalytics;
 use App\Filament\Admin\Pages\ManageAppearance;
 use App\Filament\Admin\Pages\ManageEmail;
 use App\Filament\Admin\Pages\ManageGeneral;
@@ -26,6 +27,7 @@ class SettingsCluster extends Cluster
             ManageGeneral::class,
             ManageSeo::class,
             ManageSocialLinks::class,
+            ManageAnalytics::class,
             ManageEmail::class,
             ManageAppearance::class,
         ];

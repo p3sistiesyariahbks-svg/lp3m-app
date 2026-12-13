@@ -27,11 +27,13 @@ class UsersTable
         return $table
             ->columns([
                 SpatieMediaLibraryImageColumn::make('avatar')
+                    ->label('Avatar')
                     ->alt(fn (User $record): string => $record->name)
                     ->imageHeight(40)
                     ->circular()
                     ->collection('avatars'),
                 TextColumn::make('name')
+                    ->label('Name')
                     ->words(10)
                     ->searchable()
                     ->sortable(),
@@ -61,14 +63,14 @@ class UsersTable
                     ->sortable()
                     ->alignCenter(),
                 TextColumn::make('created_at')
-                    ->label('Created')
+                    ->label('Created At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->label('Updated')
+                    ->label('Updated At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -145,12 +147,15 @@ class UsersTable
                         ->modalHeading(fn (BulkAction $action): string => "Unban selected {$action->getTitleCasePluralModelLabel()}")
                         ->action(fn (Collection $records) => $records->each->unban())
                         ->successNotificationTitle('Unbanned'),
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->label('Delete Selected'),
                 ]),
             ])
             ->checkIfRecordIsSelectableUsing(
                 fn (User $record): bool => ! Guardian::userIsSuperAdmin($record),
             )
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('users')
             ->queryStringIdentifier('users');
     }
 }

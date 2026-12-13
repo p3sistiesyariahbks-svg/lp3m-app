@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Resources\Programs\Actions;
 
 use App\Enums\ProgramStatus;
+use App\Filament\Admin\Resources\Programs\ProgramResource;
 use App\Models\Program;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
@@ -15,6 +16,8 @@ class ReviewProgramAction
     public static function make(): Action
     {
         return Action::make('review')
+            ->label('Review Program')
+            ->disabled(fn (Program $record): bool => $record->status === ProgramStatus::Draft)
             ->modalHeading('Review Program')
             ->modalDescription(fn (Program $record): string => "{$record->user->name} · {$record->theme}")
             ->modalWidth(Width::Medium)
@@ -66,6 +69,12 @@ class ReviewProgramAction
                     'reviewed_by' => auth()->id(),
                     'reviewed_at' => now(),
                 ]);
+
+                if ($record->status === ProgramStatus::Approved && $record->has_grades) {
+                    $action->successRedirectUrl(
+                        ProgramResource::getUrl('grades', ['record' => $record])
+                    );
+                }
 
                 $action->success();
             })

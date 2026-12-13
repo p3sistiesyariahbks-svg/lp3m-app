@@ -19,6 +19,7 @@ class PeriodsTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('Name')
                     ->words(10)
                     ->searchable()
                     ->sortable(),
@@ -56,10 +57,12 @@ class PeriodsTable
                     ->sortable()
                     ->alignEnd(),
                 TextColumn::make('status')
+                    ->label('Status')
                     ->badge()
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('published_at')
+                    ->label('Published At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -67,24 +70,26 @@ class PeriodsTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('creator.name')
+                    ->label('Creator')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('editor.name')
+                    ->label('Editor')
                     ->words(10)
                     ->searchable()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
-                    ->label('Created')
+                    ->label('Created At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->label('Updated')
+                    ->label('Updated At')
                     ->dateTime()
                     ->since()
                     ->isoDateTimeTooltip()
@@ -107,9 +112,12 @@ class PeriodsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->label('Delete Selected'),
                 ]),
             ])
+            ->defaultSort('created_at', direction: 'desc')
+            ->identifier('periods')
             ->queryStringIdentifier('periods');
     }
 }

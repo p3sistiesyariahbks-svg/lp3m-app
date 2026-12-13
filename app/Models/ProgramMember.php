@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\Grade;
 use App\Enums\MemberRole;
 use App\Enums\MemberType;
 use Database\Factories\ProgramMemberFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -65,6 +67,9 @@ class ProgramMember extends Model
         'identity_number',
         'study_program_id',
         'member_role',
+        'activeness_score',
+        'discipline_score',
+        'ethics_score',
         'sort_order',
     ];
 
@@ -78,6 +83,9 @@ class ProgramMember extends Model
         return [
             'member_type' => MemberType::class,
             'member_role' => MemberRole::class,
+            'activeness_score' => 'integer',
+            'discipline_score' => 'integer',
+            'ethics_score' => 'integer',
             'sort_order' => 'integer',
         ];
     }
@@ -93,6 +101,42 @@ class ProgramMember extends Model
             ->dontLogEmptyChanges()
             ->setDescriptionForEvent(fn (string $eventName): string => "Program member \"{$this->name}\" was {$eventName}")
             ->useLogName('program_member');
+    }
+
+    /**
+     * Get the member's total score.
+     */
+    protected function totalScore(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): int => $this->activeness_score + $this->discipline_score + $this->ethics_score,
+        );
+    }
+
+    /**
+     * Get the member's average score.
+     */
+    protected function averageScore(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): float => ($this->activeness_score + $this->discipline_score + $this->ethics_score) / 3,
+        );
+    }
+
+    /**
+     * Get the member's grade.
+     */
+    protected function grade(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): Grade => match (true) {
+                $this->average_score >= 90 => Grade::Excellent,
+                $this->average_score >= 80 => Grade::VeryGood,
+                $this->average_score >= 70 => Grade::Good,
+                $this->average_score >= 60 => Grade::Fair,
+                default => Grade::Poor,
+            },
+        );
     }
 
     /**

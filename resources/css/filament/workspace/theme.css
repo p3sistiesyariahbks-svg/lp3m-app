@@ -3,6 +3,7 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 @source '../../../../vendor/hugomyb/filament-media-action/resources/views/**/*.blade.php';
+@source '../../../../vendor/ahmed-abdelrhman/filament-media-gallery/resources/views/**/*.blade.php';
 
 @layer base {
   .fpb-root {

@@ -27,6 +27,9 @@ return new class extends Migration
                 ->cascadeOnUpdate()
                 ->restrictOnDelete();
             $table->enum('member_role', MemberRole::cases())->default(MemberRole::Member);
+            $table->unsignedInteger('activeness_score')->nullable();
+            $table->unsignedInteger('discipline_score')->nullable();
+            $table->unsignedInteger('ethics_score')->nullable();
             $table->unsignedInteger('sort_order')->default(0);
             $table->userstampsUuid();
             $table->timestamps();

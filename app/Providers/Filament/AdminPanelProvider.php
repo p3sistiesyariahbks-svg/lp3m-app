@@ -4,8 +4,11 @@ namespace App\Providers\Filament;
 
 use AhmedAbdelrhman\FilamentMediaGallery\FilamentMediaGalleryPlugin;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
+use App\Filament\Admin\Pages\Analytics;
 use App\Filament\Admin\Pages\Auth\EditProfile;
+use App\Filament\Admin\Pages\Dashboard;
 use App\Filament\Admin\Pages\ManageGeneral;
+use App\Filament\Admin\Pages\Recap;
 use App\Filament\Admin\Resources\ActivityLogs\ActivityLogResource;
 use App\Filament\Admin\Resources\Announcements\AnnouncementResource;
 use App\Filament\Admin\Resources\Departments\DepartmentResource;
@@ -45,15 +48,12 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationBuilder;
 use Filament\Navigation\NavigationGroup;
 use Filament\Navigation\NavigationItem;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Enums\GridDirection;
 use Filament\Support\Enums\Platform;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\View\TablesIconAlias;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -84,13 +84,9 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\Filament\Admin\Resources')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')
             ->discoverClusters(in: app_path('Filament/Admin/Clusters'), for: 'App\Filament\Admin\Clusters')
-            ->pages([
-                Dashboard::class,
-            ])
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-            ])
+            ->pages([])
+            ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\Filament\Admin\Widgets')
+            ->widgets([])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -109,8 +105,8 @@ class AdminPanelProvider extends PanelProvider
             ->navigation(function (NavigationBuilder $builder): NavigationBuilder {
                 return $builder
                     ->items([
-                        NavigationItem::make('Dashboard')
-                            ->icon(Heroicon::OutlinedHome)
+                        NavigationItem::make(Dashboard::getNavigationLabel())
+                            ->icon(Dashboard::getNavigationIcon())
                             ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.pages.dashboard'))
                             ->url(fn (): string => Dashboard::getUrl()),
                     ])
@@ -200,6 +196,10 @@ class AdminPanelProvider extends PanelProvider
                                 ...PeriodResource::getNavigationItems(),
                                 ...RegistrationResource::getNavigationItems(),
                                 ...ProgramResource::getNavigationItems(),
+                                NavigationItem::make(Recap::getNavigationLabel())
+                                    ->icon(Recap::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.pages.recap'))
+                                    ->url(fn (): string => Recap::getUrl()),
                             ]),
                         NavigationGroup::make('Administrator')
                             ->items([
@@ -207,6 +207,10 @@ class AdminPanelProvider extends PanelProvider
                                 ...UserResource::getNavigationItems(),
                                 ...RoleResource::getNavigationItems(),
                                 ...ActivityLogResource::getNavigationItems(),
+                                NavigationItem::make(Analytics::getNavigationLabel())
+                                    ->icon(Analytics::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.pages.analytics'))
+                                    ->url(fn (): string => Analytics::getUrl()),
                                 NavigationItem::make(SettingsCluster::getNavigationLabel())
                                     ->icon(SettingsCluster::getNavigationIcon())
                                     ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.settings.*'))

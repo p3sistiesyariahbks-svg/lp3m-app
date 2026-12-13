@@ -30,7 +30,7 @@ class HomeController extends Controller
         AppearanceSettings $appearance,
     ): Response {
         $news = Inertia::once(fn () => News::query()
-            ->with(['categories', 'views', 'media'])
+            ->with(['categories', 'media'])
             ->where('status', StatusType::Published)
             ->latest('published_at')
             ->limit(6)
@@ -40,10 +40,8 @@ class HomeController extends Controller
 
         $photos = Inertia::once(fn () => Gallery::query()
             ->with(['categories', 'photos.media'])
-            ->where([
-                'type' => GalleryType::Photos,
-                'status' => StatusType::Published,
-            ])
+            ->where('type', GalleryType::Photos)
+            ->where('status', StatusType::Published)
             ->latest('published_at')
             ->limit(6)
             ->get()
@@ -52,10 +50,8 @@ class HomeController extends Controller
 
         $videos = Inertia::once(fn () => Gallery::query()
             ->with(['categories', 'media'])
-            ->where([
-                'type' => GalleryType::Videos,
-                'status' => StatusType::Published,
-            ])
+            ->where('type', GalleryType::Videos)
+            ->where('status', StatusType::Published)
             ->latest('published_at')
             ->limit(6)
             ->get()
