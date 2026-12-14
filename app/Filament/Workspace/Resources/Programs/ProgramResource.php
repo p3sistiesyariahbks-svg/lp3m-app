@@ -6,6 +6,7 @@ use App\Enums\ProgramStatus;
 use App\Filament\Workspace\Resources\Programs\Pages\CreateProgram;
 use App\Filament\Workspace\Resources\Programs\Pages\EditProgram;
 use App\Filament\Workspace\Resources\Programs\Pages\ListPrograms;
+use App\Filament\Workspace\Resources\Programs\Pages\ManageProgramGrades;
 use App\Filament\Workspace\Resources\Programs\Pages\ViewProgram;
 use App\Filament\Workspace\Resources\Programs\Schemas\ProgramForm;
 use App\Filament\Workspace\Resources\Programs\Schemas\ProgramInfolist;
@@ -44,7 +45,7 @@ class ProgramResource extends Resource
 
     public static function canView(Model $record): bool
     {
-        return $record->status === ProgramStatus::Approved;
+        return $record->status !== ProgramStatus::Draft;
     }
 
     public static function canEdit(Model $record): bool
@@ -77,6 +78,7 @@ class ProgramResource extends Resource
             'create' => CreateProgram::route('/create'),
             'view' => ViewProgram::route('/{record}'),
             'edit' => EditProgram::route('/{record}/edit'),
+            'grades' => ManageProgramGrades::route('/{record}/grades'),
         ];
     }
 }

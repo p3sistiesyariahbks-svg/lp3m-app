@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\FundingSource;
+use App\Enums\MbkmProgram;
 use App\Enums\MembershipType;
 use App\Enums\ProgramStatus;
 use App\Enums\ProgramType;
@@ -31,9 +32,11 @@ return new class extends Migration
                 ->nullOnDelete();
             $table->enum('program_type', ProgramType::cases())->default(ProgramType::Research);
             $table->enum('recognition_category', RecognitionCategory::cases())->nullable();
+            $table->enum('mbkm_program', MbkmProgram::cases())->nullable();
             $table->string('theme');
             $table->enum('funding_source', FundingSource::cases())->nullable();
             $table->string('other_funding_source')->nullable();
+            $table->text('remarks')->nullable();
             $table->string('location_name')->nullable();
             $table->enum('location_level', RegionLevel::cases())->nullable();
             $table->string('academic_year')->nullable();

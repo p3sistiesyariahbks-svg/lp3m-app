@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Filament\Workspace\Resources\Programs\Pages;
+
+use App\Enums\ProgramStatus;
+use App\Filament\Workspace\Resources\Programs\ProgramResource;
+use App\Models\ProgramMember;
+use Filament\Resources\Pages\ManageRelatedRecords;
+use Filament\Tables\Columns\Summarizers\Summarizer;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Illuminate\Database\Query\Builder as QueryBuilder;
+
+class ManageProgramGrades extends ManageRelatedRecords
+{
+    protected static string $resource = ProgramResource::class;
+
+    protected static string $relationship = 'members';
+
+    protected static ?string $title = 'Grade Program';
+
+    protected static ?string $breadcrumb = 'Grade';
+
+    public static function canAccess(array $parameters = []): bool
+    {
+        return $parameters['record']->status === ProgramStatus::Approved
+            && $parameters['record']->has_grades;
+    }
+
+    public function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('name')
+                    ->label('Name')
+                    ->description(fn (ProgramMember $record): string => $record->identity_number)
+                    ->words(10)
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('member_role')
+                    ->label('Role')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('activeness_score')
+                    ->label('Activeness')
+                    ->numeric()
+                    ->default(0)
+                    ->alignEnd(),
+                TextColumn::make('discipline_score')
+                    ->label('Discipline')
+                    ->numeric()
+                    ->default(0)
+                    ->alignEnd(),
+                TextColumn::make('ethics_score')
+                    ->label('Ethics')
+                    ->numeric()
+                    ->default(0)
+                    ->alignEnd(),
+                TextColumn::make('total_score')
+                    ->label('Total')
+                    ->numeric()
+                    ->default(0)
+                    ->alignEnd()
+                    ->summarize(
+                        Summarizer::make()
+                            ->hiddenLabel()
+                            ->using(fn (QueryBuilder $query): int => $query->sum('activeness_score') +
+                                $query->sum('discipline_score') + $query->sum('ethics_score')
+                            )
+                    ),
+                TextColumn::make('average_score')
+                    ->label('Average')
+                    ->numeric(decimalPlaces: 2)
+                    ->default(0.0)
+                    ->alignEnd()
+                    ->summarize(
+                        Summarizer::make()
+                            ->hiddenLabel()
+                            ->numeric(decimalPlaces: 2)
+                            ->using(fn (QueryBuilder $query): float => ($query->avg('activeness_score') +
+                                    $query->avg('discipline_score') + $query->avg('ethics_score')) / 3
+                            )
+                    ),
+                TextColumn::make('grade')
+                    ->label('Predicate')
+                    ->badge(),
+            ])
+            ->filters([
+                //
+            ])
+            ->headerActions([
+                //
+            ])
+            ->recordActions([
+                //
+            ])
+            ->toolbarActions([
+                //
+            ])
+            ->paginated(false)
+            ->recordUrl(null)
+            ->recordAction(null)
+            ->reorderableColumns(false)
+            ->defaultSort('sort_order', direction: 'asc')
+            ->identifier('members')
+            ->queryStringIdentifier('members');
+    }
+}

@@ -43,7 +43,7 @@ class RegistrationResource extends Resource
 
     public static function canView(Model $record): bool
     {
-        return $record->status === RegistrationStatus::Approved;
+        return $record->status !== RegistrationStatus::Draft;
     }
 
     public static function canEdit(Model $record): bool

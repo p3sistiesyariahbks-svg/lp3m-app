@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\FundingSource;
+use App\Enums\MbkmProgram;
 use App\Enums\MembershipType;
 use App\Enums\ProgramStatus;
 use App\Enums\ProgramType;
@@ -43,9 +44,11 @@ class ProgramFactory extends Factory
                 ProgramType::StateDefense,
             ]),
             'recognition_category' => fake()->randomElement(RecognitionCategory::class),
+            'mbkm_program' => fake()->randomElement(MbkmProgram::class),
             'theme' => fake()->sentence(),
             'funding_source' => fake()->randomElement(FundingSource::class),
             'other_funding_source' => fake()->company(),
+            'remarks' => fake()->sentence(),
             'location_name' => fake()->city(),
             'location_level' => fake()->randomElement(RegionLevel::class),
             'academic_year' => fake()->numerify('####/####'),

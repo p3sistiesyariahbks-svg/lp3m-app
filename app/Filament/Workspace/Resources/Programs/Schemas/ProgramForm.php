@@ -5,6 +5,7 @@ namespace App\Filament\Workspace\Resources\Programs\Schemas;
 use App\Enums\ExpectedOutputType;
 use App\Enums\FundingSource;
 use App\Enums\IntellectualPropertyType;
+use App\Enums\MbkmProgram;
 use App\Enums\MemberRole;
 use App\Enums\MembershipType;
 use App\Enums\MemberType;
@@ -25,6 +26,7 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Repeater\TableColumn;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Infolists\Components\RepeatableEntry;
@@ -73,12 +75,11 @@ class ProgramForm
                                     ->label('Program Type')
                                     ->disabledOn('edit')
                                     ->live()
-                                    ->afterStateUpdated(function (Set $set, ?ProgramType $state): void {
-                                        if ($state !== ProgramType::Recognition) {
-                                            $set('recognition_category', null);
-                                        }
-
+                                    ->afterStateUpdated(function (Set $set): void {
                                         $set('registration_id', null);
+                                        $set('recognition_category', RecognitionCategory::Research);
+                                        $set('mbkm_program', MbkmProgram::Flexible);
+                                        $set('remarks', null);
                                     })
                                     ->columnSpan(1),
                                 Select::make('registration_id')
@@ -126,6 +127,26 @@ class ProgramForm
                                     ->label('Category')
                                     ->visible(fn (Get $get): bool => $get('program_type') === ProgramType::Recognition)
                                     ->columnSpan(1),
+                                Select::make('mbkm_program')
+                                    ->requiredIf('program_type', [
+                                        ProgramType::HumanitarianProject,
+                                        ProgramType::Entrepreneurship,
+                                        ProgramType::VillageDevelopment,
+                                        ProgramType::StateDefense,
+                                    ])
+                                    ->string()
+                                    ->enum(MbkmProgram::class)
+                                    ->options(MbkmProgram::class)
+                                    ->native(false)
+                                    ->default(MbkmProgram::Flexible)
+                                    ->validationAttribute('MBKM program')
+                                    ->label('MBKM Program')
+                                    ->visible(fn (Get $get): bool => $get('program_type') === ProgramType::HumanitarianProject
+                                        || $get('program_type') === ProgramType::Entrepreneurship
+                                        || $get('program_type') === ProgramType::VillageDevelopment
+                                        || $get('program_type') === ProgramType::StateDefense
+                                    )
+                                    ->columnSpan(1),
                             ]),
                     ])
                     ->columns(1),
@@ -154,10 +175,8 @@ class ProgramForm
                                     ->validationAttribute('funding source')
                                     ->label('Funding Source')
                                     ->live()
-                                    ->afterStateUpdated(function (Set $set, ?FundingSource $state): void {
-                                        if ($state !== FundingSource::Other) {
-                                            $set('other_funding_source', null);
-                                        }
+                                    ->afterStateUpdated(function (Set $set): void {
+                                        $set('other_funding_source', null);
                                     })
                                     ->columnSpan(1),
                                 TextInput::make('other_funding_source')
@@ -170,6 +189,22 @@ class ProgramForm
                                     ->visible(fn (Get $get): bool => $get('funding_source') === FundingSource::Other)
                                     ->columnSpan(1),
                             ]),
+                        Grid::make(4)
+                            ->schema([
+                                Textarea::make('remarks')
+                                    ->string()
+                                    ->minLength(3)
+                                    ->maxLength(1024)
+                                    ->validationAttribute('remarks')
+                                    ->label('Remarks')
+                                    ->autosize()
+                                    ->columnSpan(2),
+                            ])
+                            ->visible(fn (Get $get): bool => $get('program_type') === ProgramType::HumanitarianProject
+                                || $get('program_type') === ProgramType::Entrepreneurship
+                                || $get('program_type') === ProgramType::VillageDevelopment
+                                || $get('program_type') === ProgramType::StateDefense
+                            ),
                         Group::make([
                             Group::make([
                                 Text::make('Location'),
@@ -307,9 +342,25 @@ class ProgramForm
                                     ->visibility('private')
                                     ->downloadable()
                                     ->columnSpan(2),
-                            ]),
+                            ])
+                            ->visible(fn (Get $get): bool => $get('program_type') === ProgramType::Research
+                                || $get('program_type') === ProgramType::CommunityService
+                                || $get('program_type') === ProgramType::KKN
+                                || $get('program_type') === ProgramType::Internship
+                                || $get('program_type') === ProgramType::K2P
+                            ),
                     ])
-                    ->columns(1),
+                    ->columns(1)
+                    ->visible(fn (Get $get): bool => $get('program_type') === ProgramType::Research
+                        || $get('program_type') === ProgramType::CommunityService
+                        || $get('program_type') === ProgramType::KKN
+                        || $get('program_type') === ProgramType::Internship
+                        || $get('program_type') === ProgramType::K2P
+                        || $get('program_type') === ProgramType::HumanitarianProject
+                        || $get('program_type') === ProgramType::Entrepreneurship
+                        || $get('program_type') === ProgramType::VillageDevelopment
+                        || $get('program_type') === ProgramType::StateDefense
+                    ),
                 Section::make('Memberships')
                     ->schema([
                         Radio::make('membership_type')
@@ -623,7 +674,15 @@ class ProgramForm
                             ->maxItems(10)
                             ->maxItemsForProcessing(50),
                     ])
-                    ->columns(1),
+                    ->columns(1)
+                    ->visible(fn (Get $get): bool => $get('program_type') === ProgramType::Research
+                        || $get('program_type') === ProgramType::CommunityService
+                        || $get('program_type') === ProgramType::KKN
+                        || $get('program_type') === ProgramType::Internship
+                        || $get('program_type') === ProgramType::K2P
+                        || $get('program_type') === ProgramType::ResearchPublication
+                        || $get('program_type') === ProgramType::CommunityServicePublication
+                    ),
                 Section::make('Documentation')
                     ->schema([
                         Grid::make(4)
@@ -671,7 +730,13 @@ class ProgramForm
                                     ->columnSpan(1),
                             ]),
                     ])
-                    ->columns(1),
+                    ->columns(1)
+                    ->visible(fn (Get $get): bool => $get('program_type') === ProgramType::Research
+                        || $get('program_type') === ProgramType::CommunityService
+                        || $get('program_type') === ProgramType::KKN
+                        || $get('program_type') === ProgramType::Internship
+                        || $get('program_type') === ProgramType::K2P
+                    ),
             ]);
     }
 }

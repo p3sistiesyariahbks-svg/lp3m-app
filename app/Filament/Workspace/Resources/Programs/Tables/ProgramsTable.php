@@ -183,9 +183,9 @@ class ProgramsTable
                     ViewAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->disabled(fn (Program $record): bool => $record->status !== ProgramStatus::Approved)
+                        ->disabled(fn (Program $record): bool => $record->status === ProgramStatus::Draft)
                         ->authorizationTooltip()
-                        ->authorizationMessage('Available after approval'),
+                        ->authorizationMessage('Available after submission'),
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel()

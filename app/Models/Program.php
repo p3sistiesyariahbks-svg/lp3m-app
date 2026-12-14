@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\FundingSource;
+use App\Enums\MbkmProgram;
 use App\Enums\MembershipType;
 use App\Enums\ProgramStatus;
 use App\Enums\ProgramType;
@@ -78,9 +79,11 @@ class Program extends Model implements HasMedia
         'registration_id',
         'program_type',
         'recognition_category',
+        'mbkm_program',
         'theme',
         'funding_source',
         'other_funding_source',
+        'remarks',
         'location_name',
         'location_level',
         'academic_year',
@@ -111,6 +114,7 @@ class Program extends Model implements HasMedia
         return [
             'program_type' => ProgramType::class,
             'recognition_category' => RecognitionCategory::class,
+            'mbkm_program' => MbkmProgram::class,
             'funding_source' => FundingSource::class,
             'location_level' => RegionLevel::class,
             'semester' => Semester::class,

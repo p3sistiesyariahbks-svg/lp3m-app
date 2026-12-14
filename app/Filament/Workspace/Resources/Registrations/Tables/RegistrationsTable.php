@@ -211,9 +211,9 @@ class RegistrationsTable
                     ViewAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->disabled(fn (Registration $record): bool => $record->status !== RegistrationStatus::Approved)
+                        ->disabled(fn (Registration $record): bool => $record->status === RegistrationStatus::Draft)
                         ->authorizationTooltip()
-                        ->authorizationMessage('Available after approval'),
+                        ->authorizationMessage('Available after submission'),
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel()

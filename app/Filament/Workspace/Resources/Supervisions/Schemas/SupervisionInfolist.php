@@ -56,6 +56,15 @@ class SupervisionInfolist
                                     ->placeholder('-')
                                     ->visible(fn (Program $record): bool => $record->program_type === ProgramType::Recognition)
                                     ->columnSpan(1),
+                                TextEntry::make('mbkm_program')
+                                    ->label('MBKM Program')
+                                    ->placeholder('-')
+                                    ->visible(fn (Program $record): bool => $record->program_type === ProgramType::HumanitarianProject
+                                        || $record->program_type === ProgramType::Entrepreneurship
+                                        || $record->program_type === ProgramType::VillageDevelopment
+                                        || $record->program_type === ProgramType::StateDefense
+                                    )
+                                    ->columnSpan(1),
                                 TextEntry::make('user.name')
                                     ->label('User')
                                     ->placeholder('-')
@@ -111,6 +120,15 @@ class SupervisionInfolist
                                     )
                                     ->placeholder('-')
                                     ->columnSpan(1),
+                                TextEntry::make('remarks')
+                                    ->label('Remarks')
+                                    ->placeholder('-')
+                                    ->visible(fn (Program $record): bool => $record->program_type === ProgramType::HumanitarianProject
+                                        || $record->program_type === ProgramType::Entrepreneurship
+                                        || $record->program_type === ProgramType::VillageDevelopment
+                                        || $record->program_type === ProgramType::StateDefense
+                                    )
+                                    ->columnSpan(2),
                             ]),
                         Group::make([
                             Text::make('Period'),
@@ -204,11 +222,27 @@ class SupervisionInfolist
                                         ->disabled(fn (Program $record): bool => ! $record->hasMedia('reply-letter')),
                                 ])
                                     ->label('Reply Letter')
+                                    ->visible(fn (Program $record): bool => $record->program_type === ProgramType::Research
+                                        || $record->program_type === ProgramType::CommunityService
+                                        || $record->program_type === ProgramType::KKN
+                                        || $record->program_type === ProgramType::Internship
+                                        || $record->program_type === ProgramType::K2P
+                                    )
                                     ->columnSpan(1),
                             ]),
                     ])
                     ->columns(1)
-                    ->collapsible(),
+                    ->collapsible()
+                    ->visible(fn (Program $record): bool => $record->program_type === ProgramType::Research
+                        || $record->program_type === ProgramType::CommunityService
+                        || $record->program_type === ProgramType::KKN
+                        || $record->program_type === ProgramType::Internship
+                        || $record->program_type === ProgramType::K2P
+                        || $record->program_type === ProgramType::HumanitarianProject
+                        || $record->program_type === ProgramType::Entrepreneurship
+                        || $record->program_type === ProgramType::VillageDevelopment
+                        || $record->program_type === ProgramType::StateDefense
+                    ),
                 Section::make('Memberships')
                     ->schema([
                         TextEntry::make('membership_type')
@@ -381,7 +415,15 @@ class SupervisionInfolist
                             ->placeholder('-'),
                     ])
                     ->columns(1)
-                    ->collapsible(),
+                    ->collapsible()
+                    ->visible(fn (Program $record): bool => $record->program_type === ProgramType::Research
+                        || $record->program_type === ProgramType::CommunityService
+                        || $record->program_type === ProgramType::KKN
+                        || $record->program_type === ProgramType::Internship
+                        || $record->program_type === ProgramType::K2P
+                        || $record->program_type === ProgramType::ResearchPublication
+                        || $record->program_type === ProgramType::CommunityServicePublication
+                    ),
                 Section::make('Documentation')
                     ->schema([
                         Grid::make(4)
@@ -408,7 +450,13 @@ class SupervisionInfolist
                             ]),
                     ])
                     ->columns(1)
-                    ->collapsible(),
+                    ->collapsible()
+                    ->visible(fn (Program $record): bool => $record->program_type === ProgramType::Research
+                        || $record->program_type === ProgramType::CommunityService
+                        || $record->program_type === ProgramType::KKN
+                        || $record->program_type === ProgramType::Internship
+                        || $record->program_type === ProgramType::K2P
+                    ),
             ]);
     }
 }

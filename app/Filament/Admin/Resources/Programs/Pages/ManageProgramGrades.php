@@ -2,11 +2,10 @@
 
 namespace App\Filament\Admin\Resources\Programs\Pages;
 
+use App\Enums\ProgramStatus;
 use App\Filament\Admin\Resources\Programs\ProgramResource;
 use App\Models\ProgramMember;
-use BackedEnum;
 use Filament\Resources\Pages\ManageRelatedRecords;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Summarizers\Summarizer;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\TextInputColumn;
@@ -19,9 +18,15 @@ class ManageProgramGrades extends ManageRelatedRecords
 
     protected static string $relationship = 'members';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $title = 'Grade Program';
 
-    protected static ?string $recordTitleAttribute = 'id';
+    protected static ?string $breadcrumb = 'Grade';
+
+    public static function canAccess(array $parameters = []): bool
+    {
+        return $parameters['record']->status === ProgramStatus::Approved
+            && $parameters['record']->has_grades;
+    }
 
     public function table(Table $table): Table
     {

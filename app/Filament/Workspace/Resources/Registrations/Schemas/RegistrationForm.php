@@ -171,10 +171,8 @@ class RegistrationForm
                                                         ->validationAttribute('living with')
                                                         ->label('Living With')
                                                         ->live()
-                                                        ->afterStateUpdated(function (Set $set, ?LivingWith $state): void {
-                                                            if ($state !== LivingWith::Other) {
-                                                                $set('living_with_other', null);
-                                                            }
+                                                        ->afterStateUpdated(function (Set $set): void {
+                                                            $set('living_with_other', null);
                                                         })
                                                         ->columnSpan(1),
                                                     TextInput::make('living_with_other')
@@ -780,7 +778,7 @@ class RegistrationForm
                 ])
                     ->key('registrationWizard')
                     ->persistStepInQueryString()
-                    ->skippable()
+                    ->skippable(false)
                     ->nextAction(fn (Action $action) => $action->label('Next step'))
                     ->previousAction(fn (Action $action) => $action->label('Previous step'))
                     ->submitAction(new HtmlString(Blade::render(<<<'BLADE'
