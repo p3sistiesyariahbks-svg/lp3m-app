@@ -106,6 +106,7 @@ class ManageAppearance extends SettingsPage
                                         'image/jpeg',
                                         'video/mp4',
                                     ])
+                                    ->optimize('webp', 75)
                                     ->getUploadedFileNameForStorageUsing(
                                         fn (TemporaryUploadedFile $file): string => 'background-media.'.$file->extension(),
                                     )

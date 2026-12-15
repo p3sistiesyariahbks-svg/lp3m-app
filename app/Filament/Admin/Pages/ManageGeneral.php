@@ -146,6 +146,7 @@ class ManageGeneral extends SettingsPage
                                             'image/png',
                                             'image/jpeg',
                                         ])
+                                        ->optimize('webp', 75)
                                         ->getUploadedFileNameForStorageUsing(
                                             fn (TemporaryUploadedFile $file): string => 'site-logo.'.$file->extension(),
                                         )

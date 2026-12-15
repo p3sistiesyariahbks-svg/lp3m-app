@@ -378,6 +378,7 @@ class RegistrationForm
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
+                                                        ->optimize('webp', 75)
                                                         ->validationAttribute('computer certificate')
                                                         ->label('Computer Certificate')
                                                         ->collection('computer-certificate')
@@ -397,6 +398,7 @@ class RegistrationForm
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
+                                                        ->optimize('webp', 75)
                                                         ->validationAttribute('SKPI certificate')
                                                         ->label('SKPI Certificate')
                                                         ->collection('skpi-certificate')
@@ -416,6 +418,7 @@ class RegistrationForm
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
+                                                        ->optimize('webp', 75)
                                                         ->validationAttribute('parental consent letter')
                                                         ->label('Parental Consent Letter')
                                                         ->collection('parental-consent-letter')
@@ -447,6 +450,7 @@ class RegistrationForm
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
+                                                        ->optimize('webp', 75)
                                                         ->validationAttribute('ID card')
                                                         ->label('ID Card')
                                                         ->collection('id-card')
@@ -470,6 +474,7 @@ class RegistrationForm
                                                             'image/png',
                                                             'application/pdf',
                                                         ])
+                                                        ->optimize('webp', 75)
                                                         ->label('Receipt')
                                                         ->collection('receipt')
                                                         ->multiple(false)

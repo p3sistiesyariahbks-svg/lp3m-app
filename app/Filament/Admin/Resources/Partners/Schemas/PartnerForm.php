@@ -39,6 +39,7 @@ class PartnerForm
                                         ->image()
                                         ->maxSize(1024)
                                         ->acceptedFileTypes(['image/jpeg', 'image/png'])
+                                        ->optimize('webp', 75)
                                         ->label('Logo')
                                         ->imageEditor()
                                         ->collection('logos')

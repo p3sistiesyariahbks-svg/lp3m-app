@@ -143,6 +143,7 @@ class NewsForm
                                         ->image()
                                         ->maxSize(1024)
                                         ->acceptedFileTypes(['image/jpeg', 'image/png'])
+                                        ->optimize('webp', 75)
                                         ->hiddenLabel()
                                         ->imageEditor()
                                         ->collection('thumbnails')

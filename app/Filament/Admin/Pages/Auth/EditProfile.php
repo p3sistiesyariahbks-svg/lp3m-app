@@ -31,6 +31,7 @@ class EditProfile extends BaseEditProfile
                                 ->image()
                                 ->maxSize(2048)
                                 ->acceptedFileTypes(['image/png', 'image/jpeg'])
+                                ->optimize('webp', 75)
                                 ->hiddenLabel()
                                 ->imageEditor()
                                 ->circleCropper()
@@ -49,7 +50,9 @@ class EditProfile extends BaseEditProfile
                                 ->extraAttributes(['class' => 'text-center']),
                         ])
                             ->dense(false),
-                        $this->getNameFormComponent(),
+                        $this->getNameFormComponent()
+                            ->string()
+                            ->minLength(3),
                         Grid::make(2)
                             ->schema([
                                 $this->getEmailFormComponent()
@@ -67,6 +70,8 @@ class EditProfile extends BaseEditProfile
                             Grid::make(2)
                                 ->schema([
                                     $this->getPasswordFormComponent()
+                                        ->minLength(8)
+                                        ->maxLength(255)
                                         ->belowContent(Schema::start([
                                             Action::make('generatePassword')
                                                 ->label('Generate Password')
@@ -77,8 +82,7 @@ class EditProfile extends BaseEditProfile
                                                 }),
                                         ])),
                                     $this->getPasswordConfirmationFormComponent(),
-                                    $this->getCurrentPasswordFormComponent()
-                                        ->columnSpanFull(),
+                                    $this->getCurrentPasswordFormComponent(),
                                 ])
                                 ->dense(false),
                         ])

@@ -15,6 +15,7 @@
         "cviebrock/eloquent-sluggable": "^13.0",
         "cybercog/laravel-ban": "^4.11",
         "cyrildewit/eloquent-viewable": "^7.1",
+        "danihidayatx/image-optimizer": "^2.2",
         "datlechin/filament-menu-builder": "1.1.1",
         "devletes/filament-progress-bar": "^1.2",
         "eduardoribeirodev/filament-leaflet": "6.2.0",

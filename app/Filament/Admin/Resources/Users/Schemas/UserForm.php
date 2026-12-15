@@ -10,10 +10,12 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Text;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 class UserForm
 {
@@ -30,6 +32,7 @@ class UserForm
                                 ->image()
                                 ->maxSize(2048)
                                 ->acceptedFileTypes(['image/png', 'image/jpeg'])
+                                ->optimize('webp', 75)
                                 ->hiddenLabel()
                                 ->imageEditor()
                                 ->circleCropper()
@@ -60,6 +63,8 @@ class UserForm
                                 TextInput::make('email')
                                     ->required()
                                     ->email()
+                                    ->notRegex('/[<>]/')
+                                    ->maxLength(255)
                                     ->unique(table: 'users', column: 'email')
                                     ->label('Email Address')
                                     ->live(debounce: 500)
@@ -82,9 +87,14 @@ class UserForm
                                         ->required(fn (string $operation): bool => $operation === 'create')
                                         ->minLength(8)
                                         ->maxLength(255)
-                                        ->confirmed()
+                                        ->rule(Password::default())
+                                        ->showAllValidationMessages()
+                                        ->same('password_confirmation')
                                         ->password()
                                         ->revealable()
+                                        ->autocomplete('new-password')
+                                        ->dehydrated(fn (?string $state): bool => filled($state))
+                                        ->live(debounce: 500)
                                         ->label('Password')
                                         ->belowContent(Schema::start([
                                             Action::make('generatePassword')
@@ -96,9 +106,10 @@ class UserForm
                                                 }),
                                         ])),
                                     TextInput::make('password_confirmation')
-                                        ->requiredWith('password')
+                                        ->required(fn (Get $get): bool => filled($get('password')))
                                         ->password()
                                         ->revealable()
+                                        ->autocomplete('new-password')
                                         ->label('Password Confirmation')
                                         ->dehydrated(false),
                                 ])

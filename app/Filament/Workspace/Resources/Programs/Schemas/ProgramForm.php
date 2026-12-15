@@ -695,6 +695,7 @@ class ProgramForm
                                         'image/jpeg',
                                         'image/png',
                                     ])
+                                    ->optimize('webp', 75)
                                     ->validationAttribute('photo')
                                     ->label('Photo')
                                     ->collection('documentation')
