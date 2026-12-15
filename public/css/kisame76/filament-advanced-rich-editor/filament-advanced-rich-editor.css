@@ -46,18 +46,18 @@
  * divider placed inside a group.
  */
 .fi-arte-toolbar-divider {
-    flex: 0 0 auto;
-    align-self: center;
-    width: 1px;
-    height: 1.5rem;
-    background-color: var(--fi-arte-divider-color, var(--gray-200, #e4e4e7));
+  flex: 0 0 auto;
+  align-self: center;
+  width: 1px;
+  height: 1.5rem;
+  background-color: var(--fi-arte-divider-color, var(--gray-200, #e4e4e7));
 }
 
 .fi-arte-toolbar-divider:where(.dark, .dark *) {
-    background-color: var(
-        --fi-arte-divider-color,
-        color-mix(in oklab, var(--color-white, #fff) 10%, transparent)
-    );
+  background-color: var(
+    --fi-arte-divider-color,
+    color-mix(in oklab, var(--color-white, #fff) 10%, transparent)
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -83,31 +83,45 @@
  */
 .fi-fo-rich-editor-toolbar.fi-arte-sticky,
 .fi-fo-rich-editor-toolbar.fi-arte-docked {
-    position: sticky;
-    top: var(--fi-arte-sticky-offset, 4rem);
-    z-index: 10;
-    background-color: var(--fi-arte-sticky-bg, var(--fi-arte-behind, var(--color-white, #fff)));
-    border-bottom-style: solid;
-    border-bottom-width: 1px;
-    border-bottom-color: var(--gray-200, #e4e4e7);
-    /*
+  position: sticky;
+  top: var(--fi-arte-sticky-offset, 4rem);
+  z-index: 10;
+  background-color: var(
+    --fi-arte-sticky-bg,
+    var(--fi-arte-behind, var(--color-white, #fff))
+  );
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: var(--gray-200, #e4e4e7);
+  /*
      * The input wrapper rounds its corners but does not clip its children, so an opaque
      * bar would paint square corners over the rounded ones. `inherit` is no help here -
      * the toolbar's parent is the editor's plain wire:ignore container - so the radius is
      * restated. It matches Filament's `rounded-lg` and can be retuned by a theme through
      * the custom property.
      */
-    border-start-start-radius: var(--fi-arte-toolbar-radius, 0.5rem);
-    border-start-end-radius: var(--fi-arte-toolbar-radius, 0.5rem);
+  border-start-start-radius: var(--fi-arte-toolbar-radius, 0.5rem);
+  border-start-end-radius: var(--fi-arte-toolbar-radius, 0.5rem);
 }
 
 .fi-fo-rich-editor-toolbar.fi-arte-sticky:where(.dark, .dark *),
 .fi-fo-rich-editor-toolbar.fi-arte-docked:where(.dark, .dark *) {
-    background-color: var(
-        --fi-arte-sticky-bg,
-        var(--fi-arte-behind, color-mix(in oklab, var(--color-white, #fff) 10%, var(--gray-900, #18181b)))
-    );
-    border-bottom-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
+  background-color: var(
+    --fi-arte-sticky-bg,
+    var(
+      --fi-arte-behind,
+      color-mix(
+        in oklab,
+        var(--color-white, #fff) 10%,
+        var(--gray-900, #18181b)
+      )
+    )
+  );
+  border-bottom-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 10%,
+    transparent
+  );
 }
 
 /*
@@ -121,11 +135,12 @@
  * logical ones, and a stuck bar is square at the top whichever way the text runs.
  */
 .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-sticky.fi-arte-stuck,
-.fi-arte .fi-fo-rich-editor-toolbar.fi-fo-rich-editor-sticky-toolbar.fi-arte-stuck {
-    border-start-start-radius: 0;
-    border-start-end-radius: 0;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+.fi-arte
+  .fi-fo-rich-editor-toolbar.fi-fo-rich-editor-sticky-toolbar.fi-arte-stuck {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 /*
@@ -139,22 +154,26 @@
  * bar is positioned in - the bar would land on the field rather than on the keyboard.
  */
 .fi-arte.fi-arte-docking {
-    container-type: normal;
+  container-type: normal;
 }
 
 .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-docked {
-    position: fixed;
-    top: var(--fi-arte-docked-top, auto);
-    inset-inline: 0;
-    z-index: 20;
-    border-radius: 0;
-    border-top: 1px solid var(--gray-200, #e4e4e7);
-    border-bottom-width: 0;
-    box-shadow: 0 -4px 12px -6px rgb(0 0 0 / 0.15);
+  position: fixed;
+  top: var(--fi-arte-docked-top, auto);
+  inset-inline: 0;
+  z-index: 20;
+  border-radius: 0;
+  border-top: 1px solid var(--gray-200, #e4e4e7);
+  border-bottom-width: 0;
+  box-shadow: 0 -4px 12px -6px rgb(0 0 0 / 0.15);
 }
 
 .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-docked:where(.dark, .dark *) {
-    border-top-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
+  border-top-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 10%,
+    transparent
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -168,48 +187,54 @@
  * the language of whoever looks at it. See `locked.js`.
  */
 .fi-arte .fi-fo-rich-editor-content .fi-arte-locked {
-    position: relative;
-    margin-block: 1.25rem;
-    padding: 0.75rem 1rem;
-    border: 1px dashed var(--gray-300, #d4d4d8);
-    border-radius: 0.5rem;
-    background-color: color-mix(in oklab, var(--gray-500, #71717a) 6%, transparent);
+  position: relative;
+  margin-block: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--gray-300, #d4d4d8);
+  border-radius: 0.5rem;
+  background-color: color-mix(
+    in oklab,
+    var(--gray-500, #71717a) 6%,
+    transparent
+  );
 }
 
 .fi-arte .fi-fo-rich-editor-content .fi-arte-locked:where(.dark, .dark *) {
-    border-color: var(--gray-600, #52525b);
+  border-color: var(--gray-600, #52525b);
 }
 
 .fi-arte .fi-fo-rich-editor-content .fi-arte-locked::before {
-    content: attr(data-label);
-    position: absolute;
-    inset-block-start: -0.6875rem;
-    inset-inline-end: 0.75rem;
-    padding-inline: 0.5rem;
-    border-radius: 9999px;
-    background-color: var(--gray-100, #f4f4f5);
-    color: var(--gray-600, #52525b);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    line-height: 1.25rem;
+  content: attr(data-label);
+  position: absolute;
+  inset-block-start: -0.6875rem;
+  inset-inline-end: 0.75rem;
+  padding-inline: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--gray-100, #f4f4f5);
+  color: var(--gray-600, #52525b);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
 }
 
-.fi-arte .fi-fo-rich-editor-content .fi-arte-locked:where(.dark, .dark *)::before {
-    background-color: var(--gray-800, #27272a);
-    color: var(--gray-300, #d4d4d8);
+.fi-arte
+  .fi-fo-rich-editor-content
+  .fi-arte-locked:where(.dark, .dark *)::before {
+  background-color: var(--gray-800, #27272a);
+  color: var(--gray-300, #d4d4d8);
 }
 
 /* Nothing here takes a caret, so nothing here invites one. */
 .fi-arte .fi-fo-rich-editor-content .fi-arte-locked[contenteditable='false'] {
-    cursor: default;
+  cursor: default;
 }
 
 .fi-arte .fi-arte-locked-content > :first-child {
-    margin-block-start: 0;
+  margin-block-start: 0;
 }
 
 .fi-arte .fi-arte-locked-content > :last-child {
-    margin-block-end: 0;
+  margin-block-end: 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -226,28 +251,28 @@
  * marker and the list indentation without needing !important.
  */
 .fi-arte-task-list {
-    margin-inline-start: 0;
-    padding-inline-start: 0;
-    list-style: none;
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  list-style: none;
 }
 
 .fi-arte-task-item {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding-inline-start: 0;
-    list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-inline-start: 0;
+  list-style: none;
 }
 
 /* WebKit still paints a marker on a `display: flex` list item unless it is emptied. */
 .fi-arte-task-item::marker {
-    content: '';
+  content: '';
 }
 
 /* Tighter than prose's 1rem sibling rhythm: a checklist should read as a single block. */
 .fi-arte-task-item + .fi-arte-task-item {
-    margin-top: 0.25rem;
+  margin-top: 0.25rem;
 }
 
 /*
@@ -256,40 +281,40 @@
  * multi-line entries and break the checklist's left column.
  */
 .fi-arte-task-item > label {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    /*
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  /*
      * As tall as the item's first line, so the control ends up on its optical centre.
      * The editor's node view measures that line and writes --fi-arte-task-line, which is
      * the only way to follow an inline font size applied to the text. Outside the editor
      * the fallbacks apply: the real line box where `lh` is supported, otherwise a size
      * relative to the font.
      */
-    height: var(--fi-arte-task-line, 1.5em);
-    /* Half the line's leading, so the control centres on the text rather than the box. */
-    margin: var(--fi-arte-task-line-offset, 0px) 0 0 0;
-    cursor: pointer;
-    user-select: none;
+  height: var(--fi-arte-task-line, 1.5em);
+  /* Half the line's leading, so the control centres on the text rather than the box. */
+  margin: var(--fi-arte-task-line-offset, 0px) 0 0 0;
+  cursor: pointer;
+  user-select: none;
 }
 
 @supports (height: 1lh) {
-    .fi-arte-task-item > label {
-        height: var(--fi-arte-task-line, 1lh);
-    }
+  .fi-arte-task-item > label {
+    height: var(--fi-arte-task-line, 1lh);
+  }
 }
 
 .fi-arte-task-item > label > input[type='checkbox'] {
-    width: 1rem;
-    height: 1rem;
-    margin: 0;
-    border-radius: 0.25rem;
-    cursor: pointer;
-    accent-color: var(--primary-600, #2563eb);
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  accent-color: var(--primary-600, #2563eb);
 }
 
 .fi-arte-task-item > label > input[type='checkbox']:where(.dark, .dark *) {
-    accent-color: var(--primary-500, #3b82f6);
+  accent-color: var(--primary-500, #3b82f6);
 }
 
 /*
@@ -298,7 +323,7 @@
  * it while it really is empty, so a future custom mark keeps working.
  */
 .fi-arte-task-item > label > span:empty:not(.fi-arte-task-item-box) {
-    display: none;
+  display: none;
 }
 
 /*
@@ -309,17 +334,17 @@
  * supposed to sit on its first line.
  */
 .fi-arte-task-item > div {
-    flex: 1 1 0;
-    min-width: 0;
-    margin-block: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-block: 0;
 }
 
 .fi-arte-task-item > div > :first-child {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .fi-arte-task-item > div > :last-child {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 /*
@@ -329,22 +354,22 @@
  * restores that same one-column step by hand.
  */
 .fi-arte-task-list .fi-arte-task-list {
-    margin-block: 0.25rem;
-    padding-inline-start: 0;
+  margin-block: 0.25rem;
+  padding-inline-start: 0;
 }
 
 .fi-arte-task-item > .fi-arte-task-list {
-    flex: 1 0 100%;
-    padding-inline-start: 1.5rem;
+  flex: 1 0 100%;
+  padding-inline-start: 1.5rem;
 }
 
 /* Completed items read as muted; the checkbox itself stays at full contrast. */
 .fi-arte-task-item[data-checked='true'] > div {
-    color: var(--gray-400, #a1a1aa);
+  color: var(--gray-400, #a1a1aa);
 }
 
 .fi-arte-task-item[data-checked='true'] > div:where(.dark, .dark *) {
-    color: var(--gray-500, #71717a);
+  color: var(--gray-500, #71717a);
 }
 
 /*
@@ -353,16 +378,17 @@
  * on the content wrapper would permanently strike out every nested sub-item too.
  */
 .fi-arte-task-item[data-checked='true'] > div > p {
-    text-decoration-line: line-through;
+  text-decoration-line: line-through;
 }
 
 /* Colour is inherited, so a checked parent would otherwise mute its unchecked children. */
 .fi-arte-task-item[data-checked='true'] .fi-arte-task-list {
-    color: var(--prose-color, var(--gray-700, #3f3f46));
+  color: var(--prose-color, var(--gray-700, #3f3f46));
 }
 
-.fi-arte-task-item[data-checked='true'] .fi-arte-task-list:where(.dark, .dark *) {
-    color: var(--prose-color, var(--gray-300, #d4d4d8));
+.fi-arte-task-item[data-checked='true']
+  .fi-arte-task-list:where(.dark, .dark *) {
+  color: var(--prose-color, var(--gray-300, #d4d4d8));
 }
 
 /*
@@ -374,41 +400,47 @@
  * emits an empty span and puts the state on a class, and this is the half that draws it.
  */
 .fi-arte-task-item-box {
-    display: inline-block;
-    inline-size: 1rem;
-    block-size: 1rem;
-    position: relative;
-    flex: 0 0 auto;
-    border: 1px solid var(--gray-400, #a1a1aa);
-    border-radius: 0.25rem;
-    background-color: transparent;
+  display: inline-block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  position: relative;
+  flex: 0 0 auto;
+  border: 1px solid var(--gray-400, #a1a1aa);
+  border-radius: 0.25rem;
+  background-color: transparent;
 }
 
 .fi-arte-task-item-box:where(.dark, .dark *) {
-    border-color: var(--gray-500, #71717a);
+  border-color: var(--gray-500, #71717a);
 }
 
-.fi-arte-task-item-checked > .fi-arte-task-item-control > .fi-arte-task-item-box {
-    border-color: var(--primary-600, #2563eb);
-    background-color: var(--primary-600, #2563eb);
+.fi-arte-task-item-checked
+  > .fi-arte-task-item-control
+  > .fi-arte-task-item-box {
+  border-color: var(--primary-600, #2563eb);
+  background-color: var(--primary-600, #2563eb);
 }
 
-.fi-arte-task-item-checked > .fi-arte-task-item-control > .fi-arte-task-item-box:where(.dark, .dark *) {
-    border-color: var(--primary-500, #3b82f6);
-    background-color: var(--primary-500, #3b82f6);
+.fi-arte-task-item-checked
+  > .fi-arte-task-item-control
+  > .fi-arte-task-item-box:where(.dark, .dark *) {
+  border-color: var(--primary-500, #3b82f6);
+  background-color: var(--primary-500, #3b82f6);
 }
 
 /* The tick, drawn as two borders rather than shipped as an asset. */
-.fi-arte-task-item-checked > .fi-arte-task-item-control > .fi-arte-task-item-box::after {
-    content: '';
-    position: absolute;
-    inset-block-start: 0.0625rem;
-    inset-inline-start: 0.3125rem;
-    inline-size: 0.25rem;
-    block-size: 0.5rem;
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
+.fi-arte-task-item-checked
+  > .fi-arte-task-item-control
+  > .fi-arte-task-item-box::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.0625rem;
+  inset-inline-start: 0.3125rem;
+  inline-size: 0.25rem;
+  block-size: 0.5rem;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 /*
@@ -416,23 +448,23 @@
  * sanitiser instead of on the attribute that does not.
  */
 .fi-arte-task-item-checked > .fi-arte-task-item-content {
-    color: var(--gray-400, #a1a1aa);
+  color: var(--gray-400, #a1a1aa);
 }
 
 .fi-arte-task-item-checked > .fi-arte-task-item-content:where(.dark, .dark *) {
-    color: var(--gray-500, #71717a);
+  color: var(--gray-500, #71717a);
 }
 
 .fi-arte-task-item-checked > .fi-arte-task-item-content > p {
-    text-decoration-line: line-through;
+  text-decoration-line: line-through;
 }
 
 .fi-arte-task-item-checked .fi-arte-task-list {
-    color: var(--prose-color, var(--gray-700, #3f3f46));
+  color: var(--prose-color, var(--gray-700, #3f3f46));
 }
 
 .fi-arte-task-item-checked .fi-arte-task-list:where(.dark, .dark *) {
-    color: var(--prose-color, var(--gray-300, #d4d4d8));
+  color: var(--prose-color, var(--gray-300, #d4d4d8));
 }
 
 /*
@@ -444,25 +476,25 @@
  * pressed, and a focus ring.
  */
 .fi-arte-task-item-tickable {
-    appearance: none;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    border-radius: 0.25rem;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 0.25rem;
 }
 
 .fi-arte-task-item-tickable:focus-visible {
-    outline: 2px solid var(--primary-600, #2563eb);
-    outline-offset: 2px;
+  outline: 2px solid var(--primary-600, #2563eb);
+  outline-offset: 2px;
 }
 
 .fi-arte-task-item-tickable:disabled {
-    cursor: progress;
+  cursor: progress;
 }
 
 .fi-arte-task-item-tickable:hover > .fi-arte-task-item-box {
-    border-color: var(--primary-600, #2563eb);
+  border-color: var(--primary-600, #2563eb);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -479,20 +511,20 @@
  * them, and the way every browser already indents a `<dd>`, only made to match the prose.
  */
 .fi-arte-description-list > dt {
-    font-weight: 600;
+  font-weight: 600;
 }
 
 .fi-arte-description-list > dt + dt {
-    margin-block-start: 0;
+  margin-block-start: 0;
 }
 
 .fi-arte-description-list > dd + dt {
-    margin-block-start: 0.75em;
+  margin-block-start: 0.75em;
 }
 
 .fi-arte-description-list > dd {
-    margin-block: 0.125em 0;
-    margin-inline-start: 1.5em;
+  margin-block: 0.125em 0;
+  margin-inline-start: 1.5em;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -515,25 +547,25 @@
  * even when nothing says which kind it is.
  */
 .fi-arte-callout {
-    --fi-arte-callout-accent: var(--gray-400, #a1a1aa);
-    --fi-arte-callout-wash: rgba(9, 9, 11, 0.04);
-    /*
+  --fi-arte-callout-accent: var(--gray-400, #a1a1aa);
+  --fi-arte-callout-wash: rgba(9, 9, 11, 0.04);
+  /*
      * A mask that hides everything, rather than `none`. `mask-image: none` means no mask
      * at all, so the accent behind it fills the whole box and a kind with no icon is drawn
      * as a solid square. A transparent gradient is a mask that paints nothing.
      */
-    --fi-arte-callout-icon: linear-gradient(transparent, transparent);
+  --fi-arte-callout-icon: linear-gradient(transparent, transparent);
 
-    position: relative;
-    /* Room for the icon column, which is drawn rather than sitting in the markup. */
-    padding: 0.75rem 1rem 0.75rem 2.75rem;
-    border-inline-start: 3px solid var(--fi-arte-callout-accent);
-    border-radius: 0.375rem;
-    background-color: var(--fi-arte-callout-wash);
+  position: relative;
+  /* Room for the icon column, which is drawn rather than sitting in the markup. */
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  border-inline-start: 3px solid var(--fi-arte-callout-accent);
+  border-radius: 0.375rem;
+  background-color: var(--fi-arte-callout-wash);
 }
 
 .fi-arte-callout:where(.dark, .dark *) {
-    --fi-arte-callout-wash: rgba(255, 255, 255, 0.05);
+  --fi-arte-callout-wash: rgba(255, 255, 255, 0.05);
 }
 
 /*
@@ -542,23 +574,23 @@
  * survive the sanitiser on the way to a page — the class carries the whole drawing.
  */
 .fi-arte-callout::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: 0.9375rem;
-    /* Centred on the first line of the box's own text, not on the box. */
-    top: calc(0.75rem + 0.75em);
-    margin-top: -0.625rem;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    background-color: var(--fi-arte-callout-accent);
-    -webkit-mask-image: var(--fi-arte-callout-icon);
-    mask-image: var(--fi-arte-callout-icon);
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-    -webkit-mask-size: contain;
-    mask-size: contain;
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.9375rem;
+  /* Centred on the first line of the box's own text, not on the box. */
+  top: calc(0.75rem + 0.75em);
+  margin-top: -0.625rem;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background-color: var(--fi-arte-callout-accent);
+  -webkit-mask-image: var(--fi-arte-callout-icon);
+  mask-image: var(--fi-arte-callout-icon);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 /*
@@ -566,11 +598,11 @@
  * paragraph away from the icon that is meant to sit beside it.
  */
 .fi-arte-callout > :first-child {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .fi-arte-callout > :last-child {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 /*
@@ -579,27 +611,43 @@
  * its own warning amber rather than a hard-coded one.
  */
 .fi-arte-callout-note {
-    --fi-arte-callout-accent: var(--info-600, #2563eb);
-    --fi-arte-callout-wash: color-mix(in oklab, var(--info-600, #2563eb) 7%, transparent);
-    --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z'/%3E%3C/svg%3E");
+  --fi-arte-callout-accent: var(--info-600, #2563eb);
+  --fi-arte-callout-wash: color-mix(
+    in oklab,
+    var(--info-600, #2563eb) 7%,
+    transparent
+  );
+  --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z'/%3E%3C/svg%3E");
 }
 
 .fi-arte-callout-tip {
-    --fi-arte-callout-accent: var(--success-600, #16a34a);
-    --fi-arte-callout-wash: color-mix(in oklab, var(--success-600, #16a34a) 7%, transparent);
-    --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18'/%3E%3C/svg%3E");
+  --fi-arte-callout-accent: var(--success-600, #16a34a);
+  --fi-arte-callout-wash: color-mix(
+    in oklab,
+    var(--success-600, #16a34a) 7%,
+    transparent
+  );
+  --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18'/%3E%3C/svg%3E");
 }
 
 .fi-arte-callout-warning {
-    --fi-arte-callout-accent: var(--warning-600, #ca8a04);
-    --fi-arte-callout-wash: color-mix(in oklab, var(--warning-600, #ca8a04) 9%, transparent);
-    --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z'/%3E%3C/svg%3E");
+  --fi-arte-callout-accent: var(--warning-600, #ca8a04);
+  --fi-arte-callout-wash: color-mix(
+    in oklab,
+    var(--warning-600, #ca8a04) 9%,
+    transparent
+  );
+  --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z'/%3E%3C/svg%3E");
 }
 
 .fi-arte-callout-danger {
-    --fi-arte-callout-accent: var(--danger-600, #dc2626);
-    --fi-arte-callout-wash: color-mix(in oklab, var(--danger-600, #dc2626) 7%, transparent);
-    --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.25-8.25-3.286Zm0 13.036h.008v.008H12v-.008Z'/%3E%3C/svg%3E");
+  --fi-arte-callout-accent: var(--danger-600, #dc2626);
+  --fi-arte-callout-wash: color-mix(
+    in oklab,
+    var(--danger-600, #dc2626) 7%,
+    transparent
+  );
+  --fi-arte-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.25-8.25-3.286Zm0 13.036h.008v.008H12v-.008Z'/%3E%3C/svg%3E");
 }
 
 /*
@@ -607,23 +655,39 @@
  * go muddy against the panel's near-black.
  */
 .fi-arte-callout-note:where(.dark, .dark *) {
-    --fi-arte-callout-accent: var(--info-400, #60a5fa);
-    --fi-arte-callout-wash: color-mix(in oklab, var(--info-400, #60a5fa) 10%, transparent);
+  --fi-arte-callout-accent: var(--info-400, #60a5fa);
+  --fi-arte-callout-wash: color-mix(
+    in oklab,
+    var(--info-400, #60a5fa) 10%,
+    transparent
+  );
 }
 
 .fi-arte-callout-tip:where(.dark, .dark *) {
-    --fi-arte-callout-accent: var(--success-400, #4ade80);
-    --fi-arte-callout-wash: color-mix(in oklab, var(--success-400, #4ade80) 10%, transparent);
+  --fi-arte-callout-accent: var(--success-400, #4ade80);
+  --fi-arte-callout-wash: color-mix(
+    in oklab,
+    var(--success-400, #4ade80) 10%,
+    transparent
+  );
 }
 
 .fi-arte-callout-warning:where(.dark, .dark *) {
-    --fi-arte-callout-accent: var(--warning-400, #facc15);
-    --fi-arte-callout-wash: color-mix(in oklab, var(--warning-400, #facc15) 10%, transparent);
+  --fi-arte-callout-accent: var(--warning-400, #facc15);
+  --fi-arte-callout-wash: color-mix(
+    in oklab,
+    var(--warning-400, #facc15) 10%,
+    transparent
+  );
 }
 
 .fi-arte-callout-danger:where(.dark, .dark *) {
-    --fi-arte-callout-accent: var(--danger-400, #f87171);
-    --fi-arte-callout-wash: color-mix(in oklab, var(--danger-400, #f87171) 10%, transparent);
+  --fi-arte-callout-accent: var(--danger-400, #f87171);
+  --fi-arte-callout-wash: color-mix(
+    in oklab,
+    var(--danger-400, #f87171) 10%,
+    transparent
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -637,12 +701,12 @@
  * over the 0.8125rem option labels beside them.
  */
 .fi-arte
-    .fi-fo-rich-editor-dropdown-tool-textual
-    .fi-fo-rich-editor-dropdown-tool-option
-    svg {
-    flex: 0 0 auto;
-    width: 1rem;
-    height: 1rem;
+  .fi-fo-rich-editor-dropdown-tool-textual
+  .fi-fo-rich-editor-dropdown-tool-option
+  svg {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
 }
 
 /*
@@ -654,9 +718,9 @@
  * into.
  */
 .fi-arte
-    .fi-fo-rich-editor-dropdown-tool-textual
-    .fi-fo-rich-editor-dropdown-tool-option {
-    flex-shrink: 0;
+  .fi-fo-rich-editor-dropdown-tool-textual
+  .fi-fo-rich-editor-dropdown-tool-option {
+  flex-shrink: 0;
 }
 
 /*
@@ -673,11 +737,11 @@
  * two menus built from the same component stop looking like it.
  */
 .fi-arte
-    .fi-fo-rich-editor-dropdown-tool-textual
-    .fi-fo-rich-editor-dropdown-tool-menu {
-    max-height: 26rem;
-    overflow-y: auto;
-    /*
+  .fi-fo-rich-editor-dropdown-tool-textual
+  .fi-fo-rich-editor-dropdown-tool-menu {
+  max-height: 26rem;
+  overflow-y: auto;
+  /*
      * Vertically only, and the other axis has to be said out loud rather than left alone:
      * once one axis is anything but `visible`, the specification computes the other from
      * `visible` to `auto`. So the `overflow-y` above was quietly asking for a sideways
@@ -693,7 +757,7 @@
      * and charges every menu that does not scroll fifteen pixels of dead space on the
      * right, with the highlight stopping short of it.
      */
-    overflow-x: hidden;
+  overflow-x: hidden;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -713,24 +777,24 @@
  */
 .fi-fo-rich-editor-toolbar.fi-arte-toolbar-align-start,
 .fi-arte-toolbar-align-start > .fi-arte-toolbar-flow {
-    justify-content: flex-start;
+  justify-content: flex-start;
 }
 
 .fi-fo-rich-editor-toolbar.fi-arte-toolbar-align-center,
 .fi-arte-toolbar-align-center > .fi-arte-toolbar-flow {
-    justify-content: center;
-    justify-content: safe center;
+  justify-content: center;
+  justify-content: safe center;
 }
 
 .fi-fo-rich-editor-toolbar.fi-arte-toolbar-align-end,
 .fi-arte-toolbar-align-end > .fi-arte-toolbar-flow {
-    justify-content: flex-end;
-    justify-content: safe flex-end;
+  justify-content: flex-end;
+  justify-content: safe flex-end;
 }
 
 .fi-fo-rich-editor-toolbar.fi-arte-toolbar-align-between,
 .fi-arte-toolbar-align-between > .fi-arte-toolbar-flow {
-    justify-content: space-between;
+  justify-content: space-between;
 }
 
 /*
@@ -741,11 +805,11 @@
  * reach. The pinned half keeps its groups on one line, for the reason written below.
  */
 .fi-arte .fi-fo-rich-editor-toolbar .fi-fo-rich-editor-toolbar-group {
-    flex-wrap: wrap;
+  flex-wrap: wrap;
 }
 
 .fi-arte .fi-arte-toolbar-pinned .fi-fo-rich-editor-toolbar-group {
-    flex-wrap: nowrap;
+  flex-wrap: nowrap;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -762,21 +826,21 @@
  * number, so the DOM order stays the reading order whichever edge is asked for.
  */
 .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split {
-    display: grid;
-    align-items: center;
-    grid-template-columns: minmax(0, 1fr) auto;
-    /*
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  /*
      * The bar measures itself for the query at the end of this section. A media query
      * would read the window, and a narrow column on a wide screen is the case it is for.
      * The bar's width comes from the field around it, never from its buttons, so taking
      * its own content out of that sum changes nothing about how wide it is.
      */
-    container-name: fi-arte-toolbar;
-    container-type: inline-size;
+  container-name: fi-arte-toolbar;
+  container-type: inline-size;
 }
 
 .fi-arte-toolbar-split.fi-arte-toolbar-pin-start {
-    grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
 }
 
 /*
@@ -786,23 +850,23 @@
  * of its widest button as its minimum and let the flow overrun it.
  */
 .fi-arte-toolbar-pinned {
-    flex-wrap: nowrap;
-    /*
+  flex-wrap: nowrap;
+  /*
      * A corner, so it stays in the corner: when the flow wraps onto a second and third
      * row the pinned half keeps the first one instead of floating in the middle of the
      * bar. On a toolbar that fits in one row this changes nothing.
      */
-    align-self: start;
+  align-self: start;
 }
 
 .fi-arte-toolbar-split.fi-arte-toolbar-pin-end > .fi-arte-toolbar-flow,
 .fi-arte-toolbar-split.fi-arte-toolbar-pin-start > .fi-arte-toolbar-pinned {
-    grid-column: 1;
+  grid-column: 1;
 }
 
 .fi-arte-toolbar-split.fi-arte-toolbar-pin-end > .fi-arte-toolbar-pinned,
 .fi-arte-toolbar-split.fi-arte-toolbar-pin-start > .fi-arte-toolbar-flow {
-    grid-column: 2;
+  grid-column: 2;
 }
 
 /*
@@ -814,33 +878,33 @@
  * so a narrow bar loses the symmetry before it loses any button.
  */
 .fi-arte-toolbar-split.fi-arte-toolbar-align-center {
-    grid-template-columns: minmax(0, 1fr) auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto 1fr;
 }
 
 .fi-arte-toolbar-split.fi-arte-toolbar-align-center.fi-arte-toolbar-pin-start {
-    grid-template-columns: 1fr auto minmax(0, 1fr);
+  grid-template-columns: 1fr auto minmax(0, 1fr);
 }
 
 .fi-arte-toolbar-split.fi-arte-toolbar-align-center > .fi-arte-toolbar-flow {
-    grid-column: 2;
+  grid-column: 2;
 }
 
 .fi-arte-toolbar-split.fi-arte-toolbar-align-center.fi-arte-toolbar-pin-end
-    > .fi-arte-toolbar-pinned {
-    grid-column: 3;
+  > .fi-arte-toolbar-pinned {
+  grid-column: 3;
 }
 
 .fi-arte-toolbar-split.fi-arte-toolbar-align-center.fi-arte-toolbar-pin-start
-    > .fi-arte-toolbar-pinned {
-    grid-column: 1;
+  > .fi-arte-toolbar-pinned {
+  grid-column: 1;
 }
 
 .fi-arte-toolbar-split > .fi-arte-toolbar-pinned {
-    justify-self: end;
+  justify-self: end;
 }
 
 .fi-arte-toolbar-split.fi-arte-toolbar-pin-start > .fi-arte-toolbar-pinned {
-    justify-self: start;
+  justify-self: start;
 }
 
 /*
@@ -852,15 +916,19 @@
  * 24rem is the widest group, the pinned half and the gap between them, with room to spare.
  */
 @container fi-arte-toolbar (inline-size < 24rem) {
-    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split > .fi-arte-toolbar-pinned {
-        grid-row: 1;
-        grid-column: 1 / -1;
-    }
+  .fi-arte
+    .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split
+    > .fi-arte-toolbar-pinned {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
 
-    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split > .fi-arte-toolbar-flow {
-        grid-row: 2;
-        grid-column: 1 / -1;
-    }
+  .fi-arte
+    .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split
+    > .fi-arte-toolbar-flow {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
 }
 
 /*
@@ -869,11 +937,11 @@
  */
 .fi-arte-toolbar-flow,
 .fi-arte-toolbar-pinned {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 0.75rem;
-    row-gap: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -888,32 +956,32 @@
  * Filament's are 32, which a mouse hits and a thumb covers two of.
  */
 @media (pointer: coarse) {
-    .fi-arte .fi-fo-rich-editor-tool,
-    .fi-arte .fi-fo-rich-editor-dropdown-tool-trigger {
-        min-inline-size: 2.75rem;
-        min-block-size: 2.75rem;
-    }
+  .fi-arte .fi-fo-rich-editor-tool,
+  .fi-arte .fi-fo-rich-editor-dropdown-tool-trigger {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
 
-    .fi-arte .fi-fo-rich-editor-dropdown-tool-option {
-        min-block-size: 2.75rem;
-    }
+  .fi-arte .fi-fo-rich-editor-dropdown-tool-option {
+    min-block-size: 2.75rem;
+  }
 
-    /* The chevron beside the font size's number: part of one control, so narrower. */
-    .fi-arte .fi-arte-font-size-toggle {
-        min-inline-size: 2rem;
-    }
+  /* The chevron beside the font size's number: part of one control, so narrower. */
+  .fi-arte .fi-arte-font-size-toggle {
+    min-inline-size: 2rem;
+  }
 
-    /*
+  /*
      * Less room between the groups, which the bigger buttons need more: a short bar - the
      * minimal preset's six buttons - stays one row on a phone instead of wrapping by a pixel.
      */
-    .fi-arte .fi-fo-rich-editor-toolbar,
-    .fi-arte .fi-arte-toolbar-flow,
-    .fi-arte .fi-arte-toolbar-pinned {
-        column-gap: 0.5rem;
-    }
+  .fi-arte .fi-fo-rich-editor-toolbar,
+  .fi-arte .fi-arte-toolbar-flow,
+  .fi-arte .fi-arte-toolbar-pinned {
+    column-gap: 0.5rem;
+  }
 
-    /*
+  /*
      * One row that scrolls sideways, rather than the five the shipped bar wraps into on a
      * phone - two hundred pixels of a screen the keyboard takes half of. The pinned half
      * stays where it is, beside the row, so the tools menu and fullscreen are always one
@@ -925,53 +993,63 @@
      * column that centres the flow on the whole bar. The flow is still centred in its own
      * column whenever it fits.
      */
-    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end {
-        grid-template-columns: minmax(0, 1fr) auto;
-    }
+  .fi-arte
+    .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
 
-    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start {
-        grid-template-columns: auto minmax(0, 1fr);
-    }
+  .fi-arte
+    .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
 
-    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end > .fi-arte-toolbar-flow,
-    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start > .fi-arte-toolbar-pinned {
-        grid-row: 1;
-        grid-column: 1;
-    }
+  .fi-arte
+    .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end
+    > .fi-arte-toolbar-flow,
+  .fi-arte
+    .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start
+    > .fi-arte-toolbar-pinned {
+    grid-row: 1;
+    grid-column: 1;
+  }
 
-    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end > .fi-arte-toolbar-pinned,
-    .fi-arte .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start > .fi-arte-toolbar-flow {
-        grid-row: 1;
-        grid-column: 2;
-    }
+  .fi-arte
+    .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-end
+    > .fi-arte-toolbar-pinned,
+  .fi-arte
+    .fi-fo-rich-editor-toolbar.fi-arte-toolbar-split.fi-arte-toolbar-pin-start
+    > .fi-arte-toolbar-flow {
+    grid-row: 1;
+    grid-column: 2;
+  }
 
-    .fi-arte .fi-arte-toolbar-split > .fi-arte-toolbar-flow {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        /* A swipe that reaches the end of the row stops there instead of moving the page. */
-        overscroll-behavior-x: contain;
-        scrollbar-width: none;
-    }
+  .fi-arte .fi-arte-toolbar-split > .fi-arte-toolbar-flow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    /* A swipe that reaches the end of the row stops there instead of moving the page. */
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
 
-    .fi-arte .fi-arte-toolbar-split > .fi-arte-toolbar-flow::-webkit-scrollbar {
-        display: none;
-    }
+  .fi-arte .fi-arte-toolbar-split > .fi-arte-toolbar-flow::-webkit-scrollbar {
+    display: none;
+  }
 
-    .fi-arte .fi-arte-toolbar-flow .fi-fo-rich-editor-toolbar-group {
-        flex: none;
-        flex-wrap: nowrap;
-    }
+  .fi-arte .fi-arte-toolbar-flow .fi-fo-rich-editor-toolbar-group {
+    flex: none;
+    flex-wrap: nowrap;
+  }
 
-    /*
+  /*
      * A menu positioned inside a scrolling row is cut off by it at the row's edge - every
      * dropdown on the bar would open into a strip as tall as the bar. Taking the position off
      * the dropdown's own box makes the bar the box its menu is placed against, and the bar
      * does not scroll. Filament's floating menus measure themselves against whatever box
      * that is; this package's own are lined up under their trigger by `menu-position.js`.
      */
-    .fi-arte .fi-arte-toolbar-flow .fi-fo-rich-editor-dropdown-tool {
-        position: static;
-    }
+  .fi-arte .fi-arte-toolbar-flow .fi-fo-rich-editor-dropdown-tool {
+    position: static;
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -980,47 +1058,47 @@
 
 /* One control, two parts: a number to type in and a chevron to open the list with. */
 .fi-arte-font-size-control {
-    display: flex;
-    align-items: center;
-    gap: 0.125rem;
-    padding-inline: 0.5rem;
-    cursor: text;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding-inline: 0.5rem;
+  cursor: text;
 }
 
 .fi-arte-font-size-value {
-    inline-size: 2.5rem;
-    border: 0;
-    background-color: transparent;
-    font-size: 0.8125rem;
-    font-weight: 400;
-    line-height: 1.25rem;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-    color: inherit;
+  inline-size: 2.5rem;
+  border: 0;
+  background-color: transparent;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: inherit;
 }
 
 .fi-arte-font-size-value:focus {
-    outline: none;
+  outline: none;
 }
 
 /* Padded to a size a finger can find, without growing the control around it. */
 .fi-arte-font-size-toggle {
-    display: flex;
-    align-items: center;
-    align-self: stretch;
-    padding-inline-start: 0.25rem;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-inline-start: 0.25rem;
+  cursor: pointer;
 }
 
 .fi-arte-font-size-menu {
-    flex-direction: column;
-    min-inline-size: 6rem;
-    max-block-size: 18rem;
-    overflow-y: auto;
+  flex-direction: column;
+  min-inline-size: 6rem;
+  max-block-size: 18rem;
+  overflow-y: auto;
 }
 
 .fi-arte-font-size-menu .fi-fo-rich-editor-dropdown-tool-option {
-    font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1028,66 +1106,66 @@
 /* -------------------------------------------------------------------------- */
 
 .fi-arte-font-picker-trigger {
-    gap: 0.25rem;
-    padding-inline: 0.5rem;
+  gap: 0.25rem;
+  padding-inline: 0.5rem;
 }
 
 /* The name is set in the typeface it names, so the trigger is its own preview. */
 .fi-arte-font-picker-label {
-    max-inline-size: 7rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 0.8125rem;
-    font-weight: 400;
-    line-height: 1.25rem;
+  max-inline-size: 7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.25rem;
 }
 
 .fi-arte-font-menu {
-    flex-direction: column;
-    min-inline-size: 11rem;
-    max-block-size: 18rem;
-    overflow-y: auto;
+  flex-direction: column;
+  min-inline-size: 11rem;
+  max-block-size: 18rem;
+  overflow-y: auto;
 }
 
 .fi-arte-font-search {
-    inline-size: 100%;
-    margin-block-end: 0.375rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.375rem;
-    border: 1px solid var(--gray-300, #d4d4d8);
-    background-color: transparent;
-    font-family: inherit;
-    font-size: 0.8125rem;
-    line-height: 1.25rem;
-    color: inherit;
+  inline-size: 100%;
+  margin-block-end: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--gray-300, #d4d4d8);
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: inherit;
 }
 
 .fi-arte-font-search:where(.dark, .dark *) {
-    border-color: var(--gray-600, #52525b);
+  border-color: var(--gray-600, #52525b);
 }
 
 .fi-arte-font-search:focus {
-    outline: 2px solid var(--primary-600, #2563eb);
-    outline-offset: -1px;
+  outline: 2px solid var(--primary-600, #2563eb);
+  outline-offset: -1px;
 }
 
 .fi-arte-font-option {
-    inline-size: 100%;
-    font-size: 0.9375rem;
+  inline-size: 100%;
+  font-size: 0.9375rem;
 }
 
 /* The typeface the theme sets, named beside the option that hands the text back to it. */
 .fi-arte-font-default {
-    font-family: inherit;
-    font-size: 0.75rem;
-    color: var(--gray-400, #a1a1aa);
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: var(--gray-400, #a1a1aa);
 }
 
 /* The way back to the theme's own size, named the same way and set apart the same way. */
 .fi-arte-font-size-default {
-    font-size: 0.75rem;
-    color: var(--gray-400, #a1a1aa);
+  font-size: 0.75rem;
+  color: var(--gray-400, #a1a1aa);
 }
 
 /*
@@ -1105,22 +1183,23 @@
  * below, and no more specific than it, so a menu turned over still turns over.
  */
 .fi-fo-rich-editor-dropdown-tool > .fi-fo-rich-editor-dropdown-tool-menu {
-    position: absolute;
-    inset-inline-start: 0;
-    top: calc(100% + 0.25rem);
-    z-index: 30;
-    border: 1px solid var(--gray-300);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-white);
-    padding: calc(var(--spacing) * 1);
-    box-shadow:
-        0 10px 15px -3px rgb(0 0 0 / 0.1),
-        0 4px 6px -4px rgb(0 0 0 / 0.1);
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + 0.25rem);
+  z-index: 30;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  padding: calc(var(--spacing) * 1);
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
-.fi-fo-rich-editor-dropdown-tool > .fi-fo-rich-editor-dropdown-tool-menu:where(.dark, .dark *) {
-    border-color: var(--gray-600);
-    background-color: var(--gray-800);
+.fi-fo-rich-editor-dropdown-tool
+  > .fi-fo-rich-editor-dropdown-tool-menu:where(.dark, .dark *) {
+  border-color: var(--gray-600);
+  background-color: var(--gray-800);
 }
 
 /*
@@ -1139,10 +1218,10 @@
  * cascade. See `OpensAwayFromTheEdge` for the measuring.
  */
 .fi-fo-rich-editor-dropdown-tool-menu.fi-arte-menu-up {
-    inset-block-start: auto;
-    inset-block-end: 100%;
-    margin-block-start: 0;
-    margin-block-end: 0.25rem;
+  inset-block-start: auto;
+  inset-block-end: 100%;
+  margin-block-start: 0;
+  margin-block-end: 0.25rem;
 }
 
 /*
@@ -1151,25 +1230,25 @@
  * text currently is.
  */
 .fi-arte-style-picker-trigger {
-    gap: 0.25rem;
-    padding-inline: 0.5rem;
+  gap: 0.25rem;
+  padding-inline: 0.5rem;
 }
 
 .fi-arte-style-picker-label {
-    max-inline-size: 7rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 0.8125rem;
-    font-weight: 400;
-    line-height: 1.25rem;
+  max-inline-size: 7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.25rem;
 }
 
 .fi-arte-style-menu {
-    flex-direction: column;
-    min-inline-size: 11rem;
-    max-block-size: 18rem;
-    overflow-y: auto;
+  flex-direction: column;
+  min-inline-size: 11rem;
+  max-block-size: 18rem;
+  overflow-y: auto;
 }
 
 /*
@@ -1185,8 +1264,8 @@
  * which is the way to get the real appearance - override it without a fight.
  */
 .fi-arte-style-preview .fi-fo-rich-editor-content [data-style] {
-    text-decoration: underline dotted var(--gray-400, #a1a1aa);
-    text-underline-offset: 0.25em;
+  text-decoration: underline dotted var(--gray-400, #a1a1aa);
+  text-underline-offset: 0.25em;
 }
 
 /*
@@ -1203,18 +1282,20 @@
 .fi-arte-style-preview .fi-fo-rich-editor-content blockquote[data-style],
 .fi-arte-style-preview .fi-fo-rich-editor-content li[data-style],
 .fi-arte-style-preview .fi-fo-rich-editor-content pre[data-style] {
-    text-decoration: none;
-    border-inline-start: 2px solid var(--gray-300, #d4d4d8);
-    padding-inline-start: 0.625rem;
+  text-decoration: none;
+  border-inline-start: 2px solid var(--gray-300, #d4d4d8);
+  padding-inline-start: 0.625rem;
 }
 
-.fi-arte-style-preview .fi-fo-rich-editor-content [data-style]:where(.dark, .dark *) {
-    border-color: var(--gray-600, #52525b);
+.fi-arte-style-preview
+  .fi-fo-rich-editor-content
+  [data-style]:where(.dark, .dark *) {
+  border-color: var(--gray-600, #52525b);
 }
 
 .fi-arte-style-option {
-    inline-size: 100%;
-    font-size: 0.9375rem;
+  inline-size: 100%;
+  font-size: 0.9375rem;
 }
 
 /*
@@ -1223,8 +1304,8 @@
  * caret moves is a list nobody can aim at.
  */
 .fi-arte-style-option.fi-disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 /*
@@ -1232,12 +1313,12 @@
  * because with one kind there is nothing to tell apart.
  */
 .fi-arte-style-group {
-    padding: 0.375rem 0.5rem 0.125rem;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--gray-400, #a1a1aa);
+  padding: 0.375rem 0.5rem 0.125rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gray-400, #a1a1aa);
 }
 
 /*
@@ -1245,7 +1326,7 @@
  * the menu are found by, and what a project overrides when it wants a different one.
  */
 .fi-arte-style-picker {
-    position: relative;
+  position: relative;
 }
 
 /*
@@ -1265,7 +1346,7 @@
  * it comes back.
  */
 .fi-arte .fi-fo-rich-editor-floating-toolbar:not([style*='visibility']) {
-    display: none;
+  display: none;
 }
 
 /*
@@ -1274,12 +1355,12 @@
  */
 .fi-arte-image-delete:hover,
 .fi-arte-image-delete:focus-visible {
-    color: var(--danger-600, #dc2626);
+  color: var(--danger-600, #dc2626);
 }
 
 .fi-arte-image-delete:hover:where(.dark, .dark *),
 .fi-arte-image-delete:focus-visible:where(.dark, .dark *) {
-    color: var(--danger-400, #f87171);
+  color: var(--danger-400, #f87171);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1299,21 +1380,21 @@
  * translucent overlay. The colour is the same flattened value the sticky toolbar uses.
  */
 .fi-fo-rich-editor.fi-arte-fullscreen {
-    position: fixed;
-    inset: 0;
-    z-index: 35;
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    border-radius: 0;
-    background-color: var(--fi-arte-fullscreen-bg, var(--color-white, #fff));
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-radius: 0;
+  background-color: var(--fi-arte-fullscreen-bg, var(--color-white, #fff));
 }
 
 .fi-fo-rich-editor.fi-arte-fullscreen:where(.dark, .dark *) {
-    background-color: var(
-        --fi-arte-fullscreen-bg,
-        color-mix(in oklab, var(--color-white, #fff) 10%, var(--gray-900, #18181b))
-    );
+  background-color: var(
+    --fi-arte-fullscreen-bg,
+    color-mix(in oklab, var(--color-white, #fff) 10%, var(--gray-900, #18181b))
+  );
 }
 
 /*
@@ -1327,10 +1408,10 @@
  */
 .fi-arte-fullscreen > .fi-input-wrp-content-ctn,
 .fi-arte-fullscreen > .fi-input-wrp-content-ctn > * {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
-    min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1356,10 +1437,10 @@
  * field: the document scrolls, the box around it does not, and nothing clips.
  */
 .fi-fo-rich-editor.fi-arte-max-height .fi-fo-rich-editor-content > .tiptap {
-    max-height: var(--fi-arte-max-height);
-    overflow-y: auto;
+  max-height: var(--fi-arte-max-height);
+  overflow-y: auto;
 
-    /*
+  /*
      * The document reaches into the padding of the box around it, and takes the same amount
      * back as its own, so the text stays exactly where it was. Without it the scrollbar sat
      * flush against the text column: a card, a picture or a table running the full width
@@ -1368,14 +1449,14 @@
      * sits a quarter rem inside the border, with a rem of room between it and the text.
      * Filament's padding is 1.25rem on either side, or wider at the start for the grip.
      */
-    margin-inline: -0.25rem -1rem;
-    padding-inline: 0.25rem 1rem;
+  margin-inline: -0.25rem -1rem;
+  padding-inline: 0.25rem 1rem;
 
-    /*
+  /*
      * Room for the bar whether it shows or not, the way Filament's own capped editor keeps
      * it: otherwise every line moves the moment the text grows past the cap.
      */
-    scrollbar-gutter: stable;
+  scrollbar-gutter: stable;
 }
 
 /*
@@ -1384,11 +1465,11 @@
  * scrolls there, so the document gives its room back.
  */
 .fi-arte-fullscreen.fi-arte-max-height .fi-fo-rich-editor-content > .tiptap {
-    max-height: none;
-    overflow-y: visible;
-    margin-inline: 0;
-    padding-inline: 0;
-    scrollbar-gutter: auto;
+  max-height: none;
+  overflow-y: visible;
+  margin-inline: 0;
+  padding-inline: 0;
+  scrollbar-gutter: auto;
 }
 
 /*
@@ -1398,13 +1479,15 @@
  */
 .fi-fo-rich-editor.fi-arte-max-height .fi-fo-rich-editor-content > .tiptap,
 .fi-arte-fullscreen .fi-fo-rich-editor-content {
-    scrollbar-width: thin;
-    scrollbar-color: var(--gray-300) transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-300) transparent;
 }
 
-.fi-fo-rich-editor.fi-arte-max-height .fi-fo-rich-editor-content > .tiptap:where(.dark, .dark *),
+.fi-fo-rich-editor.fi-arte-max-height
+  .fi-fo-rich-editor-content
+  > .tiptap:where(.dark, .dark *),
 .fi-arte-fullscreen .fi-fo-rich-editor-content:where(.dark, .dark *) {
-    scrollbar-color: var(--gray-600) transparent;
+  scrollbar-color: var(--gray-600) transparent;
 }
 
 /*
@@ -1412,13 +1495,13 @@
  * sit above the text, and turns it into a row from `2xl` up. Only the height is ours.
  */
 .fi-arte-fullscreen .fi-fo-rich-editor-main {
-    flex: 1 1 auto;
-    min-height: 0;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .fi-arte-fullscreen .fi-fo-rich-editor-content {
-    min-height: 0;
-    overflow-y: auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 /*
@@ -1426,14 +1509,14 @@
  * edge of the overlay, and the topbar its offset was measured from is behind it.
  */
 .fi-arte-fullscreen .fi-fo-rich-editor-toolbar.fi-arte-sticky {
-    top: 0;
-    border-start-start-radius: 0;
-    border-start-end-radius: 0;
+  top: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
 /* The page behind the overlay must not scroll away under it. */
 body.fi-arte-fullscreen-lock {
-    overflow: hidden;
+  overflow: hidden;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1445,20 +1528,20 @@ body.fi-arte-fullscreen-lock {
  * extension and removed again when the drag ends, so it only exists while it is useful.
  */
 .fi-arte-image-size {
-    position: absolute;
-    inset-block-end: 0.5rem;
-    inset-inline-end: 0.5rem;
-    z-index: 10;
-    padding: 0.125rem 0.375rem;
-    border-radius: 0.375rem;
-    background-color: rgba(9, 9, 11, 0.75);
-    color: #fff;
-    font-size: 0.6875rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.25rem;
-    white-space: nowrap;
-    /* Never in the way of the handle being dragged. */
-    pointer-events: none;
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 10;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  background-color: rgba(9, 9, 11, 0.75);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  /* Never in the way of the handle being dragged. */
+  pointer-events: none;
 }
 
 /*
@@ -1469,7 +1552,7 @@ body.fi-arte-fullscreen-lock {
  * footprint, so the limit is dropped for exactly these images.
  */
 .fi-arte [data-resize-wrapper] > img[style*='rotate('] {
-    max-width: none;
+  max-width: none;
 }
 
 /*
@@ -1495,16 +1578,22 @@ body.fi-arte-fullscreen-lock {
  * The stored markup carries its own copy, written in PHP - which is the half a save
  * renders from, and the only half a page ever sees.
  */
-.fi-arte [data-resize-container]:has(> [data-resize-wrapper] img[style*='float: left']) {
-    float: left;
-    margin-inline-end: var(--fi-arte-image-float-gap, 1rem);
-    margin-block-end: var(--fi-arte-image-float-gap, 1rem);
+.fi-arte
+  [data-resize-container]:has(
+    > [data-resize-wrapper] img[style*='float: left']
+  ) {
+  float: left;
+  margin-inline-end: var(--fi-arte-image-float-gap, 1rem);
+  margin-block-end: var(--fi-arte-image-float-gap, 1rem);
 }
 
-.fi-arte [data-resize-container]:has(> [data-resize-wrapper] img[style*='float: right']) {
-    float: right;
-    margin-inline-start: var(--fi-arte-image-float-gap, 1rem);
-    margin-block-end: var(--fi-arte-image-float-gap, 1rem);
+.fi-arte
+  [data-resize-container]:has(
+    > [data-resize-wrapper] img[style*='float: right']
+  ) {
+  float: right;
+  margin-inline-start: var(--fi-arte-image-float-gap, 1rem);
+  margin-block-end: var(--fi-arte-image-float-gap, 1rem);
 }
 
 /*
@@ -1513,16 +1602,19 @@ body.fi-arte-fullscreen-lock {
  * `fit-content` is what keeps that block the width of the picture rather than the width of
  * the line - without it the automatic margins have nothing to share out.
  */
-.fi-arte [data-resize-container]:has(> [data-resize-wrapper] img[style*='margin-inline: auto']) {
-    /*
+.fi-arte
+  [data-resize-container]:has(
+    > [data-resize-wrapper] img[style*='margin-inline: auto']
+  ) {
+  /*
      * `!important` on this one line, and it is load-bearing: the node view writes
      * `display: inline-flex` as an inline style on this element, which no ordinary rule
      * outranks. The float rules above need nothing of the sort - `float` is not in that
      * inline style.
      */
-    display: block !important;
-    inline-size: fit-content;
-    margin-inline: auto;
+  display: block !important;
+  inline-size: fit-content;
+  margin-inline: auto;
 }
 
 /*
@@ -1532,18 +1624,18 @@ body.fi-arte-fullscreen-lock {
  * cleared at the end of the document instead.
  */
 .fi-arte .fi-fo-rich-editor-content::after {
-    content: '';
-    display: block;
-    clear: both;
+  content: '';
+  display: block;
+  clear: both;
 }
 
 /* The unlocked state is the notable one, so it is the one that gets the accent. */
 .fi-arte-image-lock.fi-active {
-    color: var(--primary-600, #2563eb);
+  color: var(--primary-600, #2563eb);
 }
 
 .fi-arte-image-lock.fi-active:where(.dark, .dark *) {
-    color: var(--primary-400, #60a5fa);
+  color: var(--primary-400, #60a5fa);
 }
 
 /*
@@ -1551,36 +1643,36 @@ body.fi-arte-fullscreen-lock {
  * an empty hole, which reads like a bug in the editor rather than a missing file.
  */
 .fi-arte [data-resize-wrapper][data-arte-image='error'] {
-    border: 1px dashed rgba(9, 9, 11, 0.35);
-    border-radius: 0.5rem;
-    background-color: rgba(9, 9, 11, 0.06);
+  border: 1px dashed rgba(9, 9, 11, 0.35);
+  border-radius: 0.5rem;
+  background-color: rgba(9, 9, 11, 0.06);
 }
 
 .fi-arte [data-resize-wrapper][data-arte-image='error']:where(.dark, .dark *) {
-    border-color: rgba(255, 255, 255, 0.35);
-    background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .fi-arte [data-resize-wrapper][data-arte-image='error']::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    /* A crossed-out picture frame, drawn rather than shipped as an asset. */
-    background-color: currentColor;
-    opacity: 0.55;
-    inline-size: 2rem;
-    block-size: 2rem;
-    -webkit-mask-image: var(--fi-arte-image-error-icon);
-    mask-image: var(--fi-arte-image-error-icon);
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  /* A crossed-out picture frame, drawn rather than shipped as an asset. */
+  background-color: currentColor;
+  opacity: 0.55;
+  inline-size: 2rem;
+  block-size: 2rem;
+  -webkit-mask-image: var(--fi-arte-image-error-icon);
+  mask-image: var(--fi-arte-image-error-icon);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 .fi-arte {
-    --fi-arte-image-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z'/%3E%3Cpath stroke-linecap='round' d='M3 21L21 3'/%3E%3C/svg%3E");
+  --fi-arte-image-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='black' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z'/%3E%3Cpath stroke-linecap='round' d='M3 21L21 3'/%3E%3C/svg%3E");
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1589,149 +1681,152 @@ body.fi-arte-fullscreen-lock {
 
 /* The trigger carries the icon with a bar of the current colour under it. */
 .fi-arte-color-preview {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.125rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
 }
 
 .fi-arte-color-preview-bar {
-    inline-size: 1rem;
-    block-size: 0.25rem;
-    border-radius: 0.125rem;
-    background-color: currentColor;
+  inline-size: 1rem;
+  block-size: 0.25rem;
+  border-radius: 0.125rem;
+  background-color: currentColor;
 }
 
 /* Nothing set yet: a muted rail rather than an accidental black bar. */
 .fi-arte-color-preview-bar-empty {
-    background-color: var(--gray-300, #d4d4d8);
+  background-color: var(--gray-300, #d4d4d8);
 }
 
 .fi-arte-color-preview-bar-empty:where(.dark, .dark *) {
-    background-color: var(--gray-600, #52525b);
+  background-color: var(--gray-600, #52525b);
 }
 
 .fi-arte-color-menu {
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.5rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
 }
 
 .fi-arte-color-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1.5rem);
-    gap: 0.25rem;
+  display: grid;
+  grid-template-columns: repeat(6, 1.5rem);
+  gap: 0.25rem;
 }
 
 .fi-arte-color-swatch {
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
-    border-radius: 0.375rem;
-    border: 1px solid rgba(9, 9, 11, 0.1);
-    background-color: var(--fi-arte-color, transparent);
-    cursor: pointer;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(9, 9, 11, 0.1);
+  background-color: var(--fi-arte-color, transparent);
+  cursor: pointer;
 }
 
 .fi-arte-color-swatch:where(.dark, .dark *) {
-    border-color: rgba(255, 255, 255, 0.15);
-    background-color: var(--fi-arte-dark-color, var(--fi-arte-color, transparent));
+  border-color: rgba(255, 255, 255, 0.15);
+  background-color: var(
+    --fi-arte-dark-color,
+    var(--fi-arte-color, transparent)
+  );
 }
 
 .fi-arte-color-swatch:hover {
-    transform: scale(1.08);
+  transform: scale(1.08);
 }
 
 /* The active swatch is ringed rather than recoloured, so its colour stays readable. */
 .fi-arte-color-swatch.fi-active {
-    outline: 2px solid var(--primary-600, #2563eb);
-    outline-offset: 1px;
+  outline: 2px solid var(--primary-600, #2563eb);
+  outline-offset: 1px;
 }
 
 .fi-arte-color-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.1));
 }
 
 .fi-arte-color-actions:where(.dark, .dark *) {
-    border-top-color: rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(255, 255, 255, 0.1);
 }
 
 .fi-arte-color-clear {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.25rem 0.375rem;
-    border-radius: 0.375rem;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    white-space: nowrap;
-    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .fi-arte-color-clear:hover {
-    background-color: rgba(9, 9, 11, 0.05);
+  background-color: rgba(9, 9, 11, 0.05);
 }
 
 .fi-arte-color-clear:hover:where(.dark, .dark *) {
-    background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 /* The "no colour" swatch: a slash, the way a colour picker usually spells empty. */
 .fi-arte-color-clear-swatch {
-    position: relative;
-    inline-size: 1rem;
-    block-size: 1rem;
-    border-radius: 0.25rem;
-    border: 1px solid rgba(9, 9, 11, 0.2);
-    overflow: hidden;
+  position: relative;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(9, 9, 11, 0.2);
+  overflow: hidden;
 }
 
 .fi-arte-color-clear-swatch:where(.dark, .dark *) {
-    border-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .fi-arte-color-clear-swatch::after {
-    content: '';
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: -20%;
-    inline-size: 140%;
-    block-size: 1px;
-    background-color: var(--danger-500, #ef4444);
-    transform: rotate(-45deg);
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: -20%;
+  inline-size: 140%;
+  block-size: 1px;
+  background-color: var(--danger-500, #ef4444);
+  transform: rotate(-45deg);
 }
 
 /* The native picker is the input itself; only its trigger is styled. */
 .fi-arte-color-custom {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    border-radius: 0.375rem;
-    cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
 }
 
 .fi-arte-color-custom:hover {
-    background-color: rgba(9, 9, 11, 0.05);
+  background-color: rgba(9, 9, 11, 0.05);
 }
 
 .fi-arte-color-custom:hover:where(.dark, .dark *) {
-    background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .fi-arte-color-custom-input {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    cursor: pointer;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: pointer;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1745,17 +1840,17 @@ body.fi-arte-fullscreen-lock {
  * restyling the other.
  */
 .fi-arte-list-panel-menu {
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.5rem;
-    min-inline-size: 12rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  min-inline-size: 12rem;
 }
 
 .fi-arte-list-panel-label {
-    margin: 0;
-    font-size: 0.6875rem;
-    line-height: 1rem;
-    color: var(--gray-500, #71717a);
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: var(--gray-500, #71717a);
 }
 
 /*
@@ -1763,91 +1858,91 @@ body.fi-arte-fullscreen-lock {
  * bubble and two on a narrow one, and either is easier to aim at than a row that slides.
  */
 .fi-arte-list-panel-markers {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
 }
 
 .fi-arte-list-panel-marker {
-    padding: 0.1875rem 0.4375rem;
-    border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
-    border-radius: 0.375rem;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    /* The ordered markers are drawn as examples - "a, b, c" - so they are read as text. */
-    font-variant-numeric: tabular-nums;
-    cursor: pointer;
+  padding: 0.1875rem 0.4375rem;
+  border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  /* The ordered markers are drawn as examples - "a, b, c" - so they are read as text. */
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
 }
 
 .fi-arte-list-panel-marker:where(.dark, .dark *) {
-    border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 .fi-arte-list-panel-marker:hover {
-    background-color: rgba(9, 9, 11, 0.05);
+  background-color: rgba(9, 9, 11, 0.05);
 }
 
 .fi-arte-list-panel-marker:hover:where(.dark, .dark *) {
-    background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .fi-arte-list-panel-marker.fi-active {
-    border-color: var(--primary-600, #2563eb);
-    color: var(--primary-600, #2563eb);
+  border-color: var(--primary-600, #2563eb);
+  color: var(--primary-600, #2563eb);
 }
 
 .fi-arte-list-panel-marker.fi-active:where(.dark, .dark *) {
-    border-color: var(--primary-400, #60a5fa);
-    color: var(--primary-400, #60a5fa);
+  border-color: var(--primary-400, #60a5fa);
+  color: var(--primary-400, #60a5fa);
 }
 
 .fi-arte-list-panel-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
 }
 
 .fi-arte-list-panel-input {
-    inline-size: 100%;
-    padding: 0.25rem 0.375rem;
-    border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
-    border-radius: 0.375rem;
-    background-color: transparent;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    color: inherit;
+  inline-size: 100%;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
+  border-radius: 0.375rem;
+  background-color: transparent;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: inherit;
 }
 
 .fi-arte-list-panel-input:where(.dark, .dark *) {
-    border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 .fi-arte-list-panel-input:focus {
-    outline: 2px solid var(--primary-600, #2563eb);
-    outline-offset: -1px;
+  outline: 2px solid var(--primary-600, #2563eb);
+  outline-offset: -1px;
 }
 
 .fi-arte-list-panel-check {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    cursor: pointer;
-    user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  cursor: pointer;
+  user-select: none;
 }
 
 .fi-arte-list-panel-check > input[type='checkbox'] {
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
-    margin: 0;
-    border-radius: 0.25rem;
-    cursor: pointer;
-    accent-color: var(--primary-600, #2563eb);
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  margin: 0;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  accent-color: var(--primary-600, #2563eb);
 }
 
 .fi-arte-list-panel-check > input[type='checkbox']:where(.dark, .dark *) {
-    accent-color: var(--primary-500, #3b82f6);
+  accent-color: var(--primary-500, #3b82f6);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1855,127 +1950,127 @@ body.fi-arte-fullscreen-lock {
 /* -------------------------------------------------------------------------- */
 
 .fi-arte-image-panel-menu {
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.5rem;
-    min-inline-size: 13rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  min-inline-size: 13rem;
 }
 
 .fi-arte-image-panel-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .fi-arte-image-panel-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-    flex: 1 1 0;
-    min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 0;
+  min-inline-size: 0;
 }
 
 .fi-arte-image-panel-label {
-    font-size: 0.6875rem;
-    line-height: 1rem;
-    color: var(--gray-500, #71717a);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: var(--gray-500, #71717a);
 }
 
 .fi-arte-image-panel-input {
-    inline-size: 100%;
-    padding: 0.25rem 0.375rem;
-    border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
-    border-radius: 0.375rem;
-    background-color: transparent;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    color: inherit;
+  inline-size: 100%;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
+  border-radius: 0.375rem;
+  background-color: transparent;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: inherit;
 }
 
 .fi-arte-image-panel-input:where(.dark, .dark *) {
-    border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 .fi-arte-image-panel-input:focus {
-    outline: 2px solid var(--primary-600, #2563eb);
-    outline-offset: -1px;
+  outline: 2px solid var(--primary-600, #2563eb);
+  outline-offset: -1px;
 }
 
 .fi-arte-image-panel-hint {
-    margin: 0;
-    font-size: 0.6875rem;
-    line-height: 1rem;
-    color: var(--gray-400, #a1a1aa);
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: var(--gray-400, #a1a1aa);
 }
 
 .fi-arte-image-panel-reset {
-    align-self: flex-start;
-    padding: 0.25rem 0.375rem;
-    border-radius: 0.375rem;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    cursor: pointer;
+  align-self: flex-start;
+  padding: 0.25rem 0.375rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  cursor: pointer;
 }
 
 .fi-arte-image-panel-reset:hover {
-    background-color: rgba(9, 9, 11, 0.05);
+  background-color: rgba(9, 9, 11, 0.05);
 }
 
 .fi-arte-image-panel-reset:hover:where(.dark, .dark *) {
-    background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .fi-arte-image-panel-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
 }
 
 .fi-arte-image-panel-apply {
-    padding: 0.25rem 0.625rem;
-    border-radius: 0.375rem;
-    background-color: var(--primary-600, #2563eb);
-    color: #fff;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 500;
-    cursor: pointer;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  background-color: var(--primary-600, #2563eb);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  cursor: pointer;
 }
 
 .fi-arte-image-panel-apply[disabled] {
-    opacity: 0.5;
-    cursor: default;
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* Sits between the two fields, where it says what it links. */
 .fi-arte-image-panel-lock {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    align-self: flex-end;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    margin-block-end: 0.0625rem;
-    border-radius: 0.375rem;
-    color: var(--gray-500, #71717a);
-    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-block-end: 0.0625rem;
+  border-radius: 0.375rem;
+  color: var(--gray-500, #71717a);
+  cursor: pointer;
 }
 
 .fi-arte-image-panel-lock:hover {
-    background-color: rgba(9, 9, 11, 0.05);
+  background-color: rgba(9, 9, 11, 0.05);
 }
 
 .fi-arte-image-panel-lock:hover:where(.dark, .dark *) {
-    background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 /* Unlocked is the state worth pointing out, so that is the one with the accent. */
 .fi-arte-image-panel-lock.fi-active {
-    color: var(--primary-600, #2563eb);
+  color: var(--primary-600, #2563eb);
 }
 
 .fi-arte-image-panel-lock.fi-active:where(.dark, .dark *) {
-    color: var(--primary-400, #60a5fa);
+  color: var(--primary-400, #60a5fa);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1987,31 +2082,31 @@ body.fi-arte-fullscreen-lock {
  * quiet: it is a number to glance at, not to read, until it has something to say.
  */
 .fi-arte-character-count {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.375rem;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--gray-500, #71717a);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--gray-500, #71717a);
 }
 
 .fi-arte-character-count-warning {
-    color: var(--warning-600, #ca8a04);
+  color: var(--warning-600, #ca8a04);
 }
 
 .fi-arte-character-count-warning:where(.dark, .dark *) {
-    color: var(--warning-400, #facc15);
+  color: var(--warning-400, #facc15);
 }
 
 .fi-arte-character-count-danger {
-    color: var(--danger-600, #dc2626);
-    font-weight: 500;
+  color: var(--danger-600, #dc2626);
+  font-weight: 500;
 }
 
 .fi-arte-character-count-danger:where(.dark, .dark *) {
-    color: var(--danger-400, #f87171);
+  color: var(--danger-400, #f87171);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2028,15 +2123,15 @@ body.fi-arte-fullscreen-lock {
  * its own front end restates them there.
  */
 .fi-arte-embed {
-    width: 100%;
-    overflow: hidden;
-    border-radius: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.5rem;
 }
 
 .fi-arte-embed > iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 /*
@@ -2045,8 +2140,9 @@ body.fi-arte-fullscreen-lock {
  * the page is dimmed once rather than once per layer - but it looks for the later modal as a
  * sibling, and this one is a descendant. The same rule, for the other relation.
  */
-.fi-modal.fi-modal-open:has(.fi-arte-media-confirm.fi-modal-open) > .fi-modal-close-overlay {
-    opacity: 0;
+.fi-modal.fi-modal-open:has(.fi-arte-media-confirm.fi-modal-open)
+  > .fi-modal-close-overlay {
+  opacity: 0;
 }
 
 /*
@@ -2058,20 +2154,20 @@ body.fi-arte-fullscreen-lock {
  * on it is drawn at its own pixel size and overflows the column.
  */
 .fi-arte-media {
-    max-width: 100%;
-    border-radius: 0.5rem;
+  max-width: 100%;
+  border-radius: 0.5rem;
 }
 
 .fi-arte-media-video {
-    display: block;
-    width: 100%;
-    height: auto;
-    background-color: rgb(0 0 0);
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: rgb(0 0 0);
 }
 
 .fi-arte-media-audio {
-    display: block;
-    width: 100%;
+  display: block;
+  width: 100%;
 }
 
 /*
@@ -2081,15 +2177,15 @@ body.fi-arte-fullscreen-lock {
  * delete it. The padding is that somewhere.
  */
 .fi-arte-media-block {
-    margin: 0.75rem 0;
-    padding: 0.25rem;
-    border-radius: 0.625rem;
-    cursor: default;
+  margin: 0.75rem 0;
+  padding: 0.25rem;
+  border-radius: 0.625rem;
+  cursor: default;
 }
 
 .fi-arte-media-block.ProseMirror-selectednode {
-    outline: 2px solid var(--fi-arte-media-selected, rgb(59 130 246));
-    outline-offset: 1px;
+  outline: 2px solid var(--fi-arte-media-selected, rgb(59 130 246));
+  outline-offset: 1px;
 }
 
 /*
@@ -2098,12 +2194,12 @@ body.fi-arte-fullscreen-lock {
  * to be deleted - so it is drawn as an empty strip rather than as nothing.
  */
 .fi-arte-media-block-empty {
-    min-height: 2.5rem;
-    border: 1px dashed var(--fi-arte-media-border, rgb(228 228 231));
+  min-height: 2.5rem;
+  border: 1px dashed var(--fi-arte-media-border, rgb(228 228 231));
 }
 
 .fi-arte-media-block-empty:where(.dark, .dark *) {
-    --fi-arte-media-border: rgb(63 63 70);
+  --fi-arte-media-border: rgb(63 63 70);
 }
 
 /*
@@ -2115,59 +2211,59 @@ body.fi-arte-fullscreen-lock {
  * selected, dragged or deleted like the rest.
  */
 .fi-arte-embed-card {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    margin: 0.75rem 0;
-    padding: 0.75rem 0.875rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--fi-arte-embed-border, rgb(228 228 231));
-    background-color: var(--fi-arte-embed-bg, rgb(250 250 250));
-    font-size: 0.875rem;
-    cursor: default;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--fi-arte-embed-border, rgb(228 228 231));
+  background-color: var(--fi-arte-embed-bg, rgb(250 250 250));
+  font-size: 0.875rem;
+  cursor: default;
 }
 
 .fi-arte-embed-card:where(.dark, .dark *) {
-    --fi-arte-embed-border: rgb(63 63 70);
-    --fi-arte-embed-bg: rgb(39 39 42);
+  --fi-arte-embed-border: rgb(63 63 70);
+  --fi-arte-embed-bg: rgb(39 39 42);
 }
 
 /* The selected block reads as selected, the way an image does. */
 .fi-arte-embed-card.ProseMirror-selectednode {
-    outline: 2px solid var(--fi-arte-embed-selected, rgb(59 130 246));
-    outline-offset: 1px;
+  outline: 2px solid var(--fi-arte-embed-selected, rgb(59 130 246));
+  outline-offset: 1px;
 }
 
 .fi-arte-embed-card-provider {
-    flex-shrink: 0;
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
-    background-color: var(--fi-arte-embed-badge, rgb(228 228 231));
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+  flex-shrink: 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--fi-arte-embed-badge, rgb(228 228 231));
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .fi-arte-embed-card-provider:where(.dark, .dark *) {
-    --fi-arte-embed-badge: rgb(63 63 70);
+  --fi-arte-embed-badge: rgb(63 63 70);
 }
 
 .fi-arte-embed-card-title {
-    flex: 1 1 auto;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fi-arte-embed-card-start {
-    flex-shrink: 0;
-    font-variant-numeric: tabular-nums;
-    color: var(--fi-arte-embed-muted, rgb(113 113 122));
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--fi-arte-embed-muted, rgb(113 113 122));
 }
 
 .fi-arte-embed-card-start:where(.dark, .dark *) {
-    --fi-arte-embed-muted: rgb(161 161 170);
+  --fi-arte-embed-muted: rgb(161 161 170);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2192,27 +2288,27 @@ body.fi-arte-fullscreen-lock {
  * anyway, which is the kind of dead line that reads as a working one.
  */
 .fi-arte-file {
-    cursor: default;
-    background-color: var(--fi-arte-file-bg, rgb(250 250 250));
-    transition: background-color 75ms ease;
+  cursor: default;
+  background-color: var(--fi-arte-file-bg, rgb(250 250 250));
+  transition: background-color 75ms ease;
 }
 
 .fi-arte-file:where(.dark, .dark *) {
-    --fi-arte-file-bg: rgb(39 39 42);
+  --fi-arte-file-bg: rgb(39 39 42);
 }
 
 .fi-arte-file:hover {
-    --fi-arte-file-bg: rgb(244 244 245);
+  --fi-arte-file-bg: rgb(244 244 245);
 }
 
 .fi-arte-file:hover:where(.dark, .dark *) {
-    --fi-arte-file-bg: rgb(52 52 56);
+  --fi-arte-file-bg: rgb(52 52 56);
 }
 
 /* The selected block reads as selected, the way the embed card and an image do. */
 .fi-arte-file.ProseMirror-selectednode {
-    outline: 2px solid var(--fi-arte-file-selected, rgb(59 130 246));
-    outline-offset: 1px;
+  outline: 2px solid var(--fi-arte-file-selected, rgb(59 130 246));
+  outline-offset: 1px;
 }
 
 /*
@@ -2222,11 +2318,11 @@ body.fi-arte-fullscreen-lock {
  * thing the cursor jumps over.
  */
 .fi-arte-file-empty {
-    display: inline-block;
-    min-width: 3rem;
-    min-height: 2.5rem;
-    border: 1px dashed rgb(161 161 170);
-    border-radius: 0.5rem;
+  display: inline-block;
+  min-width: 3rem;
+  min-height: 2.5rem;
+  border: 1px dashed rgb(161 161 170);
+  border-radius: 0.5rem;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2240,22 +2336,22 @@ body.fi-arte-fullscreen-lock {
  * hover that says it can be grabbed.
  */
 .fi-arte-link-preview {
-    cursor: default;
-    background-color: var(--fi-arte-link-preview-bg, transparent);
-    transition: background-color 75ms ease;
+  cursor: default;
+  background-color: var(--fi-arte-link-preview-bg, transparent);
+  transition: background-color 75ms ease;
 }
 
 .fi-arte-link-preview:hover {
-    --fi-arte-link-preview-bg: rgb(244 244 245);
+  --fi-arte-link-preview-bg: rgb(244 244 245);
 }
 
 .fi-arte-link-preview:hover:where(.dark, .dark *) {
-    --fi-arte-link-preview-bg: rgb(52 52 56);
+  --fi-arte-link-preview-bg: rgb(52 52 56);
 }
 
 .fi-arte-link-preview.ProseMirror-selectednode {
-    outline: 2px solid var(--fi-arte-link-preview-selected, rgb(59 130 246));
-    outline-offset: 1px;
+  outline: 2px solid var(--fi-arte-link-preview-selected, rgb(59 130 246));
+  outline-offset: 1px;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2268,7 +2364,7 @@ body.fi-arte-fullscreen-lock {
  * ones. It rides in the corner of the box, where it is out of the way of the code.
  */
 .fi-arte-code-block {
-    position: relative;
+  position: relative;
 }
 
 /*
@@ -2277,36 +2373,36 @@ body.fi-arte-fullscreen-lock {
  * has no picker and keeps the plain padding.
  */
 .fi-arte-code-block > pre {
-    padding-block-start: 2.125rem;
+  padding-block-start: 2.125rem;
 }
 
 .fi-arte-code-block-language {
-    position: absolute;
-    inset-block-start: 0.375rem;
-    inset-inline-end: 0.375rem;
-    z-index: 1;
-    padding: 0.125rem 1.5rem 0.125rem 0.5rem;
-    border-radius: 0.375rem;
-    border: 1px solid var(--fi-arte-code-border, rgb(228 228 231));
-    background-color: var(--fi-arte-code-bg, rgb(255 255 255 / 0.85));
-    font-size: 0.6875rem;
-    line-height: 1.5;
-    color: var(--fi-arte-code-text, rgb(82 82 91));
-    cursor: pointer;
-    /* Quiet until the block is worked on: chrome, not content. */
-    opacity: 0.55;
-    transition: opacity 150ms;
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline-end: 0.375rem;
+  z-index: 1;
+  padding: 0.125rem 1.5rem 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--fi-arte-code-border, rgb(228 228 231));
+  background-color: var(--fi-arte-code-bg, rgb(255 255 255 / 0.85));
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--fi-arte-code-text, rgb(82 82 91));
+  cursor: pointer;
+  /* Quiet until the block is worked on: chrome, not content. */
+  opacity: 0.55;
+  transition: opacity 150ms;
 }
 
 .fi-arte-code-block:hover .fi-arte-code-block-language,
 .fi-arte-code-block-language:focus {
-    opacity: 1;
+  opacity: 1;
 }
 
 .fi-arte-code-block-language:where(.dark, .dark *) {
-    --fi-arte-code-border: rgb(63 63 70);
-    --fi-arte-code-bg: rgb(24 24 27 / 0.85);
-    --fi-arte-code-text: rgb(212 212 216);
+  --fi-arte-code-border: rgb(63 63 70);
+  --fi-arte-code-bg: rgb(24 24 27 / 0.85);
+  --fi-arte-code-text: rgb(212 212 216);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2329,13 +2425,13 @@ body.fi-arte-fullscreen-lock {
 .phiki-themes:where(.dark, .dark *),
 .phiki-themes:where(.dark, .dark *) code,
 .phiki-themes:where(.dark, .dark *) span {
-    /*
+  /*
      * `!important`, and it is load-bearing rather than lazy: every token carries its light
      * colour as an inline style, which no ordinary rule outranks. The same line is in the
      * documentation for the front-end half, for the same reason.
      */
-    color: var(--phiki-dark-color) !important;
-    background-color: var(--phiki-dark-background-color) !important;
+  color: var(--phiki-dark-color) !important;
+  background-color: var(--phiki-dark-background-color) !important;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2351,17 +2447,17 @@ body.fi-arte-fullscreen-lock {
  * Filament draws around a resizable image and the rule below reads it from there.
  */
 [data-arte-caption]::after {
-    content: attr(data-arte-caption);
-    display: block;
-    padding-block-start: 0.375rem;
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    text-align: center;
-    color: var(--fi-arte-caption-color, rgb(113 113 122));
+  content: attr(data-arte-caption);
+  display: block;
+  padding-block-start: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--fi-arte-caption-color, rgb(113 113 122));
 }
 
 [data-arte-caption]:where(.dark, .dark *)::after {
-    --fi-arte-caption-color: rgb(161 161 170);
+  --fi-arte-caption-color: rgb(161 161 170);
 }
 
 /*
@@ -2370,8 +2466,8 @@ body.fi-arte-fullscreen-lock {
  * ends up on - but shipping it keeps the two looking alike where both are loaded.
  */
 .fi-arte-figure {
-    margin-inline: 0;
-    /*
+  margin-inline: 0;
+  /*
      * Boxed to the picture rather than to the column. A figure is a block, so without this
      * it is as wide as the text around it whatever the picture measures - and then a
      * centred caption is centred on the column instead of under the picture, and the
@@ -2379,8 +2475,8 @@ body.fi-arte-fullscreen-lock {
      * on the element as well, because the page a rendered figure lands on does not load
      * this stylesheet.
      */
-    inline-size: fit-content;
-    max-inline-size: 100%;
+  inline-size: fit-content;
+  max-inline-size: 100%;
 }
 
 /*
@@ -2388,23 +2484,23 @@ body.fi-arte-fullscreen-lock {
  * reset already; the rule is scoped to the figure so it never argues with one that does.
  */
 .fi-arte-figure img {
-    max-width: 100%;
-    height: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 .fi-arte-figure > figcaption {
-    /*
+  /*
      * And the caption must not widen the figure back out. Its longest word is all it
      * contributes to the figure's preferred width; the minimum brings it back to whatever
      * the picture settled on.
      */
-    inline-size: min-content;
-    min-inline-size: 100%;
-    padding-block-start: 0.375rem;
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    text-align: center;
-    color: var(--fi-arte-caption-color, rgb(113 113 122));
+  inline-size: min-content;
+  min-inline-size: 100%;
+  padding-block-start: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--fi-arte-caption-color, rgb(113 113 122));
 }
 
 /*
@@ -2422,25 +2518,25 @@ body.fi-arte-fullscreen-lock {
  * a stored document carries, and that one is on the page before anybody opens anything.
  */
 .fi-arte-media {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    --fi-arte-media-border: rgb(228 228 231);
-    --fi-arte-media-bg: #fff;
-    --fi-arte-media-tile: rgb(244 244 245);
-    --fi-arte-media-hover: rgb(161 161 170);
-    --fi-arte-media-muted: rgb(113 113 122);
-    --fi-arte-media-picked: rgb(59 130 246);
-    --fi-arte-media-pending: rgb(161 98 7);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  --fi-arte-media-border: rgb(228 228 231);
+  --fi-arte-media-bg: #fff;
+  --fi-arte-media-tile: rgb(244 244 245);
+  --fi-arte-media-hover: rgb(161 161 170);
+  --fi-arte-media-muted: rgb(113 113 122);
+  --fi-arte-media-picked: rgb(59 130 246);
+  --fi-arte-media-pending: rgb(161 98 7);
 }
 
 .fi-arte-media:where(.dark, .dark *) {
-    --fi-arte-media-border: rgb(63 63 70);
-    --fi-arte-media-bg: rgb(24 24 27);
-    --fi-arte-media-tile: rgb(39 39 42);
-    --fi-arte-media-hover: rgb(82 82 91);
-    --fi-arte-media-muted: rgb(161 161 170);
-    --fi-arte-media-pending: rgb(250 204 21);
+  --fi-arte-media-border: rgb(63 63 70);
+  --fi-arte-media-bg: rgb(24 24 27);
+  --fi-arte-media-tile: rgb(39 39 42);
+  --fi-arte-media-hover: rgb(82 82 91);
+  --fi-arte-media-muted: rgb(161 161 170);
+  --fi-arte-media-pending: rgb(250 204 21);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2466,36 +2562,36 @@ body.fi-arte-fullscreen-lock {
  * editor on the page exactly as Filament drew it.
  */
 .fi-fo-rich-editor-content[data-arte-drag-handle] {
-    /* Logical rather than left: the gutter belongs beside the start of the text, and in a
+  /* Logical rather than left: the gutter belongs beside the start of the text, and in a
        field written right to left that is the other side of the box. */
-    padding-inline-start: 3.25rem;
+  padding-inline-start: 3.25rem;
 }
 
 .fi-arte-drag-handle {
-    position: fixed;
-    /* Over the text and under every bar: Filament's floating toolbars (5), a pinned toolbar
+  position: fixed;
+  /* Over the text and under every bar: Filament's floating toolbars (5), a pinned toolbar
        (10, 20 when docked) and the sticky header of a custom block (10). Above them, the
        grip and the plus showed through the bar of a selection on the first line. */
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 0.125rem;
-    /* Its own size, stated: it is a sibling of the document inside `.fi-prose`, which has
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  /* Its own size, stated: it is a sibling of the document inside `.fi-prose`, which has
        an opinion about the height of everything that is not told otherwise. The margin is
        that opinion too, and the element carries `fi-not-prose` for it - see the script.
        Both are kept because a size the layout depends on should be read here rather than
        inferred from a class somewhere else. */
-    height: 1.5rem;
-    margin: 0;
-    line-height: 1;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 75ms ease-out;
+  height: 1.5rem;
+  margin: 0;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 75ms ease-out;
 }
 
 .fi-arte-drag-handle-visible {
-    opacity: 1;
-    pointer-events: auto;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /*
@@ -2505,44 +2601,50 @@ body.fi-arte-fullscreen-lock {
  */
 .fi-arte-drag-handle-grip,
 .fi-arte-drag-handle-insert {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.25rem;
-    height: 1.5rem;
-    border-radius: 0.25rem;
-    color: var(--gray-400, #a1a1aa);
-    background-color: transparent;
-    transition: background-color 75ms ease-out, color 75ms ease-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  color: var(--gray-400, #a1a1aa);
+  background-color: transparent;
+  transition:
+    background-color 75ms ease-out,
+    color 75ms ease-out;
 }
 
 .fi-arte-drag-handle-grip:hover,
 .fi-arte-drag-handle-insert:hover {
-    color: var(--gray-700, #3f3f46);
-    background-color: var(--gray-100, #f4f4f5);
+  color: var(--gray-700, #3f3f46);
+  background-color: var(--gray-100, #f4f4f5);
 }
 
 .fi-arte-drag-handle-grip:where(.dark, .dark *):hover,
 .fi-arte-drag-handle-insert:where(.dark, .dark *):hover {
-    color: var(--color-white, #fff);
-    background-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
+  color: var(--color-white, #fff);
+  background-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 10%,
+    transparent
+  );
 }
 
 .fi-arte-drag-handle-grip svg,
 .fi-arte-drag-handle-insert svg {
-    width: 1rem;
-    height: 1rem;
+  width: 1rem;
+  height: 1rem;
 }
 
 /* Grab, then grabbing: the one cursor pair every list of this kind has taught. */
 .fi-arte-drag-handle-grip {
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 
 .fi-arte-drag-handle-grip:active {
-    cursor: grabbing;
+  cursor: grabbing;
 }
 
 /*
@@ -2551,11 +2653,11 @@ body.fi-arte-fullscreen-lock {
  * says where.
  */
 .fi-arte-dragging {
-    cursor: grabbing;
+  cursor: grabbing;
 }
 
 .fi-arte-dragging * {
-    cursor: grabbing !important;
+  cursor: grabbing !important;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2572,61 +2674,73 @@ body.fi-arte-fullscreen-lock {
  * nothing has succeeded. Something is being held that somebody has to decide about.
  */
 .fi-arte-draft-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
-    background-color: var(--amber-50, #fffbeb);
-    font-size: 0.8125rem;
-    line-height: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
+  background-color: var(--amber-50, #fffbeb);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
 }
 
 .fi-arte-draft-bar:where(.dark, .dark *) {
-    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
-    background-color: color-mix(in oklab, var(--amber-400, #fbbf24) 12%, transparent);
+  border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--amber-400, #fbbf24) 12%,
+    transparent
+  );
 }
 
 .fi-arte-draft-message {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin: 0;
-    color: var(--amber-900, #78350f);
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--amber-900, #78350f);
 }
 
 .fi-arte-draft-message:where(.dark, .dark *) {
-    color: var(--amber-200, #fde68a);
+  color: var(--amber-200, #fde68a);
 }
 
 /* Both answers are the same weight on purpose: neither of them is the safe one. */
 .fi-arte-draft-restore,
 .fi-arte-draft-discard {
-    flex: 0 0 auto;
-    padding: 0.125rem 0.5rem;
-    border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
-    border-radius: 0.375rem;
-    background-color: var(--color-white, #fff);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.25rem;
-    color: inherit;
+  flex: 0 0 auto;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
+  border-radius: 0.375rem;
+  background-color: var(--color-white, #fff);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: inherit;
 }
 
 .fi-arte-draft-restore:hover,
 .fi-arte-draft-discard:hover {
-    background-color: var(--gray-50, #fafafa);
+  background-color: var(--gray-50, #fafafa);
 }
 
 .fi-arte-draft-restore:where(.dark, .dark *),
 .fi-arte-draft-discard:where(.dark, .dark *) {
-    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
-    background-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
+  border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 10%,
+    transparent
+  );
 }
 
 .fi-arte-draft-restore:where(.dark, .dark *):hover,
 .fi-arte-draft-discard:where(.dark, .dark *):hover {
-    background-color: color-mix(in oklab, var(--color-white, #fff) 18%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 18%,
+    transparent
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2647,7 +2761,7 @@ body.fi-arte-fullscreen-lock {
  * "this will be copied" over the three cursors that say what dragging them does.
  */
 .fi-arte-brush-armed {
-    cursor: copy;
+  cursor: copy;
 }
 
 /*
@@ -2664,6 +2778,6 @@ body.fi-arte-fullscreen-lock {
  * to stay true - including if Filament ever renders the overflow menu somewhere else.
  */
 [data-arte-brush='sticky'] {
-    outline: 2px solid currentColor;
-    outline-offset: -2px;
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }

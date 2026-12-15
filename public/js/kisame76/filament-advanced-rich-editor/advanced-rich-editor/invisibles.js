@@ -28,23 +28,26 @@
  * together and keep Persian letters apart, and neither is a stray character to be found.
  */
 export const INVISIBLE_CHARACTERS = {
-    // No-break space.
-    ' ': 'space',
-    // Narrow no-break space, before French punctuation and inside numbers.
-    ' ': 'space',
-    // Figure space, as wide as a digit.
-    ' ': 'space',
-    // Soft hyphen.
-    '­': 'hyphen',
-    // Zero-width space.
-    '​': 'zero-width',
-    // Word joiner.
-    '⁠': 'zero-width',
-    // Zero-width no-break space: the byte order mark, carried in by a paste.
-    '﻿': 'zero-width',
-}
+  // No-break space.
+  ' ': 'space',
+  // Narrow no-break space, before French punctuation and inside numbers.
+  ' ': 'space',
+  // Figure space, as wide as a digit.
+  ' ': 'space',
+  // Soft hyphen.
+  '­': 'hyphen',
+  // Zero-width space.
+  '​': 'zero-width',
+  // Word joiner.
+  '⁠': 'zero-width',
+  // Zero-width no-break space: the byte order mark, carried in by a paste.
+  '﻿': 'zero-width',
+};
 
-const PATTERN = new RegExp(`[${Object.keys(INVISIBLE_CHARACTERS).join('')}]`, 'g')
+const PATTERN = new RegExp(
+  `[${Object.keys(INVISIBLE_CHARACTERS).join('')}]`,
+  'g',
+);
 
 /**
  * Everything the character view draws in one document.
@@ -56,19 +59,19 @@ const PATTERN = new RegExp(`[${Object.keys(INVISIBLE_CHARACTERS).join('')}]`, 'g
  * @returns {Array<{type: 'character', kind: string, from: number, to: number} | {type: 'break' | 'paragraph', pos: number}>}
  */
 export function invisiblesIn(doc) {
-    const found = []
+  const found = [];
 
-    doc.descendants((node, pos) => {
-        if (!node.isTextblock) {
-            return true
-        }
+  doc.descendants((node, pos) => {
+    if (!node.isTextblock) {
+      return true;
+    }
 
-        found.push(...invisiblesInTextblock(node, pos))
+    found.push(...invisiblesInTextblock(node, pos));
 
-        return false
-    })
+    return false;
+  });
 
-    return found
+  return found;
 }
 
 /**
@@ -80,30 +83,30 @@ export function invisiblesIn(doc) {
  * is exactly the thing worth finding.
  */
 export function invisiblesInTextblock(node, pos) {
-    const found = []
+  const found = [];
 
-    node.forEach((child, offset) => {
-        const start = pos + 1 + offset
+  node.forEach((child, offset) => {
+    const start = pos + 1 + offset;
 
-        if (child.isText) {
-            for (const match of child.text.matchAll(PATTERN)) {
-                found.push({
-                    type: 'character',
-                    kind: INVISIBLE_CHARACTERS[match[0]],
-                    from: start + match.index,
-                    to: start + match.index + match[0].length,
-                })
-            }
-        } else if (child.type.name === 'hardBreak') {
-            found.push({ type: 'break', pos: start })
-        }
-    })
-
-    if (!node.type.spec.code) {
-        found.push({ type: 'paragraph', pos: pos + node.nodeSize - 1 })
+    if (child.isText) {
+      for (const match of child.text.matchAll(PATTERN)) {
+        found.push({
+          type: 'character',
+          kind: INVISIBLE_CHARACTERS[match[0]],
+          from: start + match.index,
+          to: start + match.index + match[0].length,
+        });
+      }
+    } else if (child.type.name === 'hardBreak') {
+      found.push({ type: 'break', pos: start });
     }
+  });
 
-    return found
+  if (!node.type.spec.code) {
+    found.push({ type: 'paragraph', pos: pos + node.nodeSize - 1 });
+  }
+
+  return found;
 }
 
 /**
@@ -115,148 +118,156 @@ export function invisiblesInTextblock(node, pos) {
  * is read again too.
  */
 export function touchedTextblocks(tr, doc) {
-    const blocks = new Map()
+  const blocks = new Map();
 
-    tr.mapping.maps.forEach((stepMap, index) => {
-        const rest = tr.mapping.slice(index + 1)
+  tr.mapping.maps.forEach((stepMap, index) => {
+    const rest = tr.mapping.slice(index + 1);
 
-        stepMap.forEach((_oldStart, _oldEnd, newStart, newEnd) => {
-            const from = Math.max(0, rest.map(newStart, -1) - 1)
-            const to = Math.min(doc.content.size, rest.map(newEnd, 1) + 1)
+    stepMap.forEach((_oldStart, _oldEnd, newStart, newEnd) => {
+      const from = Math.max(0, rest.map(newStart, -1) - 1);
+      const to = Math.min(doc.content.size, rest.map(newEnd, 1) + 1);
 
-            doc.nodesBetween(from, to, (node, pos) => {
-                if (!node.isTextblock) {
-                    return true
-                }
+      doc.nodesBetween(from, to, (node, pos) => {
+        if (!node.isTextblock) {
+          return true;
+        }
 
-                blocks.set(pos, node)
+        blocks.set(pos, node);
 
-                return false
-            })
-        })
-    })
+        return false;
+      });
+    });
+  });
 
-    return blocks
+  return blocks;
 }
 
 function sign(type) {
-    const element = document.createElement('span')
+  const element = document.createElement('span');
 
-    element.className = `fi-arte-invisible-${type}`
-    element.setAttribute('aria-hidden', 'true')
+  element.className = `fi-arte-invisible-${type}`;
+  element.setAttribute('aria-hidden', 'true');
 
-    return element
+  return element;
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState
-    const pmView = window.FilamentRichEditor?.tiptap?.pmView
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
+  const pmState = window.FilamentRichEditor?.tiptap?.pmState;
+  const pmView = window.FilamentRichEditor?.tiptap?.pmView;
 
-    if (!tiptap || !pmState || !pmView) {
-        console.error(
-            'The advanced rich editor invisibles extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap || !pmState || !pmView) {
+    console.error(
+      'The advanced rich editor invisibles extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
+    return null;
+  }
+
+  const { Extension } = tiptap;
+  const { Plugin, PluginKey } = pmState;
+  const { Decoration, DecorationSet } = pmView;
+
+  const key = new PluginKey('arteInvisibles');
+
+  const decorationOf = (found) =>
+    found.type === 'character'
+      ? Decoration.inline(found.from, found.to, {
+          class: `fi-arte-invisible fi-arte-invisible-${found.kind}`,
+        })
+      : // A caret at a break sits after its `↵`, and one at the end of a paragraph
+        // before its `¶`. The key lets ProseMirror keep the element it already drew
+        // rather than drawing every sign again, and no marks keep a `¶` after bold
+        // text from coming out bold.
+        Decoration.widget(found.pos, () => sign(found.type), {
+          side: found.type === 'break' ? -1 : 1,
+          key: found.type,
+          marks: [],
+        });
+
+  const decorationsFor = (doc) =>
+    DecorationSet.create(doc, invisiblesIn(doc).map(decorationOf));
+
+  // Measured on 3,000 paragraphs: walking the whole document for each keystroke took typing
+  // from 6 to 33 ms. Everything else is moved along with the edit, and only what it touched
+  // is read again.
+  const redrawn = (decorations, tr, doc) => {
+    let next = decorations.map(tr.mapping, doc);
+
+    for (const [pos, node] of touchedTextblocks(tr, doc)) {
+      next = next.remove(next.find(pos, pos + node.nodeSize));
+      next = next.add(doc, invisiblesInTextblock(node, pos).map(decorationOf));
     }
 
-    const { Extension } = tiptap
-    const { Plugin, PluginKey } = pmState
-    const { Decoration, DecorationSet } = pmView
+    return next;
+  };
 
-    const key = new PluginKey('arteInvisibles')
+  // Toggled through the command so that a transaction follows: one without steps is what
+  // makes the view draw again, and what Filament moves the button's pressed state with.
+  const toggle =
+    (storage, view) =>
+    ({ tr, dispatch }) => {
+      if (dispatch) {
+        storage[view] = !storage[view];
+        tr.setMeta(key, view);
+      }
 
-    const decorationOf = (found) =>
-        found.type === 'character'
-            ? Decoration.inline(found.from, found.to, {
-                  class: `fi-arte-invisible fi-arte-invisible-${found.kind}`,
-              })
-            : // A caret at a break sits after its `↵`, and one at the end of a paragraph
-              // before its `¶`. The key lets ProseMirror keep the element it already drew
-              // rather than drawing every sign again, and no marks keep a `¶` after bold
-              // text from coming out bold.
-              Decoration.widget(found.pos, () => sign(found.type), {
-                  side: found.type === 'break' ? -1 : 1,
-                  key: found.type,
-                  marks: [],
-              })
+      return true;
+    };
 
-    const decorationsFor = (doc) => DecorationSet.create(doc, invisiblesIn(doc).map(decorationOf))
+  return Extension.create({
+    name: 'arteInvisibles',
 
-    // Measured on 3,000 paragraphs: walking the whole document for each keystroke took typing
-    // from 6 to 33 ms. Everything else is moved along with the edit, and only what it touched
-    // is read again.
-    const redrawn = (decorations, tr, doc) => {
-        let next = decorations.map(tr.mapping, doc)
+    addStorage() {
+      return {
+        characters: false,
+        blocks: false,
+      };
+    },
 
-        for (const [pos, node] of touchedTextblocks(tr, doc)) {
-            next = next.remove(next.find(pos, pos + node.nodeSize))
-            next = next.add(doc, invisiblesInTextblock(node, pos).map(decorationOf))
-        }
+    addCommands() {
+      return {
+        toggleInvisibleCharacters: () => toggle(this.storage, 'characters'),
+        toggleBlockOutlines: () => toggle(this.storage, 'blocks'),
+      };
+    },
 
-        return next
-    }
+    addProseMirrorPlugins() {
+      const storage = this.storage;
 
-    // Toggled through the command so that a transaction follows: one without steps is what
-    // makes the view draw again, and what Filament moves the button's pressed state with.
-    const toggle = (storage, view) => ({ tr, dispatch }) => {
-        if (dispatch) {
-            storage[view] = !storage[view]
-            tr.setMeta(key, view)
-        }
+      return [
+        new Plugin({
+          key,
+          state: {
+            init: (_config, state) =>
+              storage.characters
+                ? decorationsFor(state.doc)
+                : DecorationSet.empty,
+            // Every click and arrow key is a transaction too, and none of them
+            // changes a sign - nor does switching the outlines.
+            apply(tr, decorations, _oldState, state) {
+              if (!storage.characters) {
+                return DecorationSet.empty;
+              }
 
-        return true
-    }
+              if (tr.getMeta(key) === 'characters') {
+                return decorationsFor(state.doc);
+              }
 
-    return Extension.create({
-        name: 'arteInvisibles',
-
-        addStorage() {
-            return {
-                characters: false,
-                blocks: false,
-            }
-        },
-
-        addCommands() {
-            return {
-                toggleInvisibleCharacters: () => toggle(this.storage, 'characters'),
-                toggleBlockOutlines: () => toggle(this.storage, 'blocks'),
-            }
-        },
-
-        addProseMirrorPlugins() {
-            const storage = this.storage
-
-            return [
-                new Plugin({
-                    key,
-                    state: {
-                        init: (_config, state) =>
-                            storage.characters ? decorationsFor(state.doc) : DecorationSet.empty,
-                        // Every click and arrow key is a transaction too, and none of them
-                        // changes a sign - nor does switching the outlines.
-                        apply(tr, decorations, _oldState, state) {
-                            if (!storage.characters) {
-                                return DecorationSet.empty
-                            }
-
-                            if (tr.getMeta(key) === 'characters') {
-                                return decorationsFor(state.doc)
-                            }
-
-                            return tr.docChanged ? redrawn(decorations, tr, state.doc) : decorations
-                        },
-                    },
-                    props: {
-                        decorations: (state) => key.getState(state),
-                        // The outlines and their labels are the stylesheet's, so they cost the
-                        // same in a document of ten paragraphs as in one of ten thousand.
-                        attributes: () => (storage.blocks ? { class: 'fi-arte-show-blocks' } : {}),
-                    },
-                }),
-            ]
-        },
-    })
-}
+              return tr.docChanged
+                ? redrawn(decorations, tr, state.doc)
+                : decorations;
+            },
+          },
+          props: {
+            decorations: (state) => key.getState(state),
+            // The outlines and their labels are the stylesheet's, so they cost the
+            // same in a document of ten paragraphs as in one of ten thousand.
+            attributes: () =>
+              storage.blocks ? { class: 'fi-arte-show-blocks' } : {},
+          },
+        }),
+      ];
+    },
+  });
+};

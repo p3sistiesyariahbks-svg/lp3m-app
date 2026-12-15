@@ -16,11 +16,11 @@
  * sent the largest one there is.
  */
 
-const LINK = 'a.fi-arte-lightbox'
+const LINK = 'a.fi-arte-lightbox';
 
-const installed = new WeakSet()
+const installed = new WeakSet();
 
-let box = null
+let box = null;
 
 /**
  * The box, built the first time a picture is opened and kept for the next one. Put back on
@@ -28,37 +28,40 @@ let box = null
  * has the box in memory and not in the document.
  */
 function dialog() {
-    if (! box) {
-        box = document.createElement('dialog')
-        box.className = 'fi-arte-lightbox-dialog'
+  if (!box) {
+    box = document.createElement('dialog');
+    box.className = 'fi-arte-lightbox-dialog';
 
-        const close = document.createElement('button')
-        close.type = 'button'
-        close.className = 'fi-arte-lightbox-close'
-        close.append(cross())
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'fi-arte-lightbox-close';
+    close.append(cross());
 
-        const figure = document.createElement('figure')
-        figure.append(document.createElement('img'), document.createElement('figcaption'))
+    const figure = document.createElement('figure');
+    figure.append(
+      document.createElement('img'),
+      document.createElement('figcaption'),
+    );
 
-        box.append(close, figure)
+    box.append(close, figure);
 
-        // Anywhere: on the picture, on the dark around it, on the button. A box that holds
-        // nothing to interact with has nothing a click could have meant instead.
-        box.addEventListener('click', () => box.close())
+    // Anywhere: on the picture, on the dark around it, on the button. A box that holds
+    // nothing to interact with has nothing a click could have meant instead.
+    box.addEventListener('click', () => box.close());
 
-        box.addEventListener('close', () => {
-            const picture = box.querySelector('img')
+    box.addEventListener('close', () => {
+      const picture = box.querySelector('img');
 
-            picture.removeAttribute('src')
-            picture.removeAttribute('srcset')
-        })
-    }
+      picture.removeAttribute('src');
+      picture.removeAttribute('srcset');
+    });
+  }
 
-    if (! box.isConnected) {
-        document.body.append(box)
-    }
+  if (!box.isConnected) {
+    document.body.append(box);
+  }
 
-    return box
+  return box;
 }
 
 /**
@@ -67,83 +70,100 @@ function dialog() {
  * the button's colour - and the system's, in forced-colours mode.
  */
 function cross() {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-    svg.setAttribute('viewBox', '0 0 24 24')
-    svg.setAttribute('aria-hidden', 'true')
-    svg.setAttribute('focusable', 'false')
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
 
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-    path.setAttribute('d', 'M6 6l12 12M18 6L6 18')
-    path.setAttribute('fill', 'none')
-    path.setAttribute('stroke', 'currentColor')
-    path.setAttribute('stroke-width', '2')
-    path.setAttribute('stroke-linecap', 'round')
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'M6 6l12 12M18 6L6 18');
+  path.setAttribute('fill', 'none');
+  path.setAttribute('stroke', 'currentColor');
+  path.setAttribute('stroke-width', '2');
+  path.setAttribute('stroke-linecap', 'round');
 
-    svg.append(path)
+  svg.append(path);
 
-    return svg
+  return svg;
 }
 
 /**
  * Opens the picture inside a link the renderer wrote.
  */
 export function open(link) {
-    const source = link.querySelector('img')
-    const shown = dialog()
-    const picture = shown.querySelector('img')
-    const caption = shown.querySelector('figcaption')
-    const words = link.closest('figure')?.querySelector('figcaption')?.textContent?.trim() ?? ''
+  const source = link.querySelector('img');
+  const shown = dialog();
+  const picture = shown.querySelector('img');
+  const caption = shown.querySelector('figcaption');
+  const words =
+    link.closest('figure')?.querySelector('figcaption')?.textContent?.trim() ??
+    '';
 
-    // A fresh copy of what the page was given, and not of how the page draws it: the width,
-    // the height and the inline style belong to the column, not to the box.
-    const alt = source.getAttribute('alt') ?? ''
+  // A fresh copy of what the page was given, and not of how the page draws it: the width,
+  // the height and the inline style belong to the column, not to the box.
+  const alt = source.getAttribute('alt') ?? '';
 
-    picture.setAttribute('alt', alt)
-    picture.setAttribute('sizes', '100vw')
+  picture.setAttribute('alt', alt);
+  picture.setAttribute('sizes', '100vw');
 
-    if (source.hasAttribute('srcset')) {
-        picture.setAttribute('srcset', source.getAttribute('srcset'))
-    } else {
-        picture.removeAttribute('srcset')
-    }
+  if (source.hasAttribute('srcset')) {
+    picture.setAttribute('srcset', source.getAttribute('srcset'));
+  } else {
+    picture.removeAttribute('srcset');
+  }
 
-    // What a screen reader announces the box as, the way it would announce the picture.
-    shown.setAttribute('aria-label', alt)
+  // What a screen reader announces the box as, the way it would announce the picture.
+  shown.setAttribute('aria-label', alt);
 
-    picture.setAttribute('src', source.currentSrc || source.getAttribute('src') || link.getAttribute('href'))
+  picture.setAttribute(
+    'src',
+    source.currentSrc ||
+      source.getAttribute('src') ||
+      link.getAttribute('href'),
+  );
 
-    caption.textContent = words
-    caption.hidden = words === ''
+  caption.textContent = words;
+  caption.hidden = words === '';
 
-    // Read as it opens rather than once: the tag that names it may be written after this
-    // module has already run, by a component further down the page.
-    shown.querySelector('button').setAttribute(
-        'aria-label',
-        document.querySelector('script[data-arte-lightbox]')?.dataset.close || 'Close',
-    )
+  // Read as it opens rather than once: the tag that names it may be written after this
+  // module has already run, by a component further down the page.
+  shown
+    .querySelector('button')
+    .setAttribute(
+      'aria-label',
+      document.querySelector('script[data-arte-lightbox]')?.dataset.close ||
+        'Close',
+    );
 
-    if (! shown.open) {
-        shown.showModal()
-    }
+  if (!shown.open) {
+    shown.showModal();
+  }
 }
 
 function onClick(event) {
-    // A click that means something else is the browser's: a new tab, a window, a download.
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-        return
-    }
+  // A click that means something else is the browser's: a new tab, a window, a download.
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
 
-    const link = event.target?.closest?.(LINK)
+  const link = event.target?.closest?.(LINK);
 
-    // The class is one a stored document could carry on any link, so only one around a
-    // picture opens - and only where the browser has the box to open it in.
-    if (! link?.querySelector('img') || typeof HTMLDialogElement === 'undefined') {
-        return
-    }
+  // The class is one a stored document could carry on any link, so only one around a
+  // picture opens - and only where the browser has the box to open it in.
+  if (!link?.querySelector('img') || typeof HTMLDialogElement === 'undefined') {
+    return;
+  }
 
-    event.preventDefault()
+  event.preventDefault();
 
-    open(link)
+  open(link);
 }
 
 /**
@@ -151,14 +171,14 @@ function onClick(event) {
  * runs once a page, but a page may call this for a root of its own too.
  */
 export function install(root) {
-    if (installed.has(root)) {
-        return
-    }
+  if (installed.has(root)) {
+    return;
+  }
 
-    installed.add(root)
-    root.addEventListener('click', onClick)
+  installed.add(root);
+  root.addEventListener('click', onClick);
 }
 
 if (typeof document !== 'undefined') {
-    install(document)
+  install(document);
 }

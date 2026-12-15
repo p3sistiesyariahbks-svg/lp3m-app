@@ -8,7 +8,7 @@ use Spatie\LaravelSettings\SettingsCasts\EnumCast;
 
 class EmailSettings extends Settings
 {
-    public MailDriver $mail_driver = MailDriver::Smtp;
+    public MailDriver $mail_driver = MailDriver::Log;
 
     public ?string $postmark_api_key = null;
 

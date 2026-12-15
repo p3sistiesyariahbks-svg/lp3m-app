@@ -15,20 +15,24 @@
  * there are no `import` statements.
  */
 
-export const STUCK_CLASS = 'fi-arte-stuck'
+export const STUCK_CLASS = 'fi-arte-stuck';
 
-const STICKY_BARS = '.fi-fo-rich-editor-toolbar.fi-arte-sticky, .fi-fo-rich-editor-toolbar.fi-fo-rich-editor-sticky-toolbar'
+const STICKY_BARS =
+  '.fi-fo-rich-editor-toolbar.fi-arte-sticky, .fi-fo-rich-editor-toolbar.fi-fo-rich-editor-sticky-toolbar';
 
 /**
  * Whether an observer entry describes a stuck bar: partly outside the root, and outside it
  * at the top. A bar cut off by the bottom of the window is on its way in, not stuck.
  */
 export function isStuck(entry) {
-    if (!entry?.rootBounds) {
-        return false
-    }
+  if (!entry?.rootBounds) {
+    return false;
+  }
 
-    return entry.intersectionRatio < 1 && entry.boundingClientRect.top < entry.rootBounds.top
+  return (
+    entry.intersectionRatio < 1 &&
+    entry.boundingClientRect.top < entry.rootBounds.top
+  );
 }
 
 /**
@@ -36,13 +40,17 @@ export function isStuck(entry) {
  * the window, as `null`, which is what an observer takes for it.
  */
 export function scrollParent(element) {
-    for (let node = element?.parentElement; node && node !== document.body; node = node.parentElement) {
-        if (/(auto|scroll|overlay)/.test(window.getComputedStyle(node).overflowY)) {
-            return node
-        }
+  for (
+    let node = element?.parentElement;
+    node && node !== document.body;
+    node = node.parentElement
+  ) {
+    if (/(auto|scroll|overlay)/.test(window.getComputedStyle(node).overflowY)) {
+      return node;
     }
+  }
 
-    return null
+  return null;
 }
 
 /**
@@ -58,119 +66,132 @@ export function scrollParent(element) {
  * browser does, `oklab()` included.
  */
 export function colourBehind(element, context = canvasContext()) {
-    if (!element || !context) {
-        return null
+  if (!element || !context) {
+    return null;
+  }
+
+  const alphaOf = (colour) => {
+    context.clearRect(0, 0, 1, 1);
+    // Reset first: a colour the canvas cannot read leaves the last one in place, and
+    // would be counted twice.
+    context.fillStyle = 'transparent';
+    context.fillStyle = colour;
+    context.fillRect(0, 0, 1, 1);
+
+    return context.getImageData(0, 0, 1, 1).data[3];
+  };
+
+  const layers = [];
+
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    const colour = window.getComputedStyle(node).backgroundColor;
+    const alpha = alphaOf(colour);
+
+    if (alpha === 0) {
+      continue;
     }
 
-    const alphaOf = (colour) => {
-        context.clearRect(0, 0, 1, 1)
-        // Reset first: a colour the canvas cannot read leaves the last one in place, and
-        // would be counted twice.
-        context.fillStyle = 'transparent'
-        context.fillStyle = colour
-        context.fillRect(0, 0, 1, 1)
+    layers.unshift(colour);
 
-        return context.getImageData(0, 0, 1, 1).data[3]
+    if (alpha === 255) {
+      context.clearRect(0, 0, 1, 1);
+
+      for (const layer of layers) {
+        context.fillStyle = layer;
+        context.fillRect(0, 0, 1, 1);
+      }
+
+      const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+
+      return `rgb(${red} ${green} ${blue})`;
     }
+  }
 
-    const layers = []
-
-    for (let node = element.parentElement; node; node = node.parentElement) {
-        const colour = window.getComputedStyle(node).backgroundColor
-        const alpha = alphaOf(colour)
-
-        if (alpha === 0) {
-            continue
-        }
-
-        layers.unshift(colour)
-
-        if (alpha === 255) {
-            context.clearRect(0, 0, 1, 1)
-
-            for (const layer of layers) {
-                context.fillStyle = layer
-                context.fillRect(0, 0, 1, 1)
-            }
-
-            const [red, green, blue] = context.getImageData(0, 0, 1, 1).data
-
-            return `rgb(${red} ${green} ${blue})`
-        }
-    }
-
-    return null
+  return null;
 }
 
-let canvas = null
+let canvas = null;
 
 function canvasContext() {
-    canvas ??= document.createElement('canvas')
-    canvas.width = 1
-    canvas.height = 1
+  canvas ??= document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
 
-    return canvas.getContext?.('2d', { willReadFrequently: true }) ?? null
+  return canvas.getContext?.('2d', { willReadFrequently: true }) ?? null;
 }
 
 /**
  * Keeps `fi-arte-stuck` on a bar while it is stuck, and the colour behind it on the bar for the
  * stylesheet to paint it with. Returns what stops both.
  */
-export function watch(toolbar, Observer = window.IntersectionObserver, Mutations = window.MutationObserver) {
-    if (!toolbar || !Observer) {
-        return () => {}
+export function watch(
+  toolbar,
+  Observer = window.IntersectionObserver,
+  Mutations = window.MutationObserver,
+) {
+  if (!toolbar || !Observer) {
+    return () => {};
+  }
+
+  // Resolved to pixels whatever the field was configured with - `4rem`, a calc().
+  const top = Number.parseFloat(window.getComputedStyle(toolbar).top) || 0;
+
+  const paint = () => {
+    const colour = colourBehind(toolbar);
+
+    if (colour) {
+      toolbar.style.setProperty('--fi-arte-behind', colour);
+    } else {
+      toolbar.style.removeProperty('--fi-arte-behind');
+    }
+  };
+
+  const observer = new Observer(
+    ([entry]) => {
+      toolbar.classList.toggle(STUCK_CLASS, isStuck(entry));
+    },
+    {
+      root: scrollParent(toolbar),
+      rootMargin: `${-(top + 1)}px 0px 0px 0px`,
+      threshold: [1],
+    },
+  );
+
+  observer.observe(toolbar);
+  paint();
+
+  // Again whenever the page changes between light and dark, which Filament does with a class
+  // on the root - the colour measured for one is wrong for the other. Filament fades a field's
+  // background from one to the other, so what is read at the switch is a colour on its way:
+  // it is read again once every fade behind the bar has arrived.
+  const repaint = () => {
+    paint();
+
+    const fading = [];
+
+    for (let node = toolbar.parentElement; node; node = node.parentElement) {
+      fading.push(...(node.getAnimations?.() ?? []));
     }
 
-    // Resolved to pixels whatever the field was configured with - `4rem`, a calc().
-    const top = Number.parseFloat(window.getComputedStyle(toolbar).top) || 0
-
-    const paint = () => {
-        const colour = colourBehind(toolbar)
-
-        if (colour) {
-            toolbar.style.setProperty('--fi-arte-behind', colour)
-        } else {
-            toolbar.style.removeProperty('--fi-arte-behind')
-        }
+    if (fading.length > 0) {
+      Promise.allSettled(fading.map((animation) => animation.finished)).then(
+        paint,
+      );
     }
+  };
 
-    const observer = new Observer(
-        ([entry]) => {
-            toolbar.classList.toggle(STUCK_CLASS, isStuck(entry))
-        },
-        { root: scrollParent(toolbar), rootMargin: `${-(top + 1)}px 0px 0px 0px`, threshold: [1] },
-    )
+  const theme = Mutations ? new Mutations(repaint) : null;
+  theme?.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
 
-    observer.observe(toolbar)
-    paint()
-
-    // Again whenever the page changes between light and dark, which Filament does with a class
-    // on the root - the colour measured for one is wrong for the other. Filament fades a field's
-    // background from one to the other, so what is read at the switch is a colour on its way:
-    // it is read again once every fade behind the bar has arrived.
-    const repaint = () => {
-        paint()
-
-        const fading = []
-
-        for (let node = toolbar.parentElement; node; node = node.parentElement) {
-            fading.push(...(node.getAnimations?.() ?? []))
-        }
-
-        if (fading.length > 0) {
-            Promise.allSettled(fading.map((animation) => animation.finished)).then(paint)
-        }
-    }
-
-    const theme = Mutations ? new Mutations(repaint) : null
-    theme?.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-
-    return () => {
-        observer.disconnect()
-        theme?.disconnect()
-        toolbar.classList.remove(STUCK_CLASS)
-        toolbar.style.removeProperty('--fi-arte-behind')
-    }
+  return () => {
+    observer.disconnect();
+    theme?.disconnect();
+    toolbar.classList.remove(STUCK_CLASS);
+    toolbar.style.removeProperty('--fi-arte-behind');
+  };
 }
 
 /**
@@ -178,68 +199,70 @@ export function watch(toolbar, Observer = window.IntersectionObserver, Mutations
  * than with one query on the field, so a field never finds a bar that belongs to another.
  */
 function toolbarOf(element) {
-    for (let node = element?.parentElement; node; node = node.parentElement) {
-        const bar = [...node.children].find((child) => child.matches('.fi-fo-rich-editor-toolbar'))
+  for (let node = element?.parentElement; node; node = node.parentElement) {
+    const bar = [...node.children].find((child) =>
+      child.matches('.fi-fo-rich-editor-toolbar'),
+    );
 
-        if (bar) {
-            return bar.matches(STICKY_BARS) ? bar : null
-        }
-
-        if (node.matches('.fi-fo-rich-editor')) {
-            return null
-        }
+    if (bar) {
+      return bar.matches(STICKY_BARS) ? bar : null;
     }
 
-    return null
+    if (node.matches('.fi-fo-rich-editor')) {
+      return null;
+    }
+  }
+
+  return null;
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
 
-    if (!tiptap) {
-        console.error(
-            'The advanced rich editor sticky toolbar extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap) {
+    console.error(
+      'The advanced rich editor sticky toolbar extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
-    }
+    return null;
+  }
 
-    const { Extension } = tiptap
+  const { Extension } = tiptap;
 
-    return Extension.create({
-        name: 'arteStickyToolbar',
+  return Extension.create({
+    name: 'arteStickyToolbar',
 
-        addStorage() {
-            return { stop: null, frame: null }
-        },
+    addStorage() {
+      return { stop: null, frame: null };
+    },
 
-        // From the next frame rather than now. Starting reads the bar's computed `top` and
-        // walks up for a box that scrolls, and inside the editor's own start that asks the
-        // browser for styles there and then - which makes it work out every change every other
-        // field has made since it last drew. Measured on a page of twenty editors: half a
-        // second. In the next frame the browser has those styles anyway, and nothing is stuck
-        // while a page is still loading.
-        onCreate() {
-            const toolbar = toolbarOf(this.editor.options.element)
+    // From the next frame rather than now. Starting reads the bar's computed `top` and
+    // walks up for a box that scrolls, and inside the editor's own start that asks the
+    // browser for styles there and then - which makes it work out every change every other
+    // field has made since it last drew. Measured on a page of twenty editors: half a
+    // second. In the next frame the browser has those styles anyway, and nothing is stuck
+    // while a page is still loading.
+    onCreate() {
+      const toolbar = toolbarOf(this.editor.options.element);
 
-            if (!toolbar) {
-                return
-            }
+      if (!toolbar) {
+        return;
+      }
 
-            this.storage.frame = requestAnimationFrame(() => {
-                this.storage.frame = null
-                this.storage.stop = watch(toolbar)
-            })
-        },
+      this.storage.frame = requestAnimationFrame(() => {
+        this.storage.frame = null;
+        this.storage.stop = watch(toolbar);
+      });
+    },
 
-        onDestroy() {
-            if (this.storage.frame !== null) {
-                cancelAnimationFrame(this.storage.frame)
-                this.storage.frame = null
-            }
+    onDestroy() {
+      if (this.storage.frame !== null) {
+        cancelAnimationFrame(this.storage.frame);
+        this.storage.frame = null;
+      }
 
-            this.storage.stop?.()
-            this.storage.stop = null
-        },
-    })
-}
+      this.storage.stop?.();
+      this.storage.stop = null;
+    },
+  });
+};

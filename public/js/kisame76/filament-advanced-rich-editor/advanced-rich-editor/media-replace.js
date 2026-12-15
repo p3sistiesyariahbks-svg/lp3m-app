@@ -21,7 +21,7 @@
  */
 
 /** The nodes that point at an attachment. Mirrors `Media/FileAttachments::TYPES`. */
-export const CARRIERS = ['image', 'media', 'file']
+export const CARRIERS = ['image', 'media', 'file'];
 
 /**
  * An address that shows the new file where it did not change - a disk keeps the path, and
@@ -30,22 +30,27 @@ export const CARRIERS = ['image', 'media', 'file']
  * What is written here is replaced on the next render anyway, since the id is the truth.
  */
 const fresh = (src, previous) =>
-    src === previous && !src.includes('?') ? `${src}?v=${Date.now()}` : src
+  src === previous && !src.includes('?') ? `${src}?v=${Date.now()}` : src;
 
 /**
  * The height a sized picture needs to keep the new picture's shape at the width it was
  * given. Null where either shape is unknown, and the size is then left as it was.
  */
 const heightFor = (attrs, detail) => {
-    const width = Number.parseFloat(attrs.width)
-    const height = Number.parseFloat(attrs.height)
+  const width = Number.parseFloat(attrs.width);
+  const height = Number.parseFloat(attrs.height);
 
-    if (!(width > 0) || !(height > 0) || !(detail.width > 0) || !(detail.height > 0)) {
-        return null
-    }
+  if (
+    !(width > 0) ||
+    !(height > 0) ||
+    !(detail.width > 0) ||
+    !(detail.height > 0)
+  ) {
+    return null;
+  }
 
-    return Math.round((width * detail.height) / detail.width)
-}
+  return Math.round((width * detail.height) / detail.width);
+};
 
 /**
  * Points every node carrying the replaced id at the new file, in one transaction, and
@@ -55,43 +60,43 @@ const heightFor = (attrs, detail) => {
  * it would be undoing to a broken picture.
  */
 export const replaceAttachment = (editor, detail) => {
-    const id = detail?.id
-    const src = detail?.src
+  const id = detail?.id;
+  const src = detail?.src;
 
-    if (!editor?.state || !id || typeof src !== 'string' || src === '') {
-        return false
+  if (!editor?.state || !id || typeof src !== 'string' || src === '') {
+    return false;
+  }
+
+  const { tr } = editor.state;
+  let changed = false;
+
+  editor.state.doc.descendants((node, pos) => {
+    if (!CARRIERS.includes(node.type.name) || node.attrs.id !== id) {
+      return;
     }
 
-    const { tr } = editor.state
-    let changed = false
+    const attrs = { ...node.attrs, src: fresh(src, node.attrs.src) };
 
-    editor.state.doc.descendants((node, pos) => {
-        if (!CARRIERS.includes(node.type.name) || node.attrs.id !== id) {
-            return
-        }
-
-        const attrs = { ...node.attrs, src: fresh(src, node.attrs.src) }
-
-        // A card carries its name and size as the text it was inserted with.
-        if (node.type.name === 'file') {
-            attrs.name = detail.name || attrs.name
-            attrs.size = detail.size || attrs.size
-        }
-
-        if (node.type.name === 'image') {
-            attrs.height = heightFor(attrs, detail) ?? attrs.height
-        }
-
-        tr.setNodeMarkup(pos, undefined, attrs)
-        changed = true
-    })
-
-    if (changed) {
-        editor.view.dispatch(tr.setMeta('addToHistory', false))
+    // A card carries its name and size as the text it was inserted with.
+    if (node.type.name === 'file') {
+      attrs.name = detail.name || attrs.name;
+      attrs.size = detail.size || attrs.size;
     }
 
-    return changed
-}
+    if (node.type.name === 'image') {
+      attrs.height = heightFor(attrs, detail) ?? attrs.height;
+    }
+
+    tr.setNodeMarkup(pos, undefined, attrs);
+    changed = true;
+  });
+
+  if (changed) {
+    editor.view.dispatch(tr.setMeta('addToHistory', false));
+  }
+
+  return changed;
+};
 
 /**
  * Takes every node carrying the deleted id out of the document, in one transaction, and
@@ -101,71 +106,76 @@ export const replaceAttachment = (editor, detail) => {
  * history for the reason a replacement is: undoing would bring back a picture of nothing.
  */
 export const removeAttachment = (editor, detail) => {
-    const id = detail?.id
+  const id = detail?.id;
 
-    if (!editor?.state || !id) {
-        return false
+  if (!editor?.state || !id) {
+    return false;
+  }
+
+  const found = [];
+
+  editor.state.doc.descendants((node, pos) => {
+    if (CARRIERS.includes(node.type.name) && node.attrs.id === id) {
+      found.push([pos, pos + node.nodeSize]);
     }
+  });
 
-    const found = []
+  if (found.length === 0) {
+    return false;
+  }
 
-    editor.state.doc.descendants((node, pos) => {
-        if (CARRIERS.includes(node.type.name) && node.attrs.id === id) {
-            found.push([pos, pos + node.nodeSize])
-        }
-    })
+  const { tr } = editor.state;
 
-    if (found.length === 0) {
-        return false
-    }
+  for (const [from, to] of found.reverse()) {
+    tr.delete(from, to);
+  }
 
-    const { tr } = editor.state
+  editor.view.dispatch(tr.setMeta('addToHistory', false));
 
-    for (const [from, to] of found.reverse()) {
-        tr.delete(from, to)
-    }
-
-    editor.view.dispatch(tr.setMeta('addToHistory', false))
-
-    return true
-}
+  return true;
+};
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
 
-    if (!tiptap) {
-        console.error(
-            'The advanced rich editor media extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap) {
+    console.error(
+      'The advanced rich editor media extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
-    }
+    return null;
+  }
 
-    return tiptap.Extension.create({
-        name: 'arteMediaReplace',
+  return tiptap.Extension.create({
+    name: 'arteMediaReplace',
 
-        addStorage() {
-            return { replaced: null, deleted: null }
-        },
+    addStorage() {
+      return { replaced: null, deleted: null };
+    },
 
-        // On the window, because that is where the browser says it: the dialog is a modal,
-        // and a modal is not inside the field it was opened from.
-        onCreate() {
-            this.storage.replaced = (event) => replaceAttachment(this.editor, event.detail)
-            this.storage.deleted = (event) => removeAttachment(this.editor, event.detail)
+    // On the window, because that is where the browser says it: the dialog is a modal,
+    // and a modal is not inside the field it was opened from.
+    onCreate() {
+      this.storage.replaced = (event) =>
+        replaceAttachment(this.editor, event.detail);
+      this.storage.deleted = (event) =>
+        removeAttachment(this.editor, event.detail);
 
-            window.addEventListener('arte-media-replaced', this.storage.replaced)
-            window.addEventListener('arte-media-deleted', this.storage.deleted)
-        },
+      window.addEventListener('arte-media-replaced', this.storage.replaced);
+      window.addEventListener('arte-media-deleted', this.storage.deleted);
+    },
 
-        onDestroy() {
-            if (this.storage.replaced) {
-                window.removeEventListener('arte-media-replaced', this.storage.replaced)
-            }
+    onDestroy() {
+      if (this.storage.replaced) {
+        window.removeEventListener(
+          'arte-media-replaced',
+          this.storage.replaced,
+        );
+      }
 
-            if (this.storage.deleted) {
-                window.removeEventListener('arte-media-deleted', this.storage.deleted)
-            }
-        },
-    })
-}
+      if (this.storage.deleted) {
+        window.removeEventListener('arte-media-deleted', this.storage.deleted);
+      }
+    },
+  });
+};

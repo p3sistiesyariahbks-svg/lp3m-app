@@ -17,82 +17,90 @@
  */
 
 const MARKS = {
-    text: {
-        mark: 'textColor',
-        attribute: 'data-color',
-        set: (chain, color) => chain.setTextColor({ color }),
-        unset: (chain) => chain.unsetTextColor(),
+  text: {
+    mark: 'textColor',
+    attribute: 'data-color',
+    set: (chain, color) => chain.setTextColor({ color }),
+    unset: (chain) => chain.unsetTextColor(),
+  },
+  background: {
+    mark: 'textBackground',
+    attribute: 'color',
+    set: (chain, color) => chain.setTextBackground(color),
+    unset: (chain) => chain.unsetTextBackground(),
+  },
+};
+
+export default ({
+  mode = 'text',
+  colors = [],
+  menuPosition = null,
+  menuUpClass = 'fi-arte-menu-up',
+} = {}) => {
+  const marks = MARKS[mode] ?? MARKS.text;
+
+  // Without a selection the whole run under the caret is meant, which is what a reader
+  // expects when recolouring a word they clicked into.
+  const chainFor = (editor) => {
+    const chain = editor.chain().focus();
+
+    return editor.state.selection.empty
+      ? chain.extendMarkRange(marks.mark)
+      : chain;
+  };
+
+  return {
+    open: false,
+    current: null,
+    colors,
+    dropUp: false,
+    menuUpClass,
+
+    // Turned upwards where there is no room below; the measuring is `menu-position.js`,
+    // whose URL the field hands over so it carries the version the field was rendered with.
+    positionMenu() {
+      this.dropUp = false;
+
+      if (menuPosition) {
+        import(menuPosition).then(({ positionMenu }) => positionMenu(this));
+      }
     },
-    background: {
-        mark: 'textBackground',
-        attribute: 'color',
-        set: (chain, color) => chain.setTextBackground(color),
-        unset: (chain) => chain.unsetTextBackground(),
+
+    sync() {
+      this.current =
+        this.$getEditor()?.getAttributes(marks.mark)?.[marks.attribute] ?? null;
     },
-}
 
-export default ({ mode = 'text', colors = [], menuPosition = null, menuUpClass = 'fi-arte-menu-up' } = {}) => {
-    const marks = MARKS[mode] ?? MARKS.text
+    // The colour a value is painted in on the trigger: a palette entry's own, or the value
+    // itself for one picked freely.
+    swatch(value) {
+      return this.colors.find((color) => color.value === value)?.color ?? value;
+    },
 
-    // Without a selection the whole run under the caret is meant, which is what a reader
-    // expects when recolouring a word they clicked into.
-    const chainFor = (editor) => {
-        const chain = editor.chain().focus()
+    apply(color) {
+      const editor = this.$getEditor();
 
-        return editor.state.selection.empty ? chain.extendMarkRange(marks.mark) : chain
-    }
+      if (!editor) {
+        return;
+      }
 
-    return {
-        open: false,
-        current: null,
-        colors,
-        dropUp: false,
-        menuUpClass,
+      marks.set(chainFor(editor), color).run();
 
-        // Turned upwards where there is no room below; the measuring is `menu-position.js`,
-        // whose URL the field hands over so it carries the version the field was rendered with.
-        positionMenu() {
-            this.dropUp = false
+      this.current = color;
+      this.open = false;
+    },
 
-            if (menuPosition) {
-                import(menuPosition).then(({ positionMenu }) => positionMenu(this))
-            }
-        },
+    clear() {
+      const editor = this.$getEditor();
 
-        sync() {
-            this.current = this.$getEditor()?.getAttributes(marks.mark)?.[marks.attribute] ?? null
-        },
+      if (!editor) {
+        return;
+      }
 
-        // The colour a value is painted in on the trigger: a palette entry's own, or the value
-        // itself for one picked freely.
-        swatch(value) {
-            return this.colors.find((color) => color.value === value)?.color ?? value
-        },
+      marks.unset(chainFor(editor)).run();
 
-        apply(color) {
-            const editor = this.$getEditor()
-
-            if (!editor) {
-                return
-            }
-
-            marks.set(chainFor(editor), color).run()
-
-            this.current = color
-            this.open = false
-        },
-
-        clear() {
-            const editor = this.$getEditor()
-
-            if (!editor) {
-                return
-            }
-
-            marks.unset(chainFor(editor)).run()
-
-            this.current = null
-            this.open = false
-        },
-    }
-}
+      this.current = null;
+      this.open = false;
+    },
+  };
+};

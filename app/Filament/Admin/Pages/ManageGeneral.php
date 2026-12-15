@@ -23,6 +23,7 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Arr;
 use Kisame76\FilamentAdvancedRichEditor\Forms\Components\AdvancedRichEditor;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Teknyo\LocaleHelper\Facades\LocaleHelper;
@@ -186,26 +187,21 @@ class ManageGeneral extends SettingsPage
                                 ->schema([
                                     Select::make('timezone')
                                         ->required()
-                                        ->options(function (): array {
-                                            return collect(LocaleHelper::getTimezones())
-                                                ->mapWithKeys(fn (array $item, string $key) => [
-                                                    $key => "{$item['identifier']} ({$item['offset_label']})",
-                                                ])
-                                                ->all();
-                                        })
+                                        ->options(fn (): array => Arr::map(
+                                            LocaleHelper::getTimezones(),
+                                            fn (array $item): string => "{$item['identifier']} ({$item['offset_label']})",
+                                        ))
+                                        ->optionsLimit(fn (): int => count(LocaleHelper::getTimezones()))
                                         ->native(false)
                                         ->searchable()
                                         ->preload()
                                         ->label('Timezone'),
                                     Select::make('date_format')
                                         ->required()
-                                        ->options(function (): array {
-                                            return collect(LocaleHelper::getDateFormats())
-                                                ->mapWithKeys(fn (array $item, string $key) => [
-                                                    $key => "{$item['example']}",
-                                                ])
-                                                ->all();
-                                        })
+                                        ->options(fn (): array => Arr::map(
+                                            LocaleHelper::getDateFormats(),
+                                            fn (array $item): string => $item['example'],
+                                        ))
                                         ->native(false)
                                         ->preload()
                                         ->label('Date Format'),

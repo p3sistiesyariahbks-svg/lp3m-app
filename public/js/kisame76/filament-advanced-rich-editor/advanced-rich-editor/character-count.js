@@ -16,37 +16,39 @@
  * they count words.
  */
 
-const BLOCK_SEPARATOR = '\n\n'
+const BLOCK_SEPARATOR = '\n\n';
 
 const ESCAPES = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;',
-}
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#039;',
+};
 
 // `htmlspecialchars($text, ENT_QUOTES, 'UTF-8')`, which is what the PHP serialiser applies.
 function escapeHtml(text) {
-    return text.replace(/[&<>"']/g, (character) => ESCAPES[character])
+  return text.replace(/[&<>"']/g, (character) => ESCAPES[character]);
 }
 
 function serialize(node, isEscaped) {
-    if (node.content?.length) {
-        return node.content.map((child) => serialize(child, isEscaped)).join(BLOCK_SEPARATOR)
-    }
+  if (node.content?.length) {
+    return node.content
+      .map((child) => serialize(child, isEscaped))
+      .join(BLOCK_SEPARATOR);
+  }
 
-    if (typeof node.text === 'string') {
-        return isEscaped ? escapeHtml(node.text) : node.text
-    }
+  if (typeof node.text === 'string') {
+    return isEscaped ? escapeHtml(node.text) : node.text;
+  }
 
-    return ''
+  return '';
 }
 
 function textOf(document, isEscaped) {
-    return (document.content ?? [])
-        .map((node) => serialize(node, isEscaped))
-        .join(BLOCK_SEPARATOR)
+  return (document.content ?? [])
+    .map((node) => serialize(node, isEscaped))
+    .join(BLOCK_SEPARATOR);
 }
 
 /**
@@ -58,19 +60,19 @@ function textOf(document, isEscaped) {
  * the limit asks on every transaction the editor sees.
  */
 export function charactersIn(document) {
-    // Code points, like PHP's `mb_strlen`: an emoji is one character in both.
-    return Array.from(textOf(document, true)).length
+  // Code points, like PHP's `mb_strlen`: an emoji is one character in both.
+  return Array.from(textOf(document, true)).length;
 }
 
 export function countDocument(document) {
-    return {
-        characters: charactersIn(document),
-        words: textOf(document, false).split(/\s+/).filter(Boolean).length,
-    }
+  return {
+    characters: charactersIn(document),
+    words: textOf(document, false).split(/\s+/).filter(Boolean).length,
+  };
 }
 
 function count(editor) {
-    return countDocument(editor.getJSON())
+  return countDocument(editor.getJSON());
 }
 
 /**
@@ -86,7 +88,9 @@ function count(editor) {
  * would refuse to load any of them.
  */
 export function replacesWholeDocument(steps, sizeBefore) {
-    return steps.length === 1 && steps[0].from === 0 && steps[0].to === sizeBefore
+  return (
+    steps.length === 1 && steps[0].from === 0 && steps[0].to === sizeBefore
+  );
 }
 
 /**
@@ -96,7 +100,7 @@ export function replacesWholeDocument(steps, sizeBefore) {
  * the plugin's name and a counter after that: the first key named `history` becomes
  * `history$`, a second `history$1`.
  */
-const HISTORY_KEY = /^history\$/
+const HISTORY_KEY = /^history\$/;
 
 /**
  * Whether this transaction is ProseMirror's history putting something back, which is the
@@ -113,9 +117,11 @@ const HISTORY_KEY = /^history\$/
  * that put the content back, whatever counter its name ended up with.
  */
 export function isHistoryTransaction(transaction, plugins) {
-    return (plugins ?? []).some(
-        (plugin) => HISTORY_KEY.test(plugin?.key ?? '') && transaction.getMeta(plugin.key) !== undefined,
-    )
+  return (plugins ?? []).some(
+    (plugin) =>
+      HISTORY_KEY.test(plugin?.key ?? '') &&
+      transaction.getMeta(plugin.key) !== undefined,
+  );
 }
 
 /**
@@ -125,32 +131,35 @@ export function isHistoryTransaction(transaction, plugins) {
  * how an undo is recognised - rather than only the rule it ends up calling.
  */
 export function limitPluginsFor(editor, pmState) {
-    const limit = limitFrom(editor?.options?.element?.dataset?.arteCharacterCount)
+  const limit = limitFrom(
+    editor?.options?.element?.dataset?.arteCharacterCount,
+  );
 
-    // Nothing to hold, so nothing is registered: a field that only shows the number pays
-    // for no filter at all.
-    if (!limit || !pmState) {
-        return []
-    }
+  // Nothing to hold, so nothing is registered: a field that only shows the number pays
+  // for no filter at all.
+  if (!limit || !pmState) {
+    return [];
+  }
 
-    const { Plugin, PluginKey } = pmState
+  const { Plugin, PluginKey } = pmState;
 
-    return [
-        new Plugin({
-            key: new PluginKey('arteCharacterCountLimit'),
-            filterTransaction: (transaction, state) => allowsTransaction({
-                limit,
-                changed: transaction.docChanged,
-                after: () => charactersIn(transaction.doc.toJSON()),
-                before: () => charactersIn(state.doc.toJSON()),
-                replacesWholeDocument: replacesWholeDocument(
-                    transaction.steps,
-                    state.doc.content.size,
-                ),
-                isHistory: () => isHistoryTransaction(transaction, state.plugins),
-            }),
+  return [
+    new Plugin({
+      key: new PluginKey('arteCharacterCountLimit'),
+      filterTransaction: (transaction, state) =>
+        allowsTransaction({
+          limit,
+          changed: transaction.docChanged,
+          after: () => charactersIn(transaction.doc.toJSON()),
+          before: () => charactersIn(state.doc.toJSON()),
+          replacesWholeDocument: replacesWholeDocument(
+            transaction.steps,
+            state.doc.content.size,
+          ),
+          isHistory: () => isHistoryTransaction(transaction, state.plugins),
         }),
-    ]
+    }),
+  ];
 }
 
 /**
@@ -173,19 +182,26 @@ export function limitPluginsFor(editor, pmState) {
  * branch reads. `before` costs the same again and is needed only in the last branch, which
  * is reached only once the result is already too long.
  */
-export function allowsTransaction({ limit, changed, before, after, replacesWholeDocument: isWhole, isHistory }) {
-    if (!limit || !changed || isWhole || isHistory()) {
-        return true
-    }
+export function allowsTransaction({
+  limit,
+  changed,
+  before,
+  after,
+  replacesWholeDocument: isWhole,
+  isHistory,
+}) {
+  if (!limit || !changed || isWhole || isHistory()) {
+    return true;
+  }
 
-    const grown = after()
+  const grown = after();
 
-    if (grown <= limit) {
-        return true
-    }
+  if (grown <= limit) {
+    return true;
+  }
 
-    // Over the limit, so the only remaining question is whether this made it worse.
-    return grown <= before()
+  // Over the limit, so the only remaining question is whether this made it worse.
+  return grown <= before();
 }
 
 /**
@@ -196,65 +212,68 @@ export function allowsTransaction({ limit, changed, before, after, replacesWhole
  * field is the only thing that can answer.
  */
 export function limitFrom(raw) {
-    if (!raw) {
-        return null
-    }
+  if (!raw) {
+    return null;
+  }
 
-    try {
-        const settings = JSON.parse(raw)
+  try {
+    const settings = JSON.parse(raw);
 
-        const limit = Number(settings?.limit)
+    const limit = Number(settings?.limit);
 
-        // Converted here rather than trusted: this is the boundary between the page and the
-        // rule, and a limit that arrived as a string would be compared to a number by
-        // coercion - which works until the day it does not.
-        return settings?.enforce && limit > 0 ? limit : null
-    } catch (error) {
-        console.error('The advanced rich editor could not read its character count settings:', error)
+    // Converted here rather than trusted: this is the boundary between the page and the
+    // rule, and a limit that arrived as a string would be compared to a number by
+    // coercion - which works until the day it does not.
+    return settings?.enforce && limit > 0 ? limit : null;
+  } catch (error) {
+    console.error(
+      'The advanced rich editor could not read its character count settings:',
+      error,
+    );
 
-        return null
-    }
+    return null;
+  }
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
+  const pmState = window.FilamentRichEditor?.tiptap?.pmState;
 
-    if (!tiptap) {
-        console.error(
-            'The advanced rich editor character count extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap) {
+    console.error(
+      'The advanced rich editor character count extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
-    }
+    return null;
+  }
 
-    const { Extension } = tiptap
+  const { Extension } = tiptap;
 
-    // Announced rather than polled, and from the editor's own element so that a page with
-    // two editors keeps their numbers apart: the line under each one listens for the event
-    // that came out of the field it sits in.
-    const announce = (editor) => {
-        editor.view.dom.dispatchEvent(
-            new CustomEvent('arte-character-count', {
-                bubbles: true,
-                detail: count(editor),
-            }),
-        )
-    }
+  // Announced rather than polled, and from the editor's own element so that a page with
+  // two editors keeps their numbers apart: the line under each one listens for the event
+  // that came out of the field it sits in.
+  const announce = (editor) => {
+    editor.view.dom.dispatchEvent(
+      new CustomEvent('arte-character-count', {
+        bubbles: true,
+        detail: count(editor),
+      }),
+    );
+  };
 
-    return Extension.create({
-        name: 'arteCharacterCount',
+  return Extension.create({
+    name: 'arteCharacterCount',
 
-        onCreate() {
-            announce(this.editor)
-        },
+    onCreate() {
+      announce(this.editor);
+    },
 
-        onUpdate() {
-            announce(this.editor)
-        },
+    onUpdate() {
+      announce(this.editor);
+    },
 
-        addProseMirrorPlugins() {
-            return limitPluginsFor(this.editor, pmState)
-        },
-    })
-}
+    addProseMirrorPlugins() {
+      return limitPluginsFor(this.editor, pmState);
+    },
+  });
+};

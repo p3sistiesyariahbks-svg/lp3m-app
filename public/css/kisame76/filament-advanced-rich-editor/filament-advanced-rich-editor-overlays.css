@@ -43,58 +43,58 @@
  * them, and comparing needs them aligned.
  */
 .fi-arte-statistics {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-    margin: 0;
-    font-size: 0.875rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  margin: 0;
+  font-size: 0.875rem;
 }
 
 .fi-arte-statistics dt,
 .fi-arte-statistics dd {
-    padding: 0.5rem 0;
-    border-top: 1px solid rgb(228 228 231);
+  padding: 0.5rem 0;
+  border-top: 1px solid rgb(228 228 231);
 }
 
 .fi-arte-statistics dt:where(.dark, .dark *),
 .fi-arte-statistics dd:where(.dark, .dark *) {
-    border-color: rgb(63 63 70);
+  border-color: rgb(63 63 70);
 }
 
 /* The first pair sits under the heading, which is its own rule already. */
 .fi-arte-statistics dt:first-of-type,
 .fi-arte-statistics dt:first-of-type + dd {
-    border-top: 0;
+  border-top: 0;
 }
 
 .fi-arte-statistics dt {
-    color: rgb(82 82 91);
+  color: rgb(82 82 91);
 }
 
 .fi-arte-statistics dt:where(.dark, .dark *) {
-    color: rgb(161 161 170);
+  color: rgb(161 161 170);
 }
 
 .fi-arte-statistics dd {
-    margin: 0;
-    padding-inline-start: 1.5rem;
-    text-align: end;
-    /* Tabular figures, so the column lines up on the digit rather than on the glyph. */
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
+  margin: 0;
+  padding-inline-start: 1.5rem;
+  text-align: end;
+  /* Tabular figures, so the column lines up on the digit rather than on the glyph. */
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
 .fi-arte-shortcuts-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    column-gap: 2.5rem;
-    margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 2.5rem;
+  margin: 0;
 }
 
 @media (min-width: 48rem) {
-    .fi-arte-shortcuts-list {
-        grid-template-columns: 1fr 1fr;
-    }
+  .fi-arte-shortcuts-list {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 /*
@@ -103,36 +103,40 @@
  * legible as a pair while it is clear which keys belong to which name.
  */
 .fi-arte-shortcut {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.4375rem;
-    border-block-end: 1px solid var(--gray-100, #f4f4f5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.4375rem;
+  border-block-end: 1px solid var(--gray-100, #f4f4f5);
 }
 
 .fi-arte-shortcut:where(.dark, .dark *) {
-    border-block-end-color: color-mix(in oklab, var(--color-white, #fff) 8%, transparent);
+  border-block-end-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 8%,
+    transparent
+  );
 }
 
 .fi-arte-shortcut-label {
-    margin: 0;
-    font-size: 0.875rem;
-    font-weight: 400;
-    line-height: 1.25rem;
-    color: var(--gray-700, #3f3f46);
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  color: var(--gray-700, #3f3f46);
 }
 
 .fi-arte-shortcut-label:where(.dark, .dark *) {
-    color: var(--gray-300, #d4d4d8);
+  color: var(--gray-300, #d4d4d8);
 }
 
 .fi-arte-shortcut-keys {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    margin: 0;
-    flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  flex: 0 0 auto;
 }
 
 /*
@@ -141,28 +145,32 @@
  * rather than a fixed one, and tabular figures so the digits line up down the column.
  */
 .fi-arte-shortcuts kbd {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-inline-size: 1.5rem;
-    padding-block: 0.0625rem;
-    padding-inline: 0.375rem;
-    border: 1px solid var(--gray-200, #e4e4e7);
-    border-block-end-width: 2px;
-    border-radius: 0.375rem;
-    background-color: var(--gray-50, #fafafa);
-    font-family: inherit;
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.125rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--gray-600, #52525b);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.5rem;
+  padding-block: 0.0625rem;
+  padding-inline: 0.375rem;
+  border: 1px solid var(--gray-200, #e4e4e7);
+  border-block-end-width: 2px;
+  border-radius: 0.375rem;
+  background-color: var(--gray-50, #fafafa);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--gray-600, #52525b);
 }
 
 .fi-arte-shortcuts kbd:where(.dark, .dark *) {
-    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
-    background-color: color-mix(in oklab, var(--color-white, #fff) 7%, transparent);
-    color: var(--gray-200, #e4e4e7);
+  border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 7%,
+    transparent
+  );
+  color: var(--gray-200, #e4e4e7);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -184,174 +192,175 @@
  */
 .fi-arte-emoji-popup,
 .fi-arte-characters-popup {
-    position: fixed;
-    z-index: 35;
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    padding: 0.5rem;
-    border-radius: 0.75rem;
-    border: 1px solid var(--gray-300, #d4d4d8);
-    background-color: var(--color-white, #fff);
-    box-shadow: 0 10px 25px rgba(9, 9, 11, 0.15);
+  position: fixed;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--gray-300, #d4d4d8);
+  background-color: var(--color-white, #fff);
+  box-shadow: 0 10px 25px rgba(9, 9, 11, 0.15);
 }
 
 .fi-arte-emoji-popup:where(.dark, .dark *),
 .fi-arte-characters-popup:where(.dark, .dark *) {
-    border-color: var(--gray-600, #52525b);
-    background-color: var(--gray-800, #27272a);
+  border-color: var(--gray-600, #52525b);
+  background-color: var(--gray-800, #27272a);
 }
 
 /* Titled and moved by the same bar: it is a handle either way. */
 .fi-arte-emoji-header,
 .fi-arte-characters-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-block-end: 0.125rem;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.125rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 
 .fi-arte-emoji-header:active,
 .fi-arte-characters-header:active {
-    cursor: grabbing;
+  cursor: grabbing;
 }
 
 .fi-arte-emoji-title,
 .fi-arte-characters-title {
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1rem;
-    color: var(--gray-500, #71717a);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  color: var(--gray-500, #71717a);
 }
 
 .fi-arte-emoji-close,
 .fi-arte-characters-close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    border-radius: 0.25rem;
-    color: var(--gray-400, #a1a1aa);
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 0.25rem;
+  color: var(--gray-400, #a1a1aa);
+  cursor: pointer;
 }
 
 .fi-arte-emoji-close svg,
 .fi-arte-characters-close svg {
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
 }
 
 .fi-arte-emoji-close:hover,
 .fi-arte-characters-close:hover {
-    color: var(--gray-600, #52525b);
-    background-color: rgba(9, 9, 11, 0.06);
+  color: var(--gray-600, #52525b);
+  background-color: rgba(9, 9, 11, 0.06);
 }
 
 .fi-arte-emoji-close:hover:where(.dark, .dark *),
 .fi-arte-characters-close:hover:where(.dark, .dark *) {
-    color: var(--gray-300, #d4d4d8);
-    background-color: rgba(255, 255, 255, 0.1);
+  color: var(--gray-300, #d4d4d8);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .fi-arte-emoji-search,
 .fi-arte-characters-search {
-    inline-size: 100%;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.375rem;
-    border: 1px solid var(--gray-300, #d4d4d8);
-    background-color: transparent;
-    font-size: 0.8125rem;
-    line-height: 1.25rem;
-    color: inherit;
+  inline-size: 100%;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--gray-300, #d4d4d8);
+  background-color: transparent;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: inherit;
 }
 
 .fi-arte-emoji-search:where(.dark, .dark *),
 .fi-arte-characters-search:where(.dark, .dark *) {
-    border-color: var(--gray-600, #52525b);
+  border-color: var(--gray-600, #52525b);
 }
 
 .fi-arte-emoji-search:focus,
 .fi-arte-characters-search:focus {
-    outline: 2px solid var(--primary-600, #2563eb);
-    outline-offset: -1px;
+  outline: 2px solid var(--primary-600, #2563eb);
+  outline-offset: -1px;
 }
 
 .fi-arte-emoji-tabs,
 .fi-arte-characters-tabs {
-    display: flex;
-    /*
+  display: flex;
+  /*
      * Spread rather than stretched. Stretched, each tab was a full-width slab and the
      * highlight on the active one ran up against the icons either side of it, which reads
      * as three tabs selected rather than one.
      */
-    justify-content: space-between;
-    gap: 0.125rem;
-    padding-block-end: 0.375rem;
-    border-block-end: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.1));
+  justify-content: space-between;
+  gap: 0.125rem;
+  padding-block-end: 0.375rem;
+  border-block-end: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.1));
 }
 
 .fi-arte-emoji-tabs:where(.dark, .dark *),
 .fi-arte-characters-tabs:where(.dark, .dark *) {
-    border-block-end-color: rgba(255, 255, 255, 0.1);
+  border-block-end-color: rgba(255, 255, 255, 0.1);
 }
 
 .fi-arte-emoji-tab,
 .fi-arte-characters-tab {
-    /* As wide as the icon it holds, so the highlight is a square around it. */
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    padding: 0.25rem;
-    border-radius: 0.375rem;
-    font-size: 1rem;
-    line-height: 1.25rem;
-    cursor: pointer;
-    /* Greyed out until picked: nine coloured emoji in a row read as content, not as tabs. */
-    filter: grayscale(1);
-    opacity: 0.6;
+  /* As wide as the icon it holds, so the highlight is a square around it. */
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+  /* Greyed out until picked: nine coloured emoji in a row read as content, not as tabs. */
+  filter: grayscale(1);
+  opacity: 0.6;
 }
 
 .fi-arte-emoji-tab:hover,
 .fi-arte-characters-tab:hover,
 .fi-arte-emoji-tab.fi-active,
 .fi-arte-characters-tab.fi-active {
-    filter: none;
-    opacity: 1;
+  filter: none;
+  opacity: 1;
 }
 
 .fi-arte-emoji-tab.fi-active,
 .fi-arte-characters-tab.fi-active {
-    background-color: rgba(9, 9, 11, 0.06);
+  background-color: rgba(9, 9, 11, 0.06);
 }
 
 .fi-arte-emoji-tab.fi-active:where(.dark, .dark *),
 .fi-arte-characters-tab.fi-active:where(.dark, .dark *) {
-    background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .fi-arte-emoji-grid,
 .fi-arte-characters-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr));
-    /*
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr));
+  /*
      * Rows keep their own height instead of sharing out the leftover space. The grid is a
      * flex child that fills the popup, and a grid's default `align-content` is stretch - so
      * a tab with two rows in it drew two rows a hundred pixels tall with the characters
      * floating in the middle of each. It never showed on the emoji tabs, which always have
      * more rows than fit.
      */
-    align-content: start;
-    gap: 0.125rem;
-    overflow-y: auto;
-    flex: 1 1 auto;
-    /* The emoji font, so the grid does not fall back to whatever the panel inherited. */
-    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  align-content: start;
+  gap: 0.125rem;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  /* The emoji font, so the grid does not fall back to whatever the panel inherited. */
+  font-family:
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
 }
 
 /*
@@ -361,40 +370,40 @@
  * text-sized glyph needs less room than an emoji.
  */
 .fi-arte-characters-grid {
-    grid-template-columns: repeat(auto-fill, minmax(1.75rem, 1fr));
-    font-family: inherit;
+  grid-template-columns: repeat(auto-fill, minmax(1.75rem, 1fr));
+  font-family: inherit;
 }
 
 .fi-arte-emoji-item,
 .fi-arte-characters-item {
-    aspect-ratio: 1;
-    border-radius: 0.375rem;
-    font-size: 1.25rem;
-    line-height: 1;
-    cursor: pointer;
+  aspect-ratio: 1;
+  border-radius: 0.375rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .fi-arte-emoji-item:hover,
 .fi-arte-characters-item:hover,
 .fi-arte-emoji-item:focus-visible,
 .fi-arte-characters-item:focus-visible {
-    background-color: rgba(9, 9, 11, 0.06);
-    outline: none;
+  background-color: rgba(9, 9, 11, 0.06);
+  outline: none;
 }
 
 .fi-arte-emoji-item:hover:where(.dark, .dark *),
 .fi-arte-characters-item:hover:where(.dark, .dark *),
 .fi-arte-emoji-item:focus-visible:where(.dark, .dark *),
 .fi-arte-characters-item:focus-visible:where(.dark, .dark *) {
-    background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .fi-arte-emoji-empty,
 .fi-arte-characters-empty {
-    padding-block: 1rem;
-    text-align: center;
-    font-size: 0.8125rem;
-    color: var(--gray-500, #71717a);
+  padding-block: 1rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--gray-500, #71717a);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -408,13 +417,13 @@
  * above the editor and below Filament's modals, the same band the emoji picker sits in.
  */
 .fi-arte-slash {
-    position: fixed;
-    z-index: 40;
-    /* Narrower than the panel is possible on a phone; the menu shrinks rather than
+  position: fixed;
+  z-index: 40;
+  /* Narrower than the panel is possible on a phone; the menu shrinks rather than
        hanging off the edge. */
-    width: min(16rem, calc(100vw - 1rem));
-    max-height: 20rem;
-    /*
+  width: min(16rem, calc(100vw - 1rem));
+  max-height: 20rem;
+  /*
      * The shell and the scrolling are two elements rather than one, and the corners are the
      * reason. A scrollbar is painted inside the border box and a `border-radius` does not
      * clip it, so a rounded panel that scrolls itself draws a straight bar across its own
@@ -427,64 +436,64 @@
      * child refuses to shrink below its content, and the cap above would be the panel's own
      * problem rather than the list's.
      */
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 0.375rem;
-    border-radius: 0.75rem;
-    border: 1px solid var(--fi-arte-slash-border, rgb(228 228 231));
-    background-color: var(--fi-arte-slash-bg, #fff);
-    box-shadow:
-        0 10px 15px -3px rgb(0 0 0 / 0.1),
-        0 4px 6px -4px rgb(0 0 0 / 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.375rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--fi-arte-slash-border, rgb(228 228 231));
+  background-color: var(--fi-arte-slash-bg, #fff);
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 .fi-arte-slash-list {
-    /*
+  /*
      * `min-height: 0` for the reason above: it is what allows this to be shorter than the
      * list inside it, which is the whole of the scrolling.
      */
-    min-height: 0;
-    overflow-y: auto;
-    /*
+  min-height: 0;
+  overflow-y: auto;
+  /*
      * Said out loud rather than left alone, the same as the toolbar dropdowns: once one
      * axis is anything but `visible`, the specification computes the other from `visible`
      * to `auto`, and a menu that can scroll sideways is one that will eventually be caught
      * doing it - a label a fraction too wide, a font that loaded late.
      */
-    overflow-x: hidden;
-    overscroll-behavior: contain;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
 }
 
 .fi-arte-slash:where(.dark, .dark *) {
-    --fi-arte-slash-border: rgb(63 63 70);
-    --fi-arte-slash-bg: rgb(24 24 27);
+  --fi-arte-slash-border: rgb(63 63 70);
+  --fi-arte-slash-bg: rgb(24 24 27);
 }
 
 .fi-arte-slash-group + .fi-arte-slash-group {
-    margin-top: 0.375rem;
+  margin-top: 0.375rem;
 }
 
 .fi-arte-slash-group-label {
-    padding: 0.375rem 0.5rem 0.25rem;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--fi-arte-slash-muted, rgb(113 113 122));
+  padding: 0.375rem 0.5rem 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fi-arte-slash-muted, rgb(113 113 122));
 }
 
 .fi-arte-slash-item {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.375rem 0.5rem;
-    border-radius: 0.5rem;
-    text-align: start;
-    font-size: 0.875rem;
-    color: inherit;
-    cursor: pointer;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.5rem;
+  text-align: start;
+  font-size: 0.875rem;
+  color: inherit;
+  cursor: pointer;
 }
 
 /*
@@ -492,41 +501,41 @@
  * so there is one active row rather than two things competing to look chosen.
  */
 .fi-arte-slash-item-active {
-    background-color: var(--fi-arte-slash-active, rgb(244 244 245));
+  background-color: var(--fi-arte-slash-active, rgb(244 244 245));
 }
 
 .fi-arte-slash-item-active:where(.dark, .dark *) {
-    --fi-arte-slash-active: rgb(39 39 42);
+  --fi-arte-slash-active: rgb(39 39 42);
 }
 
 .fi-arte-slash-item-icon {
-    display: flex;
-    flex-shrink: 0;
-    color: var(--fi-arte-slash-muted, rgb(113 113 122));
+  display: flex;
+  flex-shrink: 0;
+  color: var(--fi-arte-slash-muted, rgb(113 113 122));
 }
 
 .fi-arte-slash-item-icon svg {
-    width: 1.25rem;
-    height: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .fi-arte-slash-item-label {
-    flex: 1 1 auto;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fi-arte-slash-empty {
-    padding: 0.75rem 0.5rem;
-    font-size: 0.875rem;
-    color: var(--fi-arte-slash-muted, rgb(113 113 122));
+  padding: 0.75rem 0.5rem;
+  font-size: 0.875rem;
+  color: var(--fi-arte-slash-muted, rgb(113 113 122));
 }
 
 .fi-arte-slash:where(.dark, .dark *) .fi-arte-slash-group-label,
 .fi-arte-slash:where(.dark, .dark *) .fi-arte-slash-item-icon,
 .fi-arte-slash:where(.dark, .dark *) .fi-arte-slash-empty {
-    --fi-arte-slash-muted: rgb(161 161 170);
+  --fi-arte-slash-muted: rgb(161 161 170);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -543,50 +552,50 @@
  * called the same thing is exactly where a mention menu is worth having.
  */
 .fi-arte-mention-menu {
-    position: fixed;
-    z-index: 40;
-    /* Narrower than the panel is possible on a phone; the menu shrinks rather than hanging
+  position: fixed;
+  z-index: 40;
+  /* Narrower than the panel is possible on a phone; the menu shrinks rather than hanging
        off the edge. */
-    width: min(17rem, calc(100vw - 1rem));
-    /* The shell and the scrolling are two elements, for the reason `.fi-arte-slash` gives:
+  width: min(17rem, calc(100vw - 1rem));
+  /* The shell and the scrolling are two elements, for the reason `.fi-arte-slash` gives:
        a scrollbar is not clipped by a `border-radius`, and a rounded panel that scrolls
        itself draws a straight bar across its own corners. The cap is set from JavaScript,
        which is why there is no `max-height` here. */
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 0.375rem;
-    border-radius: 0.75rem;
-    border: 1px solid var(--fi-arte-mention-border, rgb(228 228 231));
-    background-color: var(--fi-arte-mention-bg, #fff);
-    box-shadow:
-        0 10px 15px -3px rgb(0 0 0 / 0.1),
-        0 4px 6px -4px rgb(0 0 0 / 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.375rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--fi-arte-mention-border, rgb(228 228 231));
+  background-color: var(--fi-arte-mention-bg, #fff);
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 .fi-arte-mention-list {
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
 }
 
 .fi-arte-mention-menu:where(.dark, .dark *) {
-    --fi-arte-mention-border: rgb(63 63 70);
-    --fi-arte-mention-bg: rgb(24 24 27);
+  --fi-arte-mention-border: rgb(63 63 70);
+  --fi-arte-mention-bg: rgb(24 24 27);
 }
 
 .fi-arte-mention-item {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.375rem 0.5rem;
-    border-radius: 0.5rem;
-    text-align: start;
-    font-size: 0.875rem;
-    color: inherit;
-    cursor: pointer;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.5rem;
+  text-align: start;
+  font-size: 0.875rem;
+  color: inherit;
+  cursor: pointer;
 }
 
 /*
@@ -594,11 +603,11 @@
  * so a second highlight would say there are two selections.
  */
 .fi-arte-mention-item-active {
-    background-color: var(--fi-arte-mention-active, rgb(244 244 245));
+  background-color: var(--fi-arte-mention-active, rgb(244 244 245));
 }
 
 .fi-arte-mention-item-active:where(.dark, .dark *) {
-    --fi-arte-mention-active: rgb(39 39 42);
+  --fi-arte-mention-active: rgb(39 39 42);
 }
 
 /*
@@ -606,56 +615,56 @@
  * per row is what makes a list of people unreadable.
  */
 .fi-arte-mention-avatar {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 9999px;
-    object-fit: cover;
-    background-color: var(--fi-arte-mention-avatar-bg, rgb(244 244 245));
-    font-size: 0.6875rem;
-    font-weight: 600;
-    line-height: 1;
-    color: var(--fi-arte-mention-muted, rgb(113 113 122));
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-color: var(--fi-arte-mention-avatar-bg, rgb(244 244 245));
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--fi-arte-mention-muted, rgb(113 113 122));
 }
 
 .fi-arte-mention-avatar:where(.dark, .dark *) {
-    --fi-arte-mention-avatar-bg: rgb(39 39 42);
+  --fi-arte-mention-avatar-bg: rgb(39 39 42);
 }
 
 .fi-arte-mention-text {
-    display: flex;
-    flex-direction: column;
-    /* `min-width: 0` and nothing else is what lets the two lines below be cut off rather
+  display: flex;
+  flex-direction: column;
+  /* `min-width: 0` and nothing else is what lets the two lines below be cut off rather
        than pushing the row wider than the panel. */
-    min-width: 0;
-    flex: 1 1 auto;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .fi-arte-mention-label,
 .fi-arte-mention-hint {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fi-arte-mention-hint {
-    font-size: 0.75rem;
-    color: var(--fi-arte-mention-muted, rgb(113 113 122));
+  font-size: 0.75rem;
+  color: var(--fi-arte-mention-muted, rgb(113 113 122));
 }
 
 .fi-arte-mention-note {
-    padding: 0.75rem 0.5rem;
-    font-size: 0.875rem;
-    color: var(--fi-arte-mention-muted, rgb(113 113 122));
+  padding: 0.75rem 0.5rem;
+  font-size: 0.875rem;
+  color: var(--fi-arte-mention-muted, rgb(113 113 122));
 }
 
 .fi-arte-mention-menu:where(.dark, .dark *) .fi-arte-mention-avatar,
 .fi-arte-mention-menu:where(.dark, .dark *) .fi-arte-mention-hint,
 .fi-arte-mention-menu:where(.dark, .dark *) .fi-arte-mention-note {
-    --fi-arte-mention-muted: rgb(161 161 170);
+  --fi-arte-mention-muted: rgb(161 161 170);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -669,7 +678,7 @@
  * cannot win the tie.
  */
 .fi-modal-window.fi-arte-image-editor-pending {
-    opacity: 0;
+  opacity: 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -692,35 +701,35 @@
  * choice.
  */
 .fi-arte-media-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    margin-bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .fi-arte-media-tab {
-    padding: 0.3125rem 0.75rem;
-    border-radius: 0.5rem;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--fi-arte-media-tab-text, rgb(82 82 91));
-    cursor: pointer;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fi-arte-media-tab-text, rgb(82 82 91));
+  cursor: pointer;
 }
 
 .fi-arte-media-tab:hover {
-    background-color: var(--fi-arte-media-tab-hover, rgb(244 244 245));
+  background-color: var(--fi-arte-media-tab-hover, rgb(244 244 245));
 }
 
 .fi-arte-media-tab.fi-active {
-    background-color: var(--fi-arte-media-tab-active, rgb(228 228 231));
-    color: var(--fi-arte-media-tab-active-text, rgb(24 24 27));
+  background-color: var(--fi-arte-media-tab-active, rgb(228 228 231));
+  color: var(--fi-arte-media-tab-active-text, rgb(24 24 27));
 }
 
 .fi-arte-media-tab:where(.dark, .dark *) {
-    --fi-arte-media-tab-text: rgb(161 161 170);
-    --fi-arte-media-tab-hover: rgb(39 39 42);
-    --fi-arte-media-tab-active: rgb(63 63 70);
-    --fi-arte-media-tab-active-text: rgb(250 250 250);
+  --fi-arte-media-tab-text: rgb(161 161 170);
+  --fi-arte-media-tab-hover: rgb(39 39 42);
+  --fi-arte-media-tab-active: rgb(63 63 70);
+  --fi-arte-media-tab-active-text: rgb(250 250 250);
 }
 
 /*
@@ -729,22 +738,22 @@
  * as a broken library rather than as a video.
  */
 .fi-arte-media-item-sign {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    border-radius: 0.375rem;
-    background-color: var(--fi-arte-media-sign-bg, rgb(244 244 245));
-    color: var(--fi-arte-media-sign-text, rgb(113 113 122));
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.375rem;
+  background-color: var(--fi-arte-media-sign-bg, rgb(244 244 245));
+  color: var(--fi-arte-media-sign-text, rgb(113 113 122));
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .fi-arte-media-item-sign:where(.dark, .dark *) {
-    --fi-arte-media-sign-bg: rgb(39 39 42);
-    --fi-arte-media-sign-text: rgb(161 161 170);
+  --fi-arte-media-sign-bg: rgb(39 39 42);
+  --fi-arte-media-sign-text: rgb(161 161 170);
 }
 
 /*
@@ -752,41 +761,41 @@
  * than red: nothing broke, a file was simply not one this field takes.
  */
 .fi-arte-media-rejected {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    padding: 0.25rem 0.25rem 0.25rem 0.75rem;
-    border-radius: 0.5rem;
-    background-color: var(--fi-arte-media-rejected-bg, rgb(254 243 199));
-    color: var(--fi-arte-media-rejected-text, rgb(146 64 14));
-    font-size: 0.8125rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--fi-arte-media-rejected-bg, rgb(254 243 199));
+  color: var(--fi-arte-media-rejected-text, rgb(146 64 14));
+  font-size: 0.8125rem;
 }
 
 .fi-arte-media-rejected:where(.dark, .dark *) {
-    --fi-arte-media-rejected-bg: rgb(120 53 15 / 0.35);
-    --fi-arte-media-rejected-text: rgb(253 230 138);
+  --fi-arte-media-rejected-bg: rgb(120 53 15 / 0.35);
+  --fi-arte-media-rejected-text: rgb(253 230 138);
 }
 
 /* What a delete or a replacement reached: the same line as a refusal, in the colour of news
    rather than of a warning. */
 .fi-arte-media-notice {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    padding: 0.25rem 0.25rem 0.25rem 0.75rem;
-    border-radius: 0.5rem;
-    background-color: var(--fi-arte-media-notice-bg, rgb(220 252 231));
-    color: var(--fi-arte-media-notice-text, rgb(22 101 52));
-    font-size: 0.8125rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--fi-arte-media-notice-bg, rgb(220 252 231));
+  color: var(--fi-arte-media-notice-text, rgb(22 101 52));
+  font-size: 0.8125rem;
 }
 
 .fi-arte-media-notice:where(.dark, .dark *) {
-    --fi-arte-media-notice-bg: rgb(20 83 45 / 0.35);
-    --fi-arte-media-notice-text: rgb(187 247 208);
+  --fi-arte-media-notice-bg: rgb(20 83 45 / 0.35);
+  --fi-arte-media-notice-text: rgb(187 247 208);
 }
 
 /*
@@ -800,8 +809,8 @@
  * this lifts; the bar must never be squeezed by it.
  */
 .fi-arte-media-preview.fi-arte-media-preview-audio {
-    max-height: none;
-    object-fit: unset;
+  max-height: none;
+  object-fit: unset;
 }
 
 /*
@@ -814,42 +823,42 @@
  */
 .fi-arte-media-uploader,
 .fi-arte-media-replacer {
-    /* Out of the flow and invisible, but deliberately NOT clipped to a pixel: Filament loads
+  /* Out of the flow and invisible, but deliberately NOT clipped to a pixel: Filament loads
        this widget's script only once the element is on screen, and something one pixel across
        never convincingly is - so it loaded sometimes and not others, and a picture dropped in
        the wrong moment silently went nowhere.
        Real size, no opacity and no pointer events: it initialises every time, is never seen,
        and never intercepts a click meant for the library. */
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    width: 20rem;
-    height: 8rem;
-    opacity: 0;
-    pointer-events: none;
-    z-index: -1;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 20rem;
+  height: 8rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .fi-arte-media-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .fi-arte-media-header-end {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex: 1 1 16rem;
-    justify-content: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 16rem;
+  justify-content: flex-end;
 }
 
 .fi-arte-media-search {
-    flex: 1 1 auto;
-    min-width: 0;
-    max-width: 24rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 24rem;
 }
 
 /*
@@ -857,68 +866,68 @@
  * settings of a single switch, and sharing a border is how a segmented control says so.
  */
 .fi-arte-media-views {
-    display: inline-flex;
-    border-radius: 0.5rem;
-    border: 1px solid var(--fi-arte-media-border);
-    overflow: hidden;
+  display: inline-flex;
+  border-radius: 0.5rem;
+  border: 1px solid var(--fi-arte-media-border);
+  overflow: hidden;
 }
 
 .fi-arte-media-view {
-    display: inline-flex;
-    padding: 0.4375rem 0.625rem;
-    color: var(--fi-arte-media-muted);
-    cursor: pointer;
+  display: inline-flex;
+  padding: 0.4375rem 0.625rem;
+  color: var(--fi-arte-media-muted);
+  cursor: pointer;
 }
 
 .fi-arte-media-view svg {
-    width: 1.125rem;
-    height: 1.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .fi-arte-media-view + .fi-arte-media-view {
-    border-inline-start: 1px solid var(--fi-arte-media-border);
+  border-inline-start: 1px solid var(--fi-arte-media-border);
 }
 
 .fi-arte-media-view-active {
-    background-color: var(--fi-arte-media-tile);
-    color: inherit;
+  background-color: var(--fi-arte-media-tile);
+  color: inherit;
 }
 
 .fi-arte-media-filters {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
 }
 
 .fi-arte-media-filter {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--fi-arte-media-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--fi-arte-media-muted);
 }
 
 .fi-arte-media-body {
-    position: relative;
-    display: grid;
-    /* The details column is fixed and the list takes the rest: a panel that grows with the
+  position: relative;
+  display: grid;
+  /* The details column is fixed and the list takes the rest: a panel that grows with the
        dialog wastes the space the pictures need. */
-    grid-template-columns: minmax(0, 1fr) 17rem;
-    gap: 1rem;
-    align-items: start;
-    border-radius: 0.75rem;
-    /* Transparent rather than absent, so the frame that appears while a file is over the
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 1rem;
+  align-items: start;
+  border-radius: 0.75rem;
+  /* Transparent rather than absent, so the frame that appears while a file is over the
        library does not shift everything by a pixel. */
-    border: 2px dashed transparent;
-    padding: 0.25rem;
+  border: 2px dashed transparent;
+  padding: 0.25rem;
 }
 
 @media (max-width: 56rem) {
-    .fi-arte-media-body {
-        grid-template-columns: minmax(0, 1fr);
-    }
+  .fi-arte-media-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /*
@@ -926,44 +935,48 @@
  * a second place to look, sitting exactly where the pictures being compared want to be.
  */
 .fi-arte-media-dropping {
-    border-color: var(--fi-arte-media-picked);
-    background-color: color-mix(in srgb, var(--fi-arte-media-picked) 8%, transparent);
+  border-color: var(--fi-arte-media-picked);
+  background-color: color-mix(
+    in srgb,
+    var(--fi-arte-media-picked) 8%,
+    transparent
+  );
 }
 
 .fi-arte-media-drop-note {
-    position: absolute;
-    inset-block-end: 0.5rem;
-    inset-inline: 0;
-    text-align: center;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--fi-arte-media-picked);
-    pointer-events: none;
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fi-arte-media-picked);
+  pointer-events: none;
 }
 
 .fi-arte-media-main {
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
 }
 
 .fi-arte-media-folders {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
 }
 
 .fi-arte-media-folder {
-    padding: 0.25rem 0.625rem;
-    border-radius: 0.5rem;
-    border: 1px solid var(--fi-arte-media-border);
-    font-size: 0.8125rem;
-    cursor: pointer;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--fi-arte-media-border);
+  font-size: 0.8125rem;
+  cursor: pointer;
 }
 
 .fi-arte-media-folder-up {
-    font-weight: 600;
+  font-weight: 600;
 }
 
 /*
@@ -972,26 +985,26 @@
  */
 .fi-arte-media-grid,
 .fi-arte-media-rows {
-    /* The list scrolls, not the dialog: the search box above and the alt text field below stay
+  /* The list scrolls, not the dialog: the search box above and the alt text field below stay
        put while a long library is scrolled past them. */
-    max-height: 24rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 0.125rem;
+  max-height: 24rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.125rem;
 }
 
 .fi-arte-media-grid {
-    display: grid;
-    /* Auto-fill rather than a fixed column count: the dialog is wide on a desktop and narrow on
+  display: grid;
+  /* Auto-fill rather than a fixed column count: the dialog is wide on a desktop and narrow on
        a phone, and the same rule serves both without a breakpoint. */
-    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-    gap: 0.625rem;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.625rem;
 }
 
 .fi-arte-media-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
 }
 
 /*
@@ -1002,35 +1015,35 @@
  * and shorter again on every filter change, sliding the tiles out from under the pointer.
  */
 .fi-arte-media-busy {
-    opacity: 0.55;
-    transition: opacity 150ms ease-out;
+  opacity: 0.55;
+  transition: opacity 150ms ease-out;
 }
 
 .fi-arte-media-item {
-    display: flex;
-    cursor: pointer;
-    text-align: start;
-    border: 1px solid transparent;
+  display: flex;
+  cursor: pointer;
+  text-align: start;
+  border: 1px solid transparent;
 }
 
 .fi-arte-media-grid .fi-arte-media-item {
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.25rem;
-    border-radius: 0.625rem;
-    border-color: var(--fi-arte-media-border);
-    background-color: var(--fi-arte-media-bg);
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.625rem;
+  border-color: var(--fi-arte-media-border);
+  background-color: var(--fi-arte-media-bg);
 }
 
 .fi-arte-media-rows .fi-arte-media-item {
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.375rem 0.5rem;
-    border-radius: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.5rem;
 }
 
 .fi-arte-media-item:hover {
-    border-color: var(--fi-arte-media-hover);
+  border-color: var(--fi-arte-media-hover);
 }
 
 /*
@@ -1039,8 +1052,8 @@
  * looking at to decide.
  */
 .fi-arte-media-item-picked {
-    border-color: var(--fi-arte-media-picked);
-    box-shadow: 0 0 0 2px var(--fi-arte-media-picked);
+  border-color: var(--fi-arte-media-picked);
+  box-shadow: 0 0 0 2px var(--fi-arte-media-picked);
 }
 
 /*
@@ -1049,41 +1062,41 @@
  * that loses it.
  */
 .fi-arte-media-item-pending {
-    border-style: dashed;
-    border-color: var(--fi-arte-media-pending);
+  border-style: dashed;
+  border-color: var(--fi-arte-media-pending);
 }
 
 .fi-arte-media-kind {
-    flex: none;
-    width: 2.75rem;
-    padding: 0.1875rem 0;
-    border-radius: 0.375rem;
-    background-color: var(--fi-arte-media-tile);
-    color: var(--fi-arte-media-muted);
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-align: center;
+  flex: none;
+  width: 2.75rem;
+  padding: 0.1875rem 0;
+  border-radius: 0.375rem;
+  background-color: var(--fi-arte-media-tile);
+  color: var(--fi-arte-media-muted);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
 }
 
 .fi-arte-media-item-image {
-    display: block;
-    /* Contain, not cover: a library is browsed by recognising pictures, and a crop can hide the
+  display: block;
+  /* Contain, not cover: a library is browsed by recognising pictures, and a crop can hide the
        half that would have been recognised. */
-    object-fit: contain;
-    border-radius: 0.5rem;
-    background-color: var(--fi-arte-media-tile);
+  object-fit: contain;
+  border-radius: 0.5rem;
+  background-color: var(--fi-arte-media-tile);
 }
 
 .fi-arte-media-grid .fi-arte-media-item-image {
-    width: 100%;
-    aspect-ratio: 1 / 1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
 }
 
 .fi-arte-media-rows .fi-arte-media-item-image {
-    flex: none;
-    width: 3rem;
-    height: 3rem;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
 }
 
 /*
@@ -1092,112 +1105,112 @@
  * sounds, drew every tile as a flat strip.
  */
 .fi-arte-media-grid .fi-arte-media-item-sign {
-    height: auto;
-    aspect-ratio: 1 / 1;
+  height: auto;
+  aspect-ratio: 1 / 1;
 }
 
 .fi-arte-media-rows .fi-arte-media-item-sign {
-    flex: none;
-    width: 3rem;
-    height: 3rem;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
 }
 
 .fi-arte-media-item-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.0625rem;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-width: 0;
 }
 
 .fi-arte-media-item-label {
-    /* One line, clipped. File names are long, and a wrapping name would push the tiles in its
+  /* One line, clipped. File names are long, and a wrapping name would push the tiles in its
        row taller than the ones beside it. */
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 0.8125rem;
-    line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  line-height: 1.3;
 }
 
 .fi-arte-media-grid .fi-arte-media-item-label {
-    font-size: 0.75rem;
-    color: var(--fi-arte-media-muted);
+  font-size: 0.75rem;
+  color: var(--fi-arte-media-muted);
 }
 
 .fi-arte-media-item-meta {
-    font-size: 0.75rem;
-    color: var(--fi-arte-media-muted);
+  font-size: 0.75rem;
+  color: var(--fi-arte-media-muted);
 }
 
 .fi-arte-media-item-pending-note {
-    font-size: 0.6875rem;
-    line-height: 1.2;
-    font-weight: 600;
-    color: var(--fi-arte-media-pending);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--fi-arte-media-pending);
 }
 
 .fi-arte-media-rows .fi-arte-media-item-pending-note {
-    margin-inline-start: auto;
+  margin-inline-start: auto;
 }
 
 .fi-arte-media-note {
-    padding: 1rem 0;
-    text-align: center;
-    font-size: 0.875rem;
-    color: var(--fi-arte-media-muted);
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--fi-arte-media-muted);
 }
 
 .fi-arte-media-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    font-size: 0.8125rem;
-    color: var(--fi-arte-media-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--fi-arte-media-muted);
 }
 
 .fi-arte-media-count {
-    /* Never wraps under the pager: it is one short phrase, and a footer that reflows as the
+  /* Never wraps under the pager: it is one short phrase, and a footer that reflows as the
        count crosses from 9 to 10 items reads as a bug. */
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
 .fi-arte-media-pages {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
 }
 
 .fi-arte-media-page {
-    font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums;
 }
 
 .fi-arte-media-details {
-    /* Follows a long library down rather than being left behind at the top of it: the panel
+  /* Follows a long library down rather than being left behind at the top of it: the panel
        describes whatever is selected, and a description that has scrolled off screen is not
        describing anything. */
-    position: sticky;
-    top: 0;
-    border-radius: 0.75rem;
-    border: 1px solid var(--fi-arte-media-border);
-    background-color: var(--fi-arte-media-bg);
-    padding: 0.75rem;
+  position: sticky;
+  top: 0;
+  border-radius: 0.75rem;
+  border: 1px solid var(--fi-arte-media-border);
+  background-color: var(--fi-arte-media-bg);
+  padding: 0.75rem;
 }
 
 .fi-arte-media-details-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: start;
 }
 
 .fi-arte-media-preview {
-    display: block;
-    width: 100%;
-    max-height: 11rem;
-    object-fit: contain;
-    border-radius: 0.5rem;
-    background-color: var(--fi-arte-media-tile);
+  display: block;
+  width: 100%;
+  max-height: 11rem;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  background-color: var(--fi-arte-media-tile);
 }
 
 /*
@@ -1206,9 +1219,9 @@
  * left a field of nothing under a short list.
  */
 .fi-arte-media-add {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 /*
@@ -1217,35 +1230,35 @@
  * opens the dialog.
  */
 .fi-arte-media-play {
-    position: relative;
-    display: block;
-    width: 100%;
-    border-radius: 0.5rem;
-    background-color: var(--fi-arte-media-tile);
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  background-color: var(--fi-arte-media-tile);
 }
 
 .fi-arte-media-play-mark {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
 }
 
 .fi-arte-media-play-mark svg {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 9999px;
-    background-color: rgb(0 0 0 / 0.55);
-    padding: 0.625rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background-color: rgb(0 0 0 / 0.55);
+  padding: 0.625rem;
 }
 
 /* A frame has no intrinsic shape, so it is given the one a video has. */
 .fi-arte-media-preview-embed {
-    aspect-ratio: 16 / 9;
-    max-height: none;
-    border: 0;
+  aspect-ratio: 16 / 9;
+  max-height: none;
+  border: 0;
 }
 
 /*
@@ -1253,20 +1266,20 @@
  * row, so this draws the shape - and the neutral sign for an ending the card has no colour for.
  */
 .fi-arte-media-preview.fi-arte-media-preview-file {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 4 / 3;
-    background-color: var(--fi-arte-media-sign-bg, rgb(244 244 245));
-    color: var(--fi-arte-media-sign-text, rgb(113 113 122));
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  background-color: var(--fi-arte-media-sign-bg, rgb(244 244 245));
+  color: var(--fi-arte-media-sign-text, rgb(113 113 122));
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .fi-arte-media-preview-file:where(.dark, .dark *) {
-    --fi-arte-media-sign-bg: rgb(39 39 42);
-    --fi-arte-media-sign-text: rgb(161 161 170);
+  --fi-arte-media-sign-bg: rgb(39 39 42);
+  --fi-arte-media-sign-text: rgb(161 161 170);
 }
 
 /*
@@ -1274,20 +1287,20 @@
  * sentence and the column is narrow.
  */
 .fi-arte-media-describe {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--fi-arte-media-muted);
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fi-arte-media-muted);
 }
 
 .fi-arte-media-describe-saved {
-    text-transform: none;
-    letter-spacing: normal;
-    color: var(--fi-arte-media-muted);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--fi-arte-media-muted);
 }
 
 /*
@@ -1297,59 +1310,59 @@
  * up at the start and a grid there would shrink to its buttons.
  */
 .fi-arte-media-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-self: stretch;
 }
 
 .fi-arte-media-actions > .fi-btn {
-    width: 100%;
-    min-width: 0;
-    justify-content: center;
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
 }
 
 /* A label that does not fit is cut short rather than pushing its cell out of the panel. */
 .fi-arte-media-action-label {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* The last of an odd number, across both columns, so the grid ends in a full row. */
 .fi-arte-media-action-wide {
-    grid-column: 1 / -1;
+  grid-column: 1 / -1;
 }
 
 .fi-arte-media-replace-error {
-    margin: 0;
-    font-size: 0.8125rem;
-    color: var(--fi-arte-media-replace-error, rgb(185 28 28));
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--fi-arte-media-replace-error, rgb(185 28 28));
 }
 
 .fi-arte-media-replace-error:where(.dark, .dark *) {
-    --fi-arte-media-replace-error: rgb(252 165 165);
+  --fi-arte-media-replace-error: rgb(252 165 165);
 }
 
 .fi-arte-media-facts {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
 }
 
 .fi-arte-media-facts dt {
-    font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--fi-arte-media-muted);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fi-arte-media-muted);
 }
 
 .fi-arte-media-facts dd {
-    /* Long file names must wrap here rather than widen the column, which is fixed. */
-    overflow-wrap: anywhere;
-    font-weight: 500;
+  /* Long file names must wrap here rather than widen the column, which is fixed. */
+  overflow-wrap: anywhere;
+  font-weight: 500;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1365,33 +1378,33 @@
  * Its width is set in the script, because the same number decides where the corner is.
  */
 .fi-arte-find {
-    position: fixed;
-    z-index: 35;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.3125rem;
-    border-radius: 0.625rem;
-    border: 1px solid var(--gray-300, #d4d4d8);
-    background-color: var(--color-white, #fff);
-    box-shadow: 0 10px 25px rgba(9, 9, 11, 0.15);
+  position: fixed;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.3125rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--gray-300, #d4d4d8);
+  background-color: var(--color-white, #fff);
+  box-shadow: 0 10px 25px rgba(9, 9, 11, 0.15);
 }
 
 .fi-arte-find:where(.dark, .dark *) {
-    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
-    background-color: var(--gray-900, #18181b);
+  border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+  background-color: var(--gray-900, #18181b);
 }
 
 .fi-arte-find-row {
-    display: flex;
-    align-items: center;
-    gap: 0.1875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.1875rem;
 }
 
 /* The replacing half is shown by clearing `hidden`, so the row has to beat `display: none`
    only when it is on - which is what the attribute selector says instead of a class. */
 .fi-arte-find-row[hidden] {
-    display: none;
+  display: none;
 }
 
 /*
@@ -1399,47 +1412,51 @@
  * be grabbed - a window holding a text field cannot be dragged by its whole surface.
  */
 .fi-arte-find-grip {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 0.875rem;
-    height: 1.5rem;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-    color: var(--gray-400, #a1a1aa);
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.875rem;
+  height: 1.5rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  color: var(--gray-400, #a1a1aa);
 }
 
 .fi-arte-find-grip:active {
-    cursor: grabbing;
+  cursor: grabbing;
 }
 
 .fi-arte-find-grip svg {
-    width: 0.875rem;
-    height: 0.875rem;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .fi-arte-find-input {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 0.125rem 0.375rem;
-    border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
-    border-radius: 0.3125rem;
-    background-color: var(--color-white, #fff);
-    font-size: 0.8125rem;
-    line-height: 1.25rem;
-    color: inherit;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
+  border-radius: 0.3125rem;
+  background-color: var(--color-white, #fff);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: inherit;
 }
 
 .fi-arte-find-input:where(.dark, .dark *) {
-    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
-    background-color: color-mix(in oklab, var(--color-white, #fff) 5%, transparent);
+  border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 5%,
+    transparent
+  );
 }
 
 .fi-arte-find-input:focus {
-    outline: 2px solid var(--primary-500, #3b82f6);
-    outline-offset: -1px;
+  outline: 2px solid var(--primary-500, #3b82f6);
+  outline-offset: -1px;
 }
 
 /*
@@ -1447,47 +1464,47 @@
  * "10 of 12" does not shift every button beside it.
  */
 .fi-arte-find-count {
-    flex: 0 0 auto;
-    min-width: 3.25rem;
-    text-align: center;
-    font-size: 0.6875rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--gray-500, #71717a);
+  flex: 0 0 auto;
+  min-width: 3.25rem;
+  text-align: center;
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--gray-500, #71717a);
 }
 
 .fi-arte-find-count:where(.dark, .dark *) {
-    color: var(--gray-400, #a1a1aa);
+  color: var(--gray-400, #a1a1aa);
 }
 
 .fi-arte-find-step,
 .fi-arte-find-toggle,
 .fi-arte-find-action {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.3125rem;
-    color: var(--gray-500, #71717a);
-    cursor: pointer;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.3125rem;
+  color: var(--gray-500, #71717a);
+  cursor: pointer;
 }
 
 .fi-arte-find-step:hover,
 .fi-arte-find-toggle:hover,
 .fi-arte-find-action:hover {
-    background-color: color-mix(in oklab, currentColor 10%, transparent);
+  background-color: color-mix(in oklab, currentColor 10%, transparent);
 }
 
 .fi-arte-find-step {
-    width: 1.375rem;
-    height: 1.375rem;
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 .fi-arte-find-step svg {
-    width: 0.875rem;
-    height: 0.875rem;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 /*
@@ -1496,38 +1513,42 @@
  * because they are not words in any of them.
  */
 .fi-arte-find-toggle {
-    width: 1.375rem;
-    height: 1.375rem;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    line-height: 1;
+  width: 1.375rem;
+  height: 1.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .fi-arte-find-whole-word {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .fi-arte-find-toggle-on {
-    background-color: color-mix(in oklab, var(--primary-500, #3b82f6) 15%, transparent);
-    color: var(--primary-600, #2563eb);
+  background-color: color-mix(
+    in oklab,
+    var(--primary-500, #3b82f6) 15%,
+    transparent
+  );
+  color: var(--primary-600, #2563eb);
 }
 
 .fi-arte-find-toggle-on:where(.dark, .dark *) {
-    color: var(--primary-400, #60a5fa);
+  color: var(--primary-400, #60a5fa);
 }
 
 .fi-arte-find-action {
-    padding: 0 0.5rem;
-    height: 1.5rem;
-    border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
-    font-size: 0.6875rem;
-    font-weight: 500;
-    white-space: nowrap;
+  padding: 0 0.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
+  font-size: 0.6875rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .fi-arte-find-action:where(.dark, .dark *) {
-    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+  border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
 }
 
 /*
@@ -1536,20 +1557,20 @@
  * A background rather than a border, so that nothing in the text moves as hits appear.
  */
 .fi-arte-find-hit {
-    border-radius: 0.125rem;
-    background-color: var(--fi-arte-find-hit, rgba(250, 204, 21, 0.45));
+  border-radius: 0.125rem;
+  background-color: var(--fi-arte-find-hit, rgba(250, 204, 21, 0.45));
 }
 
 .fi-arte-find-hit:where(.dark, .dark *) {
-    background-color: var(--fi-arte-find-hit, rgba(250, 204, 21, 0.3));
+  background-color: var(--fi-arte-find-hit, rgba(250, 204, 21, 0.3));
 }
 
 .fi-arte-find-hit-current {
-    background-color: var(--fi-arte-find-hit-current, rgba(249, 115, 22, 0.65));
+  background-color: var(--fi-arte-find-hit-current, rgba(249, 115, 22, 0.65));
 }
 
 .fi-arte-find-hit-current:where(.dark, .dark *) {
-    background-color: var(--fi-arte-find-hit-current, rgba(249, 115, 22, 0.55));
+  background-color: var(--fi-arte-find-hit-current, rgba(249, 115, 22, 0.55));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1565,25 +1586,25 @@
 .fi-arte-invisible,
 .fi-arte-invisible-break,
 .fi-arte-invisible-paragraph {
-    --fi-arte-invisible-sign: var(--fi-arte-invisible, var(--primary-500));
+  --fi-arte-invisible-sign: var(--fi-arte-invisible, var(--primary-500));
 }
 
 .fi-arte-invisible:where(.dark, .dark *),
 .fi-arte-invisible-break:where(.dark, .dark *),
 .fi-arte-invisible-paragraph:where(.dark, .dark *) {
-    --fi-arte-invisible-sign: var(--fi-arte-invisible, var(--primary-400));
+  --fi-arte-invisible-sign: var(--fi-arte-invisible, var(--primary-400));
 }
 
 .fi-arte-invisible-space::after,
 .fi-arte-invisible-hyphen::after,
 .fi-arte-invisible-break::before,
 .fi-arte-invisible-paragraph::before {
-    color: var(--fi-arte-invisible-sign);
-    font-style: normal;
-    font-weight: 400;
-    text-decoration: none;
-    pointer-events: none;
-    user-select: none;
+  color: var(--fi-arte-invisible-sign);
+  font-style: normal;
+  font-weight: 400;
+  text-decoration: none;
+  pointer-events: none;
+  user-select: none;
 }
 
 /*
@@ -1591,15 +1612,15 @@
  * view on moves no word. Word's degree sign.
  */
 .fi-arte-invisible-space {
-    position: relative;
+  position: relative;
 }
 
 .fi-arte-invisible-space::after {
-    content: '\B0';
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    text-align: center;
+  content: '\B0';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  text-align: center;
 }
 
 /*
@@ -1607,26 +1628,26 @@
  * An inline block, so an underline or a strike through the word is not drawn through it.
  */
 .fi-arte-invisible-hyphen::after {
-    content: '\AC';
-    display: inline-block;
+  content: '\AC';
+  display: inline-block;
 }
 
 /* No width, ever: a hairline where it is, as tall as the letters round it. */
 .fi-arte-invisible-zero-width::after {
-    content: '';
-    display: inline-block;
-    block-size: 1em;
-    vertical-align: -0.15em;
-    border-inline-start: 1px dashed var(--fi-arte-invisible-sign);
-    pointer-events: none;
+  content: '';
+  display: inline-block;
+  block-size: 1em;
+  vertical-align: -0.15em;
+  border-inline-start: 1px dashed var(--fi-arte-invisible-sign);
+  pointer-events: none;
 }
 
 .fi-arte-invisible-break::before {
-    content: '\21B5';
+  content: '\21B5';
 }
 
 .fi-arte-invisible-paragraph::before {
-    content: '\B6';
+  content: '\B6';
 }
 
 /*
@@ -1637,7 +1658,7 @@
  * The separator image beside it stays; it is what lets a caret into an empty paragraph.
  */
 .fi-arte-invisible-paragraph ~ br.ProseMirror-trailingBreak {
-    display: none;
+  display: none;
 }
 
 /*
@@ -1654,13 +1675,13 @@
  * their own frame already says what they are.
  */
 .fi-arte-show-blocks {
-    --fi-arte-block-outline-color: var(--fi-arte-block-outline, var(--gray-300));
-    --fi-arte-block-label-color: var(--fi-arte-block-label, var(--gray-500));
+  --fi-arte-block-outline-color: var(--fi-arte-block-outline, var(--gray-300));
+  --fi-arte-block-label-color: var(--fi-arte-block-label, var(--gray-500));
 }
 
 .fi-arte-show-blocks:where(.dark, .dark *) {
-    --fi-arte-block-outline-color: var(--fi-arte-block-outline, var(--gray-600));
-    --fi-arte-block-label-color: var(--fi-arte-block-label, var(--gray-400));
+  --fi-arte-block-outline-color: var(--fi-arte-block-outline, var(--gray-600));
+  --fi-arte-block-label-color: var(--fi-arte-block-label, var(--gray-400));
 }
 
 .fi-arte-show-blocks p,
@@ -1681,7 +1702,7 @@
 .fi-arte-show-blocks table,
 .fi-arte-show-blocks [data-type='details'],
 .fi-arte-show-blocks .fi-arte-callout {
-    outline: 1px dashed var(--fi-arte-block-outline-color);
+  outline: 1px dashed var(--fi-arte-block-outline-color);
 }
 
 .fi-arte-show-blocks p,
@@ -1699,8 +1720,8 @@
 .fi-arte-show-blocks dl,
 .fi-arte-show-blocks dt,
 .fi-arte-show-blocks dd {
-    position: relative;
-    padding-block-start: 0.875rem;
+  position: relative;
+  padding-block-start: 0.875rem;
 }
 
 .fi-arte-show-blocks p::after,
@@ -1718,77 +1739,81 @@
 .fi-arte-show-blocks dl::after,
 .fi-arte-show-blocks dt::after,
 .fi-arte-show-blocks dd::after {
-    position: absolute;
-    inset-block-start: 0.125rem;
-    inset-inline-start: 0.25rem;
-    color: var(--fi-arte-block-label-color);
-    font: 600 0.5625rem / 1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    letter-spacing: 0.04em;
-    text-transform: none;
-    pointer-events: none;
-    user-select: none;
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0.25rem;
+  color: var(--fi-arte-block-label-color);
+  font:
+    600 0.5625rem / 1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  pointer-events: none;
+  user-select: none;
 }
 
 .fi-arte-show-blocks p::after {
-    content: 'P';
+  content: 'P';
 }
 
 .fi-arte-show-blocks h1::after {
-    content: 'H1';
+  content: 'H1';
 }
 
 .fi-arte-show-blocks h2::after {
-    content: 'H2';
+  content: 'H2';
 }
 
 .fi-arte-show-blocks h3::after {
-    content: 'H3';
+  content: 'H3';
 }
 
 .fi-arte-show-blocks h4::after {
-    content: 'H4';
+  content: 'H4';
 }
 
 .fi-arte-show-blocks h5::after {
-    content: 'H5';
+  content: 'H5';
 }
 
 .fi-arte-show-blocks h6::after {
-    content: 'H6';
+  content: 'H6';
 }
 
 .fi-arte-show-blocks blockquote::after {
-    content: 'BLOCKQUOTE';
+  content: 'BLOCKQUOTE';
 }
 
 .fi-arte-show-blocks pre::after {
-    content: 'PRE';
+  content: 'PRE';
 }
 
 .fi-arte-show-blocks ul::after {
-    content: 'UL';
+  content: 'UL';
 }
 
 .fi-arte-show-blocks ol::after {
-    content: 'OL';
+  content: 'OL';
 }
 
 .fi-arte-show-blocks li::after {
-    content: 'LI';
+  content: 'LI';
 }
 
 .fi-arte-show-blocks dl::after {
-    content: 'DL';
+  content: 'DL';
 }
 
 .fi-arte-show-blocks dt::after {
-    content: 'DT';
+  content: 'DT';
 }
 
 .fi-arte-show-blocks dd::after {
-    content: 'DD';
+  content: 'DD';
 }
-
 
 /* -------------------------------------------------------------------------- */
 /* Accessibility report                                                       */
@@ -1801,92 +1826,98 @@
  * do: inside the field it would be a column in Filament's own two-column layout.
  */
 .fi-arte-a11y {
-    position: fixed;
-    z-index: 40;
-    display: flex;
-    flex-direction: column;
-    width: 20rem;
-    max-height: 24rem;
-    border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
-    border-radius: 0.5rem;
-    background-color: var(--color-white, #fff);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-    font-size: 0.8125rem;
-    color: var(--gray-950, #09090b);
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: 20rem;
+  max-height: 24rem;
+  border: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
+  border-radius: 0.5rem;
+  background-color: var(--color-white, #fff);
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  font-size: 0.8125rem;
+  color: var(--gray-950, #09090b);
 }
 
 .fi-arte-a11y:where(.dark, .dark *) {
-    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
-    background-color: var(--gray-900, #18181b);
-    color: var(--gray-100, #f4f4f5);
+  border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+  background-color: var(--gray-900, #18181b);
+  color: var(--gray-100, #f4f4f5);
 }
 
 .fi-arte-a11y-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0.5rem 0.5rem 0.375rem;
-    border-bottom: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
-    cursor: move;
-    user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.375rem;
+  border-bottom: 1px solid var(--fi-arte-divider-color, rgba(9, 9, 11, 0.15));
+  cursor: move;
+  user-select: none;
 }
 
 .fi-arte-a11y-header:where(.dark, .dark *) {
-    border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
+  border-color: color-mix(in oklab, var(--color-white, #fff) 15%, transparent);
 }
 
 .fi-arte-a11y-grip {
-    display: inline-flex;
-    color: var(--gray-400, #a1a1aa);
+  display: inline-flex;
+  color: var(--gray-400, #a1a1aa);
 }
 
 .fi-arte-a11y-grip svg {
-    width: 0.875rem;
-    height: 0.875rem;
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .fi-arte-a11y-title {
-    flex: 1 1 auto;
-    margin: 0;
-    font-weight: 500;
+  flex: 1 1 auto;
+  margin: 0;
+  font-weight: 500;
 }
 
 .fi-arte-a11y-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 0.25rem;
-    color: var(--gray-400, #a1a1aa);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  color: var(--gray-400, #a1a1aa);
 }
 
 .fi-arte-a11y-close:hover {
-    background-color: var(--gray-100, #f4f4f5);
-    color: inherit;
+  background-color: var(--gray-100, #f4f4f5);
+  color: inherit;
 }
 
 .fi-arte-a11y-close:where(.dark, .dark *):hover {
-    background-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 10%,
+    transparent
+  );
 }
 
 .fi-arte-a11y-close svg {
-    width: 1rem;
-    height: 1rem;
+  width: 1rem;
+  height: 1rem;
 }
 
 .fi-arte-a11y-list {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 0.25rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.25rem;
 }
 
 .fi-arte-a11y-empty {
-    margin: 0;
-    padding: 0.75rem 0.5rem;
-    text-align: center;
-    color: var(--gray-500, #71717a);
+  margin: 0;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  color: var(--gray-500, #71717a);
 }
 
 /*
@@ -1895,36 +1926,40 @@
  * "Image without alt text" says how many there are and never which.
  */
 .fi-arte-a11y-finding {
-    display: flex;
-    flex-direction: column;
-    gap: 0.0625rem;
-    width: 100%;
-    padding: 0.375rem 0.5rem;
-    border-radius: 0.375rem;
-    text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.375rem;
+  text-align: start;
 }
 
 .fi-arte-a11y-finding:hover {
-    background-color: var(--gray-50, #fafafa);
+  background-color: var(--gray-50, #fafafa);
 }
 
 .fi-arte-a11y-finding:where(.dark, .dark *):hover {
-    background-color: color-mix(in oklab, var(--color-white, #fff) 8%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--color-white, #fff) 8%,
+    transparent
+  );
 }
 
 .fi-arte-a11y-rule {
-    font-weight: 500;
+  font-weight: 500;
 }
 
 .fi-arte-a11y-context {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--gray-500, #71717a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--gray-500, #71717a);
 }
 
 .fi-arte-a11y-context:where(.dark, .dark *) {
-    color: var(--gray-400, #a1a1aa);
+  color: var(--gray-400, #a1a1aa);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1945,19 +1980,19 @@
  * would be the frame answering a question that belongs to the stylesheet inside it.
  */
 .fi-arte-preview {
-    block-size: 70vh;
-    min-block-size: 20rem;
-    overflow: hidden;
-    border: 1px solid var(--gray-200, #e4e4e7);
-    border-radius: 0.5rem;
-    background-color: #fff;
+  block-size: 70vh;
+  min-block-size: 20rem;
+  overflow: hidden;
+  border: 1px solid var(--gray-200, #e4e4e7);
+  border-radius: 0.5rem;
+  background-color: #fff;
 }
 
 .fi-arte-preview-frame {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    border: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1987,8 +2022,17 @@
 .fi-arte-focus-mode dt,
 .fi-arte-focus-mode dd,
 .fi-arte-focus-mode
-    > :not(ul, ol, blockquote, dl, .tableWrapper, .fi-arte-callout, [data-type='details'], [data-type='grid']) {
-    opacity: var(--fi-arte-focus-dim, 0.3);
+  > :not(
+    ul,
+    ol,
+    blockquote,
+    dl,
+    .tableWrapper,
+    .fi-arte-callout,
+    [data-type='details'],
+    [data-type='grid']
+  ) {
+  opacity: var(--fi-arte-focus-dim, 0.3);
 }
 
 /*
@@ -1997,23 +2041,23 @@
  */
 .fi-arte-focus-mode .fi-arte-focus-current,
 .fi-arte-focus-mode .fi-arte-focus-current * {
-    opacity: 1;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .fi-arte-focus-mode p,
-    .fi-arte-focus-mode h1,
-    .fi-arte-focus-mode h2,
-    .fi-arte-focus-mode h3,
-    .fi-arte-focus-mode h4,
-    .fi-arte-focus-mode h5,
-    .fi-arte-focus-mode h6,
-    .fi-arte-focus-mode pre,
-    .fi-arte-focus-mode dt,
-    .fi-arte-focus-mode dd,
-    .fi-arte-focus-mode > * {
-        transition: opacity 150ms ease;
-    }
+  .fi-arte-focus-mode p,
+  .fi-arte-focus-mode h1,
+  .fi-arte-focus-mode h2,
+  .fi-arte-focus-mode h3,
+  .fi-arte-focus-mode h4,
+  .fi-arte-focus-mode h5,
+  .fi-arte-focus-mode h6,
+  .fi-arte-focus-mode pre,
+  .fi-arte-focus-mode dt,
+  .fi-arte-focus-mode dd,
+  .fi-arte-focus-mode > * {
+    transition: opacity 150ms ease;
+  }
 }
 
 /*
@@ -2023,5 +2067,5 @@
  * stranger than a last line that stays low.
  */
 .fi-arte-fullscreen .fi-arte-focus-mode {
-    padding-block-end: 50vh;
+  padding-block-end: 50vh;
 }

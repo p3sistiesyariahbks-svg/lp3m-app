@@ -11,7 +11,7 @@
  * made to send anything.
  */
 
-export const NAME = 'locked'
+export const NAME = 'locked';
 
 /**
  * The settings the field handed over: whether this person may lock, unlock and change locked
@@ -19,13 +19,16 @@ export const NAME = 'locked'
  * editable.
  */
 export function settingsOf(element) {
-    try {
-        const settings = JSON.parse(element?.dataset?.arteLocked ?? 'null')
+  try {
+    const settings = JSON.parse(element?.dataset?.arteLocked ?? 'null');
 
-        return { editable: settings?.editable === true, label: String(settings?.label ?? '') }
-    } catch {
-        return { editable: false, label: '' }
-    }
+    return {
+      editable: settings?.editable === true,
+      label: String(settings?.label ?? ''),
+    };
+  } catch {
+    return { editable: false, label: '' };
+  }
 }
 
 /**
@@ -33,19 +36,19 @@ export function settingsOf(element) {
  * never descended into: nothing locked lives inside a paragraph.
  */
 export function lockedParts(doc) {
-    const found = []
+  const found = [];
 
-    doc.descendants((node) => {
-        if (node.type.name === NAME) {
-            found.push(node)
+  doc.descendants((node) => {
+    if (node.type.name === NAME) {
+      found.push(node);
 
-            return false
-        }
+      return false;
+    }
 
-        return !node.isTextblock
-    })
+    return !node.isTextblock;
+  });
 
-    return found
+  return found;
 }
 
 /**
@@ -54,24 +57,24 @@ export function lockedParts(doc) {
  * same rule `LockedRegions::kept()` applies to a save.
  */
 export function keepsLockedParts(before, after) {
-    const left = lockedParts(after)
-    const parts = lockedParts(before)
+  const left = lockedParts(after);
+  const parts = lockedParts(before);
 
-    if (parts.length !== left.length) {
-        return false
+  if (parts.length !== left.length) {
+    return false;
+  }
+
+  return parts.every((part) => {
+    const index = left.findIndex((candidate) => candidate.eq(part));
+
+    if (index === -1) {
+      return false;
     }
 
-    return parts.every((part) => {
-        const index = left.findIndex((candidate) => candidate.eq(part))
+    left.splice(index, 1);
 
-        if (index === -1) {
-            return false
-        }
-
-        left.splice(index, 1)
-
-        return true
-    })
+    return true;
+  });
 }
 
 /**
@@ -81,134 +84,139 @@ export function keepsLockedParts(before, after) {
  * as `preventUpdate`; an edit that happens to select everything says nothing.
  */
 export function isLoad(tr) {
-    const [step] = tr.steps
+  const [step] = tr.steps;
 
-    return (
-        tr.getMeta('preventUpdate') !== undefined &&
-        tr.steps.length === 1 &&
-        step.from === 0 &&
-        step.to === tr.before.content.size
-    )
+  return (
+    tr.getMeta('preventUpdate') !== undefined &&
+    tr.steps.length === 1 &&
+    step.from === 0 &&
+    step.to === tr.before.content.size
+  );
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
-    const pmState = window.FilamentRichEditor?.tiptap?.pmState
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
+  const pmState = window.FilamentRichEditor?.tiptap?.pmState;
 
-    if (!tiptap || !pmState) {
-        console.error(
-            'The advanced rich editor locked parts extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap || !pmState) {
+    console.error(
+      'The advanced rich editor locked parts extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
-    }
+    return null;
+  }
 
-    const { Node, mergeAttributes } = tiptap
-    const { Plugin, PluginKey } = pmState
+  const { Node, mergeAttributes } = tiptap;
+  const { Plugin, PluginKey } = pmState;
 
-    return Node.create({
-        name: NAME,
+  return Node.create({
+    name: NAME,
 
-        group: 'block',
+    group: 'block',
 
-        content: 'block+',
+    content: 'block+',
 
-        // A paste or a lift does not carry it off with the content, and the caret stays on
-        // its side of the edge.
-        defining: true,
+    // A paste or a lift does not carry it off with the content, and the caret stays on
+    // its side of the edge.
+    defining: true,
 
-        isolating: true,
+    isolating: true,
 
-        addOptions() {
-            return { HTMLAttributes: {} }
-        },
+    addOptions() {
+      return { HTMLAttributes: {} };
+    },
 
-        parseHTML() {
-            // Above the default 50, for the reasons `callout.js` gives.
-            return [{ tag: `div[data-type="${NAME}"]`, priority: 51 }]
-        },
+    parseHTML() {
+      // Above the default 50, for the reasons `callout.js` gives.
+      return [{ tag: `div[data-type="${NAME}"]`, priority: 51 }];
+    },
 
-        renderHTML({ HTMLAttributes }) {
-            return [
-                'div',
-                mergeAttributes(this.options.HTMLAttributes, HTMLAttributes, {
-                    class: 'fi-arte-locked',
-                    'data-type': NAME,
-                }),
-                0,
-            ]
-        },
+    renderHTML({ HTMLAttributes }) {
+      return [
+        'div',
+        mergeAttributes(this.options.HTMLAttributes, HTMLAttributes, {
+          class: 'fi-arte-locked',
+          'data-type': NAME,
+        }),
+        0,
+      ];
+    },
 
+    /**
+     * The frame and the padlock, and - for somebody who may not change the part - text
+     * the browser will not put a caret into. The guard below is what refuses a change;
+     * this is what keeps a person from trying.
+     */
+    addNodeView() {
+      return () => {
+        const { editable, label } = settingsOf(this.editor.options.element);
+        const dom = document.createElement('div');
+        const contentDOM = document.createElement('div');
+
+        dom.className = 'fi-arte-locked';
+        dom.dataset.type = NAME;
+        dom.dataset.label = label;
+        contentDOM.className = 'fi-arte-locked-content';
+
+        if (!editable) {
+          dom.contentEditable = 'false';
+        }
+
+        dom.append(contentDOM);
+
+        return { dom, contentDOM };
+      };
+    },
+
+    addCommands() {
+      return {
         /**
-         * The frame and the padlock, and - for somebody who may not change the part - text
-         * the browser will not put a caret into. The guard below is what refuses a change;
-         * this is what keeps a person from trying.
+         * Locks the blocks the selection is in, or unlocks the part it is in. Unlocking
+         * takes the frame away and leaves everything it held where it was.
          */
-        addNodeView() {
-            return () => {
-                const { editable, label } = settingsOf(this.editor.options.element)
-                const dom = document.createElement('div')
-                const contentDOM = document.createElement('div')
+        toggleLock:
+          () =>
+          ({ state, tr, dispatch, commands }) => {
+            const { $from } = state.selection;
 
-                dom.className = 'fi-arte-locked'
-                dom.dataset.type = NAME
-                dom.dataset.label = label
-                contentDOM.className = 'fi-arte-locked-content'
+            for (let depth = $from.depth; depth > 0; depth--) {
+              const node = $from.node(depth);
 
-                if (!editable) {
-                    dom.contentEditable = 'false'
-                }
+              if (node.type.name !== NAME) {
+                continue;
+              }
 
-                dom.append(contentDOM)
+              if (dispatch) {
+                tr.replaceWith(
+                  $from.before(depth),
+                  $from.after(depth),
+                  node.content,
+                );
+              }
 
-                return { dom, contentDOM }
-            }
-        },
-
-        addCommands() {
-            return {
-                /**
-                 * Locks the blocks the selection is in, or unlocks the part it is in. Unlocking
-                 * takes the frame away and leaves everything it held where it was.
-                 */
-                toggleLock:
-                    () =>
-                    ({ state, tr, dispatch, commands }) => {
-                        const { $from } = state.selection
-
-                        for (let depth = $from.depth; depth > 0; depth--) {
-                            const node = $from.node(depth)
-
-                            if (node.type.name !== NAME) {
-                                continue
-                            }
-
-                            if (dispatch) {
-                                tr.replaceWith($from.before(depth), $from.after(depth), node.content)
-                            }
-
-                            return true
-                        }
-
-                        return commands.wrapIn(this.name)
-                    },
-            }
-        },
-
-        addProseMirrorPlugins() {
-            // Read off the element rather than kept from a hook: the plugins are asked for while
-            // the editor is still being built, and `options.element` is the one thing that is
-            // already there.
-            if (settingsOf(this.editor.options.element).editable) {
-                return []
+              return true;
             }
 
-            return [
-                new Plugin({
-                    key: new PluginKey('arteLocked'),
-                    filterTransaction: (tr) => !tr.docChanged || isLoad(tr) || keepsLockedParts(tr.before, tr.doc),
-                }),
-            ]
-        },
-    })
-}
+            return commands.wrapIn(this.name);
+          },
+      };
+    },
+
+    addProseMirrorPlugins() {
+      // Read off the element rather than kept from a hook: the plugins are asked for while
+      // the editor is still being built, and `options.element` is the one thing that is
+      // already there.
+      if (settingsOf(this.editor.options.element).editable) {
+        return [];
+      }
+
+      return [
+        new Plugin({
+          key: new PluginKey('arteLocked'),
+          filterTransaction: (tr) =>
+            !tr.docChanged || isLoad(tr) || keepsLockedParts(tr.before, tr.doc),
+        }),
+      ];
+    },
+  });
+};

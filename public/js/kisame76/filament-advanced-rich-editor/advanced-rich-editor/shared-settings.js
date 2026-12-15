@@ -16,64 +16,75 @@
  * dynamic `import()`, so there are no `import` statements.
  */
 
-export const STORE = 'arteSharedSettings'
+export const STORE = 'arteSharedSettings';
 
 /**
  * Fills in every setting the element names and does not carry, and keeps what it carries.
  */
-export function share(element, store = (window[STORE] ??= {}), root = document) {
-    let shared = null
+export function share(
+  element,
+  store = (window[STORE] ??= {}),
+  root = document,
+) {
+  let shared = null;
 
-    try {
-        shared = JSON.parse(element?.dataset?.arteShared ?? 'null')
-    } catch (error) {
-        console.error('The advanced rich editor could not read which settings it shares:', error)
+  try {
+    shared = JSON.parse(element?.dataset?.arteShared ?? 'null');
+  } catch (error) {
+    console.error(
+      'The advanced rich editor could not read which settings it shares:',
+      error,
+    );
 
-        return
+    return;
+  }
+
+  if (!shared) {
+    return;
+  }
+
+  for (const [name, key] of Object.entries(shared)) {
+    const carried = element.dataset[name];
+
+    if (carried !== undefined) {
+      store[key] = carried;
+
+      continue;
     }
 
-    if (!shared) {
-        return
+    const value =
+      store[key] ??
+      root.querySelector(`[data-arte-carries~="${key}"]`)?.dataset?.[name];
+
+    if (value === undefined) {
+      console.error(
+        `The advanced rich editor could not find the settings it shares as ${name}.`,
+      );
+
+      continue;
     }
 
-    for (const [name, key] of Object.entries(shared)) {
-        const carried = element.dataset[name]
-
-        if (carried !== undefined) {
-            store[key] = carried
-
-            continue
-        }
-
-        const value = store[key] ?? root.querySelector(`[data-arte-carries~="${key}"]`)?.dataset?.[name]
-
-        if (value === undefined) {
-            console.error(`The advanced rich editor could not find the settings it shares as ${name}.`)
-
-            continue
-        }
-
-        store[key] = value
-        element.dataset[name] = value
-    }
+    store[key] = value;
+    element.dataset[name] = value;
+  }
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
 
-    if (!tiptap) {
-        console.error(
-            'The advanced rich editor shared settings extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap) {
+    console.error(
+      'The advanced rich editor shared settings extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
-    }
+    return null;
+  }
 
-    return tiptap.Extension.create({
-        name: 'arteSharedSettings',
+  return tiptap.Extension.create({
+    name: 'arteSharedSettings',
 
-        onBeforeCreate() {
-            share(this.editor.options.element)
-        },
-    })
-}
+    onBeforeCreate() {
+      share(this.editor.options.element);
+    },
+  });
+};

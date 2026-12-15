@@ -11,6 +11,7 @@ use App\Models\News;
 use App\Models\Page;
 use App\Settings\AnalyticsSettings;
 use App\Settings\AppearanceSettings;
+use App\Settings\BackupSettings;
 use App\Settings\EmailSettings;
 use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
@@ -41,6 +42,12 @@ use Inertia\Response;
 use Livewire\Livewire;
 use Rankbeam\Seo\Data\SEOData;
 use Rankbeam\Seo\Facades\SEO;
+use Spatie\Backup\Notifications\Notifications\BackupHasFailedNotification;
+use Spatie\Backup\Notifications\Notifications\BackupWasSuccessfulNotification;
+use Spatie\Backup\Notifications\Notifications\CleanupHasFailedNotification;
+use Spatie\Backup\Notifications\Notifications\CleanupWasSuccessfulNotification;
+use Spatie\Backup\Notifications\Notifications\HealthyBackupWasFoundNotification;
+use Spatie\Backup\Notifications\Notifications\UnhealthyBackupWasFoundNotification;
 use Spatie\Sitemap\Tags\Url;
 
 class AppServiceProvider extends ServiceProvider
@@ -198,6 +205,26 @@ class AppServiceProvider extends ServiceProvider
                     fn (string $credentials) => json_decode($credentials, true),
                 ),
                 'analytics.cache_lifetime_in_minutes' => app(AnalyticsSettings::class)->cache_duration,
+            ]);
+
+            Config::set([
+                'backup.backup.destination.filename_prefix' => app(BackupSettings::class)->filename_prefix,
+                'backup.backup.password' => app(BackupSettings::class)->archive_password,
+                'backup.cleanup.default_strategy.keep_all_backups_for_days' => app(BackupSettings::class)->retention_period->value,
+                'backup.cleanup.default_strategy.keep_daily_backups_for_days' => 0,
+                'backup.cleanup.default_strategy.keep_weekly_backups_for_weeks' => 0,
+                'backup.cleanup.default_strategy.keep_monthly_backups_for_months' => 0,
+                'backup.cleanup.default_strategy.keep_yearly_backups_for_years' => 0,
+                'backup.cleanup.default_strategy.delete_oldest_backups_when_using_more_megabytes_than' => app(BackupSettings::class)->maximum_storage,
+                'backup.notifications.mail.to' => app(BackupSettings::class)->notification_email,
+                'backup.notifications.notifications' => [
+                    BackupHasFailedNotification::class => ['mail'],
+                    BackupWasSuccessfulNotification::class => ['mail'],
+                    CleanupHasFailedNotification::class => ['mail'],
+                    CleanupWasSuccessfulNotification::class => ['mail'],
+                    UnhealthyBackupWasFoundNotification::class => [],
+                    HealthyBackupWasFoundNotification::class => [],
+                ],
             ]);
         }
     }

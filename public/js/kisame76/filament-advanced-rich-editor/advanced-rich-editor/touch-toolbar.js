@@ -19,23 +19,27 @@
  * extension starts, finds nothing to do, and stops.
  */
 
-export const DOCKED_CLASS = 'fi-arte-docked'
+export const DOCKED_CLASS = 'fi-arte-docked';
 
 /** The class the field carries while its bar is docked. */
-export const DOCKING_CLASS = 'fi-arte-docking'
+export const DOCKING_CLASS = 'fi-arte-docking';
 
 /**
  * How much shorter than the window the visible part of the page has to be before it is a
  * keyboard rather than a browser's own bar sliding away, which is around sixty pixels.
  */
-export const KEYBOARD = 150
+export const KEYBOARD = 150;
 
 /**
  * Whether the keyboard is covering part of the window. Never while the page is zoomed in: the
  * visible part is smaller then too, and a bar docked to a zoomed view would float over the text.
  */
 export function keyboardIsUp(viewport, windowHeight) {
-    return Boolean(viewport) && Math.abs(viewport.scale - 1) < 0.01 && windowHeight - viewport.height > KEYBOARD
+  return (
+    Boolean(viewport) &&
+    Math.abs(viewport.scale - 1) < 0.01 &&
+    windowHeight - viewport.height > KEYBOARD
+  );
 }
 
 /**
@@ -43,7 +47,7 @@ export function keyboardIsUp(viewport, windowHeight) {
  * is measured in - the window's, of which the visible part is a window of its own.
  */
 export function dockedTop(viewport, barHeight) {
-    return Math.round(viewport.offsetTop + viewport.height - barHeight)
+  return Math.round(viewport.offsetTop + viewport.height - barHeight);
 }
 
 /**
@@ -53,28 +57,38 @@ export function dockedTop(viewport, barHeight) {
  * container is not asked about: it is switched off while the bar is docked.
  */
 export function capturesFixed(element, field) {
-    for (let node = element?.parentElement; node && node !== document.documentElement; node = node.parentElement) {
-        if (node === field) {
-            continue
-        }
-
-        const style = window.getComputedStyle(node)
-
-        const moved = ['transform', 'translate', 'scale', 'rotate', 'perspective', 'filter', 'backdropFilter'].some(
-            (property) => style[property] && style[property] !== 'none',
-        )
-
-        if (
-            moved ||
-            /layout|paint|strict|content/.test(style.contain ?? '') ||
-            (style.containerType && style.containerType !== 'normal') ||
-            /transform|filter|perspective/.test(style.willChange ?? '')
-        ) {
-            return true
-        }
+  for (
+    let node = element?.parentElement;
+    node && node !== document.documentElement;
+    node = node.parentElement
+  ) {
+    if (node === field) {
+      continue;
     }
 
-    return false
+    const style = window.getComputedStyle(node);
+
+    const moved = [
+      'transform',
+      'translate',
+      'scale',
+      'rotate',
+      'perspective',
+      'filter',
+      'backdropFilter',
+    ].some((property) => style[property] && style[property] !== 'none');
+
+    if (
+      moved ||
+      /layout|paint|strict|content/.test(style.contain ?? '') ||
+      (style.containerType && style.containerType !== 'normal') ||
+      /transform|filter|perspective/.test(style.willChange ?? '')
+    ) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 /**
@@ -83,11 +97,14 @@ export function capturesFixed(element, field) {
  * the focus as it should, and so does the text itself.
  */
 export function keepsFocus(target, { touch, writing }) {
-    if (!touch || !writing || !target?.closest) {
-        return false
-    }
+  if (!touch || !writing || !target?.closest) {
+    return false;
+  }
 
-    return Boolean(target.closest('button')) && !target.closest('input, textarea, select, [contenteditable="true"]')
+  return (
+    Boolean(target.closest('button')) &&
+    !target.closest('input, textarea, select, [contenteditable="true"]')
+  );
 }
 
 /**
@@ -95,92 +112,102 @@ export function keepsFocus(target, { touch, writing }) {
  * through a tap on its buttons. Returns what stops both.
  */
 export function watch(toolbar, editor, viewport = window.visualViewport) {
-    const field = toolbar?.closest('.fi-fo-rich-editor')
+  const field = toolbar?.closest('.fi-fo-rich-editor');
 
-    if (!field || !viewport) {
-        return () => {}
+  if (!field || !viewport) {
+    return () => {};
+  }
+
+  let spacer = null;
+  let frame = null;
+  let touch = false;
+
+  const undock = () => {
+    if (spacer === null) {
+      return;
     }
 
-    let spacer = null
-    let frame = null
-    let touch = false
+    spacer.remove();
+    spacer = null;
+    toolbar.classList.remove(DOCKED_CLASS);
+    toolbar.style.removeProperty('--fi-arte-docked-top');
+    field.classList.remove(DOCKING_CLASS);
+  };
 
-    const undock = () => {
-        if (spacer === null) {
-            return
-        }
+  const update = () => {
+    frame = null;
 
-        spacer.remove()
-        spacer = null
-        toolbar.classList.remove(DOCKED_CLASS)
-        toolbar.style.removeProperty('--fi-arte-docked-top')
-        field.classList.remove(DOCKING_CLASS)
+    // Anywhere in the field, not only the text: a menu of the bar takes the focus while it
+    // is open, and the bar must not jump back to the top of the field under the finger.
+    const writing =
+      keyboardIsUp(viewport, window.innerHeight) &&
+      field.contains(document.activeElement);
+
+    if (!writing || (spacer === null && capturesFixed(toolbar, field))) {
+      undock();
+
+      return;
     }
 
-    const update = () => {
-        frame = null
-
-        // Anywhere in the field, not only the text: a menu of the bar takes the focus while it
-        // is open, and the bar must not jump back to the top of the field under the finger.
-        const writing = keyboardIsUp(viewport, window.innerHeight) && field.contains(document.activeElement)
-
-        if (!writing || (spacer === null && capturesFixed(toolbar, field))) {
-            undock()
-
-            return
-        }
-
-        if (spacer === null) {
-            // Holds the bar's place, so the text does not move up by its height the moment
-            // it leaves.
-            spacer = document.createElement('div')
-            spacer.setAttribute('aria-hidden', 'true')
-            spacer.style.blockSize = `${toolbar.offsetHeight}px`
-            toolbar.before(spacer)
-            field.classList.add(DOCKING_CLASS)
-            toolbar.classList.add(DOCKED_CLASS)
-        }
-
-        toolbar.style.setProperty('--fi-arte-docked-top', `${dockedTop(viewport, toolbar.offsetHeight)}px`)
+    if (spacer === null) {
+      // Holds the bar's place, so the text does not move up by its height the moment
+      // it leaves.
+      spacer = document.createElement('div');
+      spacer.setAttribute('aria-hidden', 'true');
+      spacer.style.blockSize = `${toolbar.offsetHeight}px`;
+      toolbar.before(spacer);
+      field.classList.add(DOCKING_CLASS);
+      toolbar.classList.add(DOCKED_CLASS);
     }
 
-    // Once a frame however many events arrive: the visible part of the page reports every
-    // pixel of a scroll.
-    const schedule = () => {
-        frame ??= requestAnimationFrame(update)
+    toolbar.style.setProperty(
+      '--fi-arte-docked-top',
+      `${dockedTop(viewport, toolbar.offsetHeight)}px`,
+    );
+  };
+
+  // Once a frame however many events arrive: the visible part of the page reports every
+  // pixel of a scroll.
+  const schedule = () => {
+    frame ??= requestAnimationFrame(update);
+  };
+
+  const onPointerDown = (event) => {
+    touch = event.pointerType === 'touch' || event.pointerType === 'pen';
+  };
+
+  const onMouseDown = (event) => {
+    if (
+      keepsFocus(event.target, {
+        touch,
+        writing: editor.view?.hasFocus?.() === true,
+      })
+    ) {
+      event.preventDefault();
+    }
+  };
+
+  viewport.addEventListener('resize', schedule);
+  viewport.addEventListener('scroll', schedule);
+  field.addEventListener('focusin', schedule);
+  field.addEventListener('focusout', schedule);
+  field.addEventListener('pointerdown', onPointerDown, true);
+  field.addEventListener('mousedown', onMouseDown, true);
+
+  return () => {
+    viewport.removeEventListener('resize', schedule);
+    viewport.removeEventListener('scroll', schedule);
+    field.removeEventListener('focusin', schedule);
+    field.removeEventListener('focusout', schedule);
+    field.removeEventListener('pointerdown', onPointerDown, true);
+    field.removeEventListener('mousedown', onMouseDown, true);
+
+    if (frame !== null) {
+      cancelAnimationFrame(frame);
     }
 
-    const onPointerDown = (event) => {
-        touch = event.pointerType === 'touch' || event.pointerType === 'pen'
-    }
-
-    const onMouseDown = (event) => {
-        if (keepsFocus(event.target, { touch, writing: editor.view?.hasFocus?.() === true })) {
-            event.preventDefault()
-        }
-    }
-
-    viewport.addEventListener('resize', schedule)
-    viewport.addEventListener('scroll', schedule)
-    field.addEventListener('focusin', schedule)
-    field.addEventListener('focusout', schedule)
-    field.addEventListener('pointerdown', onPointerDown, true)
-    field.addEventListener('mousedown', onMouseDown, true)
-
-    return () => {
-        viewport.removeEventListener('resize', schedule)
-        viewport.removeEventListener('scroll', schedule)
-        field.removeEventListener('focusin', schedule)
-        field.removeEventListener('focusout', schedule)
-        field.removeEventListener('pointerdown', onPointerDown, true)
-        field.removeEventListener('mousedown', onMouseDown, true)
-
-        if (frame !== null) {
-            cancelAnimationFrame(frame)
-        }
-
-        undock()
-    }
+    undock();
+  };
 }
 
 /**
@@ -188,52 +215,54 @@ export function watch(toolbar, editor, viewport = window.visualViewport) {
  * never finds a bar that belongs to another. See `sticky-toolbar.js`.
  */
 function toolbarOf(element) {
-    for (let node = element?.parentElement; node; node = node.parentElement) {
-        const bar = [...node.children].find((child) => child.matches('.fi-fo-rich-editor-toolbar'))
+  for (let node = element?.parentElement; node; node = node.parentElement) {
+    const bar = [...node.children].find((child) =>
+      child.matches('.fi-fo-rich-editor-toolbar'),
+    );
 
-        if (bar || node.matches('.fi-fo-rich-editor')) {
-            return bar ?? null
-        }
+    if (bar || node.matches('.fi-fo-rich-editor')) {
+      return bar ?? null;
     }
+  }
 
-    return null
+  return null;
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
 
-    if (!tiptap) {
-        console.error(
-            'The advanced rich editor touch toolbar extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap) {
+    console.error(
+      'The advanced rich editor touch toolbar extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
-    }
+    return null;
+  }
 
-    const { Extension } = tiptap
+  const { Extension } = tiptap;
 
-    return Extension.create({
-        name: 'arteTouchToolbar',
+  return Extension.create({
+    name: 'arteTouchToolbar',
 
-        addStorage() {
-            return { stop: null }
-        },
+    addStorage() {
+      return { stop: null };
+    },
 
-        onCreate() {
-            if (!window.matchMedia?.('(pointer: coarse)').matches) {
-                return
-            }
+    onCreate() {
+      if (!window.matchMedia?.('(pointer: coarse)').matches) {
+        return;
+      }
 
-            const toolbar = toolbarOf(this.editor.options.element)
+      const toolbar = toolbarOf(this.editor.options.element);
 
-            if (toolbar) {
-                this.storage.stop = watch(toolbar, this.editor)
-            }
-        },
+      if (toolbar) {
+        this.storage.stop = watch(toolbar, this.editor);
+      }
+    },
 
-        onDestroy() {
-            this.storage.stop?.()
-            this.storage.stop = null
-        },
-    })
-}
+    onDestroy() {
+      this.storage.stop?.();
+      this.storage.stop = null;
+    },
+  });
+};

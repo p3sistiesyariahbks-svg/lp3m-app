@@ -18,48 +18,49 @@
 // is dropped rather than kept - `loading` is on the sanitiser's allow list, so whatever is
 // kept here reaches the page.
 export const loadingHint = (value) => {
-    const loading = typeof value === 'string' ? value.trim().toLowerCase() : null
+  const loading = typeof value === 'string' ? value.trim().toLowerCase() : null;
 
-    return ['lazy', 'eager'].includes(loading) ? loading : null
-}
+  return ['lazy', 'eager'].includes(loading) ? loading : null;
+};
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
 
-    if (!tiptap) {
-        console.error(
-            'The advanced rich editor image loading hint needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap) {
+    console.error(
+      'The advanced rich editor image loading hint needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
-    }
+    return null;
+  }
 
-    const { Extension } = tiptap
+  const { Extension } = tiptap;
 
-    return Extension.create({
-        name: 'arteImageLoading',
+  return Extension.create({
+    name: 'arteImageLoading',
 
-        addGlobalAttributes() {
-            return [
-                {
-                    types: ['image'],
-                    attributes: {
-                        loading: {
-                            default: null,
+    addGlobalAttributes() {
+      return [
+        {
+          types: ['image'],
+          attributes: {
+            loading: {
+              default: null,
 
-                            parseHTML: (element) => loadingHint(element.getAttribute('loading')),
+              parseHTML: (element) =>
+                loadingHint(element.getAttribute('loading')),
 
-                            // Checked here too: a value handed to a command as data is
-                            // never parsed on its way in.
-                            renderHTML: (attributes) => {
-                                const loading = loadingHint(attributes.loading)
+              // Checked here too: a value handed to a command as data is
+              // never parsed on its way in.
+              renderHTML: (attributes) => {
+                const loading = loadingHint(attributes.loading);
 
-                                return loading === null ? {} : { loading }
-                            },
-                        },
-                    },
-                },
-            ]
+                return loading === null ? {} : { loading };
+              },
+            },
+          },
         },
-    })
-}
+      ];
+    },
+  });
+};

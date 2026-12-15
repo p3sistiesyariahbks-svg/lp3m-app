@@ -20,14 +20,14 @@
  * The gap kept between a menu and the edge it was measured against, so a menu that only just
  * fits does not end up flush with the side of the field.
  */
-export const MARGIN = 8
+export const MARGIN = 8;
 
 /**
  * How short a capped menu is allowed to get. Below this it stops being a menu and becomes a
  * sliver with a scrollbar in it - at which point the honest thing is to overhang a little and
  * let the reader scroll the field.
  */
-export const MIN_HEIGHT = 96
+export const MIN_HEIGHT = 96;
 
 /**
  * Measures the room around a menu that has just opened, and turns or caps it.
@@ -36,85 +36,89 @@ export const MIN_HEIGHT = 96
  * `trigger` and `menu` refs, and `$nextTick`.
  */
 export function positionMenu(component) {
-    // Measured from the downward position, so a menu that is already turned does not measure
-    // itself in the place the turning put it.
-    component.dropUp = false
+  // Measured from the downward position, so a menu that is already turned does not measure
+  // itself in the place the turning put it.
+  component.dropUp = false;
 
-    component.$nextTick(() => place(component))
+  component.$nextTick(() => place(component));
 }
 
 function place(component) {
-    const menu = component.$refs.menu
-    const trigger = component.$refs.trigger?.getBoundingClientRect()
+  const menu = component.$refs.menu;
+  const trigger = component.$refs.trigger?.getBoundingClientRect();
 
-    if (!trigger || !menu) {
-        return
-    }
+  if (!trigger || !menu) {
+    return;
+  }
 
-    // Unconstrained first: a cap left behind by the last opening would be what gets measured,
-    // and the menu would ratchet shorter every time.
-    menu.style.maxHeight = ''
-    menu.style.overflowY = ''
-    menu.style.insetBlockStart = ''
-    menu.style.insetBlockEnd = ''
-    menu.style.insetInlineStart = ''
+  // Unconstrained first: a cap left behind by the last opening would be what gets measured,
+  // and the menu would ratchet shorter every time.
+  menu.style.maxHeight = '';
+  menu.style.overflowY = '';
+  menu.style.insetBlockStart = '';
+  menu.style.insetBlockEnd = '';
+  menu.style.insetInlineStart = '';
 
-    if (alignWithTrigger(menu, trigger)) {
-        follow(component)
-    }
+  if (alignWithTrigger(menu, trigger)) {
+    follow(component);
+  }
 
-    // `offsetHeight` rather than the bounding box: Filament's own menus open through a
-    // transition that scales them, and a box measured mid-scale is a menu measured smaller
-    // than it is.
-    const height = menu.offsetHeight
+  // `offsetHeight` rather than the bounding box: Filament's own menus open through a
+  // transition that scales them, and a box measured mid-scale is a menu measured smaller
+  // than it is.
+  const height = menu.offsetHeight;
 
-    // The part of the page that can be seen, which with a phone's keyboard up is not the
-    // window: the keyboard covers the bottom of it, and a menu measured against the window
-    // would open into the keys.
-    const visible = window.visualViewport
-    const clip = clippingRect(menu)
-    const floor = Math.min(window.innerHeight, visible ? visible.offsetTop + visible.height : Number.POSITIVE_INFINITY, clip.bottom)
-    const ceiling = Math.max(0, visible?.offsetTop ?? 0, clip.top)
+  // The part of the page that can be seen, which with a phone's keyboard up is not the
+  // window: the keyboard covers the bottom of it, and a menu measured against the window
+  // would open into the keys.
+  const visible = window.visualViewport;
+  const clip = clippingRect(menu);
+  const floor = Math.min(
+    window.innerHeight,
+    visible ? visible.offsetTop + visible.height : Number.POSITIVE_INFINITY,
+    clip.bottom,
+  );
+  const ceiling = Math.max(0, visible?.offsetTop ?? 0, clip.top);
 
-    const below = floor - trigger.bottom - MARGIN
-    const above = trigger.top - ceiling - MARGIN
+  const below = floor - trigger.bottom - MARGIN;
+  const above = trigger.top - ceiling - MARGIN;
 
-    // Downwards unless it does not fit and there is more room the other way.
-    component.dropUp = height > below && above > below
+  // Downwards unless it does not fit and there is more room the other way.
+  component.dropUp = height > below && above > below;
 
-    if (height <= (component.dropUp ? above : below)) {
-        return
-    }
+  if (height <= (component.dropUp ? above : below)) {
+    return;
+  }
 
-    // Neither side of the trigger can hold it. Measuring one side of the trigger is the wrong
-    // question at that point: the box around it is usually roomy enough, the trigger just
-    // happens to sit in the middle of it. Squeezing the menu into the half it is on is what
-    // left this panel at a hundred pixels with its last control below the fold.
-    //
-    // So it is placed against the box instead, and capped to the box. It stops hanging off the
-    // trigger and starts being a menu that fits.
-    const wrapper = menu.offsetParent?.getBoundingClientRect()
+  // Neither side of the trigger can hold it. Measuring one side of the trigger is the wrong
+  // question at that point: the box around it is usually roomy enough, the trigger just
+  // happens to sit in the middle of it. Squeezing the menu into the half it is on is what
+  // left this panel at a hundred pixels with its last control below the fold.
+  //
+  // So it is placed against the box instead, and capped to the box. It stops hanging off the
+  // trigger and starts being a menu that fits.
+  const wrapper = menu.offsetParent?.getBoundingClientRect();
 
-    if (!wrapper) {
-        menu.style.maxHeight = `${Math.max(component.dropUp ? above : below, MIN_HEIGHT)}px`
-        menu.style.overflowY = 'auto'
+  if (!wrapper) {
+    menu.style.maxHeight = `${Math.max(component.dropUp ? above : below, MIN_HEIGHT)}px`;
+    menu.style.overflowY = 'auto';
 
-        return
-    }
+    return;
+  }
 
-    const box = floor - ceiling - 2 * MARGIN
-    const capped = Math.min(height, box)
+  const box = floor - ceiling - 2 * MARGIN;
+  const capped = Math.min(height, box);
 
-    // Against the nearer edge of the box, so it still reads as belonging to the thing that
-    // opened it rather than floating in the middle.
-    const top = component.dropUp ? floor - MARGIN - capped : ceiling + MARGIN
+  // Against the nearer edge of the box, so it still reads as belonging to the thing that
+  // opened it rather than floating in the middle.
+  const top = component.dropUp ? floor - MARGIN - capped : ceiling + MARGIN;
 
-    component.dropUp = false
+  component.dropUp = false;
 
-    menu.style.maxHeight = `${Math.max(capped, MIN_HEIGHT)}px`
-    menu.style.overflowY = capped < height ? 'auto' : ''
-    menu.style.insetBlockStart = `${top - wrapper.top}px`
-    menu.style.insetBlockEnd = 'auto'
+  menu.style.maxHeight = `${Math.max(capped, MIN_HEIGHT)}px`;
+  menu.style.overflowY = capped < height ? 'auto' : '';
+  menu.style.insetBlockStart = `${top - wrapper.top}px`;
+  menu.style.insetBlockEnd = 'auto';
 }
 
 /**
@@ -128,23 +132,23 @@ function place(component) {
  * written in, kept inside the window.
  */
 function alignWithTrigger(menu, trigger) {
-    const box = menu.offsetParent
+  const box = menu.offsetParent;
 
-    if (!box || box === menu.parentElement || !box.contains(menu)) {
-        return false
-    }
+  if (!box || box === menu.parentElement || !box.contains(menu)) {
+    return false;
+  }
 
-    const outer = box.getBoundingClientRect()
-    const width = menu.offsetWidth
-    const room = document.documentElement.clientWidth || window.innerWidth
-    const clamp = (value, low, high) => Math.max(low, Math.min(value, high))
+  const outer = box.getBoundingClientRect();
+  const width = menu.offsetWidth;
+  const room = document.documentElement.clientWidth || window.innerWidth;
+  const clamp = (value, low, high) => Math.max(low, Math.min(value, high));
 
-    menu.style.insetInlineStart =
-        window.getComputedStyle(box).direction === 'rtl'
-            ? `${outer.right - clamp(trigger.right, MARGIN + width, room - MARGIN)}px`
-            : `${clamp(trigger.left, MARGIN, room - MARGIN - width) - outer.left}px`
+  menu.style.insetInlineStart =
+    window.getComputedStyle(box).direction === 'rtl'
+      ? `${outer.right - clamp(trigger.right, MARGIN + width, room - MARGIN)}px`
+      : `${clamp(trigger.left, MARGIN, room - MARGIN - width) - outer.left}px`;
 
-    return true
+  return true;
 }
 
 /**
@@ -153,34 +157,38 @@ function alignWithTrigger(menu, trigger) {
  * once the menu has closed.
  */
 function follow(component) {
-    const { menu, trigger } = component.$refs
-    let row = null
+  const { menu, trigger } = component.$refs;
+  let row = null;
 
-    for (let node = trigger.parentElement; node && node !== menu.offsetParent; node = node.parentElement) {
-        if (/(auto|scroll)/.test(window.getComputedStyle(node).overflowX)) {
-            row = node
+  for (
+    let node = trigger.parentElement;
+    node && node !== menu.offsetParent;
+    node = node.parentElement
+  ) {
+    if (/(auto|scroll)/.test(window.getComputedStyle(node).overflowX)) {
+      row = node;
 
-            break
-        }
+      break;
+    }
+  }
+
+  if (!row || menu._arteFollowing) {
+    return;
+  }
+
+  const onScroll = () => {
+    if (!menu.isConnected || menu.offsetParent === null) {
+      row.removeEventListener('scroll', onScroll);
+      menu._arteFollowing = false;
+
+      return;
     }
 
-    if (!row || menu._arteFollowing) {
-        return
-    }
+    alignWithTrigger(menu, trigger.getBoundingClientRect());
+  };
 
-    const onScroll = () => {
-        if (!menu.isConnected || menu.offsetParent === null) {
-            row.removeEventListener('scroll', onScroll)
-            menu._arteFollowing = false
-
-            return
-        }
-
-        alignWithTrigger(menu, trigger.getBoundingClientRect())
-    }
-
-    menu._arteFollowing = true
-    row.addEventListener('scroll', onScroll, { passive: true })
+  menu._arteFollowing = true;
+  row.addEventListener('scroll', onScroll, { passive: true });
 }
 
 /**
@@ -192,15 +200,21 @@ function follow(component) {
  * whole of how a menu gets out of the toolbar's sideways scrolling row on a touch screen.
  */
 function clippingRect(element) {
-    const box = element?.offsetParent?.contains(element) ? element.offsetParent : element?.parentElement
+  const box = element?.offsetParent?.contains(element)
+    ? element.offsetParent
+    : element?.parentElement;
 
-    for (let node = box; node && node !== document.body; node = node.parentElement) {
-        const style = window.getComputedStyle(node)
+  for (
+    let node = box;
+    node && node !== document.body;
+    node = node.parentElement
+  ) {
+    const style = window.getComputedStyle(node);
 
-        if (style.overflow !== 'visible' || style.overflowY !== 'visible') {
-            return node.getBoundingClientRect()
-        }
+    if (style.overflow !== 'visible' || style.overflowY !== 'visible') {
+      return node.getBoundingClientRect();
     }
+  }
 
-    return { top: 0, bottom: window.innerHeight }
+  return { top: 0, bottom: window.innerHeight };
 }

@@ -30,7 +30,7 @@
  * treats this one key as a special case, and a bar keyed anything else would be drawn into
  * the markup and never shown.
  */
-export const TOOLBAR = 'paragraph'
+export const TOOLBAR = 'paragraph';
 
 /**
  * Whether the marks the bar offers mean anything inside a block.
@@ -40,7 +40,7 @@ export const TOOLBAR = 'paragraph'
  * declares its own code-ish block gets the same answer without being listed here.
  */
 export function allowsMarks(block) {
-    return block?.isTextblock === true && block.type?.spec?.code !== true
+  return block?.isTextblock === true && block.type?.spec?.code !== true;
 }
 
 /**
@@ -53,16 +53,16 @@ export function allowsMarks(block) {
  * to a swatch has left the editor and not yet arrived anywhere.
  */
 export function holdsInteraction(element, pressed = null) {
-    if (! element) {
-        return false
-    }
+  if (!element) {
+    return false;
+  }
 
-    const focused = element.ownerDocument?.activeElement ?? null
+  const focused = element.ownerDocument?.activeElement ?? null;
 
-    return (
-        (focused !== null && element.contains(focused)) ||
-        (pressed !== null && element.contains(pressed))
-    )
+  return (
+    (focused !== null && element.contains(focused)) ||
+    (pressed !== null && element.contains(pressed))
+  );
 }
 
 /**
@@ -86,31 +86,31 @@ export function holdsInteraction(element, pressed = null) {
  * does not even know which one.
  */
 export function selectionAllowsMarks({ doc, selection }) {
-    let allowed = false
+  let allowed = false;
 
-    for (const range of selection.ranges) {
-        if (allowed) {
-            break
-        }
-
-        doc.nodesBetween(range.$from.pos, range.$to.pos, (node) => {
-            if (allowed) {
-                return false
-            }
-
-            if (! node.isTextblock) {
-                // Not a text block, so its children still might be - a cell holds paragraphs.
-                return true
-            }
-
-            allowed = allowsMarks(node)
-
-            // Nothing inside a text block is one, whatever this answered.
-            return false
-        })
+  for (const range of selection.ranges) {
+    if (allowed) {
+      break;
     }
 
-    return allowed
+    doc.nodesBetween(range.$from.pos, range.$to.pos, (node) => {
+      if (allowed) {
+        return false;
+      }
+
+      if (!node.isTextblock) {
+        // Not a text block, so its children still might be - a cell holds paragraphs.
+        return true;
+      }
+
+      allowed = allowsMarks(node);
+
+      // Nothing inside a text block is one, whatever this answered.
+      return false;
+    });
+  }
+
+  return allowed;
 }
 
 /**
@@ -127,89 +127,91 @@ export function selectionAllowsMarks({ doc, selection }) {
  * transaction after the click removes the bar from the DOM, taking the open panel with it.
  */
 export function textToolbarVisibility({ pressed = () => null } = {}) {
-    return ({ editor, element }) => {
-        const selection = editor.state.selection
+  return ({ editor, element }) => {
+    const selection = editor.state.selection;
 
-        if (selection.empty || selection.node != null) {
-            return false
-        }
-
-        if (! selectionAllowsMarks(editor.state)) {
-            return false
-        }
-
-        return editor.isFocused || holdsInteraction(element, pressed())
+    if (selection.empty || selection.node != null) {
+      return false;
     }
+
+    if (!selectionAllowsMarks(editor.state)) {
+      return false;
+    }
+
+    return editor.isFocused || holdsInteraction(element, pressed());
+  };
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
 
-    if (! tiptap) {
-        console.error(
-            'The advanced rich editor text toolbar needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap) {
+    console.error(
+      'The advanced rich editor text toolbar needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
-    }
+    return null;
+  }
 
-    const { Extension } = tiptap
+  const { Extension } = tiptap;
 
-    return Extension.create({
-        name: 'arteTextToolbar',
+  return Extension.create({
+    name: 'arteTextToolbar',
 
-        addStorage() {
-            // What the pointer is currently pressed on, and the way to stop watching for it.
-            return { pressed: null, release: null }
-        },
+    addStorage() {
+      // What the pointer is currently pressed on, and the way to stop watching for it.
+      return { pressed: null, release: null };
+    },
 
-        /**
-         * `onCreate` rather than the extension's constructor because Filament registers the
-         * bubble menu plugins after `new Editor(...)` returns, and TipTap emits `create` a
-         * task later - so by the time this runs there is something to address the message
-         * to. A message to a plugin key nothing answers to is inert, which is what makes it
-         * safe to send without first asking whether the field was given the bar.
-         */
-        onCreate() {
-            const { editor } = this
-            const storage = this.storage
-            const owner = editor.view.dom.ownerDocument
+    /**
+     * `onCreate` rather than the extension's constructor because Filament registers the
+     * bubble menu plugins after `new Editor(...)` returns, and TipTap emits `create` a
+     * task later - so by the time this runs there is something to address the message
+     * to. A message to a plugin key nothing answers to is inert, which is what makes it
+     * safe to send without first asking whether the field was given the bar.
+     */
+    onCreate() {
+      const { editor } = this;
+      const storage = this.storage;
+      const owner = editor.view.dom.ownerDocument;
 
-            const press = (event) => {
-                storage.pressed = event.target instanceof Node ? event.target : null
-            }
+      const press = (event) => {
+        storage.pressed = event.target instanceof Node ? event.target : null;
+      };
 
-            // Let go of once the click is over. A flag left standing would hold the bar open
-            // long after the press that set it, and every later question would answer with
-            // where the pointer last happened to be.
-            const release = () => {
-                storage.pressed = null
-            }
+      // Let go of once the click is over. A flag left standing would hold the bar open
+      // long after the press that set it, and every later question would answer with
+      // where the pointer last happened to be.
+      const release = () => {
+        storage.pressed = null;
+      };
 
-            owner.addEventListener('pointerdown', press, true)
-            owner.addEventListener('pointerup', release, true)
-            owner.addEventListener('pointercancel', release, true)
+      owner.addEventListener('pointerdown', press, true);
+      owner.addEventListener('pointerup', release, true);
+      owner.addEventListener('pointercancel', release, true);
 
-            storage.release = () => {
-                owner.removeEventListener('pointerdown', press, true)
-                owner.removeEventListener('pointerup', release, true)
-                owner.removeEventListener('pointercancel', release, true)
-            }
+      storage.release = () => {
+        owner.removeEventListener('pointerdown', press, true);
+        owner.removeEventListener('pointerup', release, true);
+        owner.removeEventListener('pointercancel', release, true);
+      };
 
-            editor.view.dispatch(
-                editor.state.tr
-                    .setMeta('addToHistory', false)
-                    .setMeta(`floatingToolbar::${TOOLBAR}`, {
-                        type: 'updateOptions',
-                        options: {
-                            shouldShow: textToolbarVisibility({ pressed: () => storage.pressed }),
-                        },
-                    }),
-            )
-        },
+      editor.view.dispatch(
+        editor.state.tr
+          .setMeta('addToHistory', false)
+          .setMeta(`floatingToolbar::${TOOLBAR}`, {
+            type: 'updateOptions',
+            options: {
+              shouldShow: textToolbarVisibility({
+                pressed: () => storage.pressed,
+              }),
+            },
+          }),
+      );
+    },
 
-        onDestroy() {
-            this.storage.release?.()
-        },
-    })
-}
+    onDestroy() {
+      this.storage.release?.();
+    },
+  });
+};

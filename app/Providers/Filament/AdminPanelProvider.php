@@ -11,6 +11,7 @@ use App\Filament\Admin\Pages\ManageGeneral;
 use App\Filament\Admin\Pages\Recap;
 use App\Filament\Admin\Resources\ActivityLogs\ActivityLogResource;
 use App\Filament\Admin\Resources\Announcements\AnnouncementResource;
+use App\Filament\Admin\Resources\Backups\BackupResource;
 use App\Filament\Admin\Resources\Departments\DepartmentResource;
 use App\Filament\Admin\Resources\DocumentCategories\DocumentCategoryResource;
 use App\Filament\Admin\Resources\Documents\DocumentResource;
@@ -211,6 +212,7 @@ class AdminPanelProvider extends PanelProvider
                                     ->icon(Analytics::getNavigationIcon())
                                     ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.pages.analytics'))
                                     ->url(fn (): string => Analytics::getUrl()),
+                                ...BackupResource::getNavigationItems(),
                                 NavigationItem::make(SettingsCluster::getNavigationLabel())
                                     ->icon(SettingsCluster::getNavigationIcon())
                                     ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.settings.*'))

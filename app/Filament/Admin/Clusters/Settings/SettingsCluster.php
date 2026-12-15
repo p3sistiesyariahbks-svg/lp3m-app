@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Clusters\Settings;
 
 use App\Filament\Admin\Pages\ManageAnalytics;
 use App\Filament\Admin\Pages\ManageAppearance;
+use App\Filament\Admin\Pages\ManageBackup;
 use App\Filament\Admin\Pages\ManageEmail;
 use App\Filament\Admin\Pages\ManageGeneral;
 use App\Filament\Admin\Pages\ManageSeo;
@@ -30,6 +31,7 @@ class SettingsCluster extends Cluster
             ManageAnalytics::class,
             ManageEmail::class,
             ManageAppearance::class,
+            ManageBackup::class,
         ];
     }
 }

@@ -18,21 +18,26 @@
  * @returns {Array<{keys: string, tool: string, handler: ?string}>}
  */
 export function readBindings(element) {
-    const raw = element?.dataset?.arteShortcuts
+  const raw = element?.dataset?.arteShortcuts;
 
-    if (!raw) {
-        return []
-    }
+  if (!raw) {
+    return [];
+  }
 
-    try {
-        const bindings = JSON.parse(raw)
+  try {
+    const bindings = JSON.parse(raw);
 
-        return Array.isArray(bindings) ? bindings.filter((binding) => typeof binding?.keys === 'string') : []
-    } catch (error) {
-        console.error('The advanced rich editor could not read its keyboard shortcuts:', error)
+    return Array.isArray(bindings)
+      ? bindings.filter((binding) => typeof binding?.keys === 'string')
+      : [];
+  } catch (error) {
+    console.error(
+      'The advanced rich editor could not read its keyboard shortcuts:',
+      error,
+    );
 
-        return []
-    }
+    return [];
+  }
 }
 
 /**
@@ -41,19 +46,26 @@ export function readBindings(element) {
  * reimplemented, so a key and the button it stands for cannot drift apart.
  */
 export function runTool(element, binding) {
-    const Alpine = window.Alpine
+  const Alpine = window.Alpine;
 
-    if (!Alpine?.evaluate) {
-        console.error('The advanced rich editor needs Alpine to run a keyboard shortcut.')
+  if (!Alpine?.evaluate) {
+    console.error(
+      'The advanced rich editor needs Alpine to run a keyboard shortcut.',
+    );
 
-        return
-    }
+    return;
+  }
 
-    try {
-        Alpine.evaluate(element, binding.handler, { scope: { $event: { currentTarget: element } } })
-    } catch (error) {
-        console.error(`The advanced rich editor could not run [${binding.tool}]:`, error)
-    }
+  try {
+    Alpine.evaluate(element, binding.handler, {
+      scope: { $event: { currentTarget: element } },
+    });
+  } catch (error) {
+    console.error(
+      `The advanced rich editor could not run [${binding.tool}]:`,
+      error,
+    );
+  }
 }
 
 /**
@@ -63,49 +75,53 @@ export function runTool(element, binding) {
  * which would apply its own bold behind the editor's back.
  */
 export function keymapOf(bindings, element, isEditable, run = runTool) {
-    return Object.fromEntries(
-        bindings.map((binding) => [
-            binding.keys,
-            () => {
-                if (!isEditable()) {
-                    return false
-                }
+  return Object.fromEntries(
+    bindings.map((binding) => [
+      binding.keys,
+      () => {
+        if (!isEditable()) {
+          return false;
+        }
 
-                if (binding.handler) {
-                    run(element, binding)
-                }
+        if (binding.handler) {
+          run(element, binding);
+        }
 
-                return true
-            },
-        ]),
-    )
+        return true;
+      },
+    ]),
+  );
 }
 
 export default () => {
-    const tiptap = window.FilamentRichEditor?.tiptap?.core
+  const tiptap = window.FilamentRichEditor?.tiptap?.core;
 
-    if (!tiptap) {
-        console.error(
-            'The advanced rich editor shortcut extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
-        )
+  if (!tiptap) {
+    console.error(
+      'The advanced rich editor shortcut extension needs window.FilamentRichEditor.tiptap, which Filament did not expose.',
+    );
 
-        return null
-    }
+    return null;
+  }
 
-    const { Extension } = tiptap
+  const { Extension } = tiptap;
 
-    return Extension.create({
-        name: 'arteShortcuts',
+  return Extension.create({
+    name: 'arteShortcuts',
 
-        // Ahead of every extension that binds a key - the highest, TipTap's paragraph and
-        // link, sit at 1000 - so a key handed out here is answered here, before the extension
-        // that shipped with it is asked.
-        priority: 10000,
+    // Ahead of every extension that binds a key - the highest, TipTap's paragraph and
+    // link, sit at 1000 - so a key handed out here is answered here, before the extension
+    // that shipped with it is asked.
+    priority: 10000,
 
-        addKeyboardShortcuts() {
-            const element = this.editor.options.element
+    addKeyboardShortcuts() {
+      const element = this.editor.options.element;
 
-            return keymapOf(readBindings(element), element, () => this.editor.isEditable)
-        },
-    })
-}
+      return keymapOf(
+        readBindings(element),
+        element,
+        () => this.editor.isEditable,
+      );
+    },
+  });
+};
