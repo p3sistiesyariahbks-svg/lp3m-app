@@ -47,7 +47,7 @@ class NewsFactory extends Factory
             $news->attachTaxonomies($taxonomyIds);
 
             $news->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('thumbnails', 'public');
+                ->toMediaCollection('thumbnails');
         });
     }
 

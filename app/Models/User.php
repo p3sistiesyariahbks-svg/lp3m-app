@@ -8,6 +8,7 @@ use Cog\Laravel\Ban\Traits\Bannable;
 use Database\Factories\UserFactory;
 use Filament\Forms\Components\RichEditor\Models\Concerns\InteractsWithRichContent;
 use Filament\Forms\Components\RichEditor\Models\Contracts\HasRichContent;
+use Filament\Models\Contracts\HasAvatar;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -21,7 +22,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
 use Waguilar\FilamentGuardian\Facades\Guardian as FilamentGuardian;
 
-class User extends Authenticatable implements BannableInterface, HasMedia, HasRichContent
+class User extends Authenticatable implements BannableInterface, HasAvatar, HasMedia, HasRichContent
 {
     /** @use HasFactory<UserFactory> */
     use Bannable, HasFactory, HasRoles, HasUuids, InteractsWithMedia, InteractsWithRichContent, LogsActivity, Notifiable;
@@ -124,6 +125,23 @@ class User extends Authenticatable implements BannableInterface, HasMedia, HasRi
     public function canBeImpersonated(): bool
     {
         return ! $this->hasRole(FilamentGuardian::getSuperAdminRoleName());
+    }
+
+    /**
+     * Get the URL of the user's avatar for Filament.
+     */
+    public function getFilamentAvatarUrl(): ?string
+    {
+        return $this->getFirstMedia('avatars')?->getUrl();
+    }
+
+    /**
+     * Register the media collections for this model.
+     */
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('avatars')
+            ->useDisk('public');
     }
 
     /**

@@ -6,6 +6,9 @@ use AhmedAbdelrhman\FilamentMediaGallery\FilamentMediaGalleryPlugin;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Filament\Admin\Pages\Analytics;
 use App\Filament\Admin\Pages\Auth\EditProfile;
+use App\Filament\Admin\Pages\Auth\Login;
+use App\Filament\Admin\Pages\Auth\RequestPasswordReset;
+use App\Filament\Admin\Pages\Auth\ResetPassword;
 use App\Filament\Admin\Pages\Dashboard;
 use App\Filament\Admin\Pages\ManageGeneral;
 use App\Filament\Admin\Pages\Recap;
@@ -77,7 +80,13 @@ class AdminPanelProvider extends PanelProvider
             ->unsavedChangesAlerts()
             ->sidebarCollapsibleOnDesktop()
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->login()
+            ->login(Login::class)
+            ->passwordReset(RequestPasswordReset::class, ResetPassword::class)
+            ->profile(EditProfile::class, isSimple: false)
+            ->loginRouteSlug('login')
+            ->passwordResetRoutePrefix('password-reset')
+            ->requestPasswordResetRouteSlug('request')
+            ->resetPasswordRouteSlug('reset')
             ->colors([])
             ->icons([
                 TablesIconAlias::COLUMNS_COLLAPSE_BUTTON => Heroicon::ChevronUp,
@@ -220,7 +229,6 @@ class AdminPanelProvider extends PanelProvider
                             ]),
                     ]);
             })
-            ->profile(EditProfile::class, isSimple: false)
             ->plugins([
                 AuthDesignerPlugin::make()
                     ->defaults(fn (AuthPageConfig $config) => $config
@@ -235,9 +243,13 @@ class AdminPanelProvider extends PanelProvider
                         ->mediaSize(app(AppearanceSettings::class)->media_size)
                         ->blur(app(AppearanceSettings::class)->blur)
                     )
-                    ->login()
+                    ->login(fn (AuthPageConfig $config) => $config
+                        ->usingPage(Login::class)
+                    )
                     ->passwordReset(fn (AuthPageConfig $config) => $config
                         ->mediaPosition(MediaPosition::Left)
+                        ->usingPage(RequestPasswordReset::class)
+                        ->usingResetPage(ResetPassword::class)
                     ),
                 FilamentUnsavedChangesModalPlugin::make()
                     ->modalWidth('md')

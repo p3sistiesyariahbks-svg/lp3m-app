@@ -77,15 +77,15 @@ class RegistrationFactory extends Factory
             'reviewed_at' => null,
         ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('computer-certificate', 'local');
+                ->toMediaCollection('computer-certificate');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('skpi-certificate', 'local');
+                ->toMediaCollection('skpi-certificate');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('parental-consent-letter', 'local');
+                ->toMediaCollection('parental-consent-letter');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('id-card', 'local');
+                ->toMediaCollection('id-card');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('receipt', 'local');
+                ->toMediaCollection('receipt');
         });
     }
 
@@ -105,15 +105,15 @@ class RegistrationFactory extends Factory
             'reviewed_at' => now(),
         ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('computer-certificate', 'local');
+                ->toMediaCollection('computer-certificate');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('skpi-certificate', 'local');
+                ->toMediaCollection('skpi-certificate');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('parental-consent-letter', 'local');
+                ->toMediaCollection('parental-consent-letter');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('id-card', 'local');
+                ->toMediaCollection('id-card');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('receipt', 'local');
+                ->toMediaCollection('receipt');
         });
     }
 
@@ -133,15 +133,15 @@ class RegistrationFactory extends Factory
             'reviewed_at' => now(),
         ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('computer-certificate', 'local');
+                ->toMediaCollection('computer-certificate');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('skpi-certificate', 'local');
+                ->toMediaCollection('skpi-certificate');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('parental-consent-letter', 'local');
+                ->toMediaCollection('parental-consent-letter');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('id-card', 'local');
+                ->toMediaCollection('id-card');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('receipt', 'local');
+                ->toMediaCollection('receipt');
         });
     }
 
@@ -161,15 +161,15 @@ class RegistrationFactory extends Factory
             'reviewed_at' => now(),
         ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('computer-certificate', 'local');
+                ->toMediaCollection('computer-certificate');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('skpi-certificate', 'local');
+                ->toMediaCollection('skpi-certificate');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('parental-consent-letter', 'local');
+                ->toMediaCollection('parental-consent-letter');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('id-card', 'local');
+                ->toMediaCollection('id-card');
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('receipt', 'local');
+                ->toMediaCollection('receipt');
         });
     }
 }

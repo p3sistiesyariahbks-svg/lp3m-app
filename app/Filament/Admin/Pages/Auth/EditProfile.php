@@ -36,6 +36,7 @@ class EditProfile extends BaseEditProfile
                                 ->imageEditor()
                                 ->circleCropper()
                                 ->collection('avatars')
+                                ->multiple(false)
                                 ->disk('public')
                                 ->visibility('public')
                                 ->downloadable()
@@ -90,5 +91,10 @@ class EditProfile extends BaseEditProfile
                     ])
                     ->columns(1),
             ]);
+    }
+
+    protected function afterSave(): void
+    {
+        $this->dispatch('refresh-topbar');
     }
 }

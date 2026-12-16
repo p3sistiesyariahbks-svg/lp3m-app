@@ -28,9 +28,9 @@ class DocumentFactory extends Factory
             $document->attachTaxonomies($taxonomyIds);
 
             $document->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('documents', 'public');
+                ->toMediaCollection('documents');
             $document->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('thumbnails', 'public');
+                ->toMediaCollection('thumbnails');
         });
     }
 

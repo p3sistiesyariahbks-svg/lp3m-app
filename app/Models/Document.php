@@ -175,8 +175,11 @@ class Document extends Model implements HasMedia, Viewable
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('thumbnails')
+            ->useDisk('public')
             ->useFallbackUrl(Vite::asset('resources/images/placeholder.webp'))
             ->useFallbackPath(resource_path('images/placeholder.webp'));
+        $this->addMediaCollection('documents')
+            ->useDisk('public');
     }
 
     /**

@@ -145,6 +145,15 @@ class Announcement extends Model implements HasMedia, HasRichContent, Viewable
     }
 
     /**
+     * Register the media collections for this model.
+     */
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('rich-editor')
+            ->useDisk('public');
+    }
+
+    /**
      * Setup rich editor content.
      */
     public function setUpRichContent(): void

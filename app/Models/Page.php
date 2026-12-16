@@ -193,8 +193,11 @@ class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Vie
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('thumbnails')
+            ->useDisk('public')
             ->useFallbackUrl(Vite::asset('resources/images/placeholder.webp'))
             ->useFallbackPath(resource_path('images/placeholder.webp'));
+        $this->addMediaCollection('rich-editor')
+            ->useDisk('public');
     }
 
     /**

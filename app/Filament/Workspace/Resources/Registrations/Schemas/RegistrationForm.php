@@ -475,6 +475,7 @@ class RegistrationForm
                                                             'application/pdf',
                                                         ])
                                                         ->optimize('webp', 75)
+                                                        ->validationAttribute('receipt')
                                                         ->label('Receipt')
                                                         ->collection('receipt')
                                                         ->multiple(false)

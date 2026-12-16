@@ -18,7 +18,7 @@ class PartnerFactory extends Factory
     {
         return $this->afterCreating(function (Partner $partner): void {
             $partner->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('logos', 'public');
+                ->toMediaCollection('logos');
         });
     }
 

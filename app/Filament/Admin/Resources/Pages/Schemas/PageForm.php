@@ -144,6 +144,7 @@ class PageForm
                                         ->hiddenLabel()
                                         ->imageEditor()
                                         ->collection('thumbnails')
+                                        ->multiple(false)
                                         ->disk('public')
                                         ->visibility('public')
                                         ->downloadable()

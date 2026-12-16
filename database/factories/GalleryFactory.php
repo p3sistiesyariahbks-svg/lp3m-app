@@ -42,7 +42,7 @@ class GalleryFactory extends Factory
             $gallery->attachTaxonomies($taxonomyIds);
 
             $gallery->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('thumbnails', 'public');
+                ->toMediaCollection('thumbnails');
         });
     }
 

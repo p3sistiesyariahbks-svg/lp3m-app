@@ -18,7 +18,7 @@ class ProgramReportFactory extends Factory
     {
         return $this->afterCreating(function (ProgramReport $programReport): void {
             $programReport->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('file', 'local');
+                ->toMediaCollection('file');
         });
     }
 

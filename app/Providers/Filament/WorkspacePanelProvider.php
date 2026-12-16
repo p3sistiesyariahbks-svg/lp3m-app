@@ -4,6 +4,10 @@ namespace App\Providers\Filament;
 
 use AhmedAbdelrhman\FilamentMediaGallery\FilamentMediaGalleryPlugin;
 use App\Filament\Workspace\Pages\Auth\EditProfile;
+use App\Filament\Workspace\Pages\Auth\Login;
+use App\Filament\Workspace\Pages\Auth\Register;
+use App\Filament\Workspace\Pages\Auth\RequestPasswordReset;
+use App\Filament\Workspace\Pages\Auth\ResetPassword;
 use App\Filament\Workspace\Pages\Dashboard;
 use App\Filament\Workspace\Resources\Placements\PlacementResource;
 use App\Filament\Workspace\Resources\Programs\ProgramResource;
@@ -47,7 +51,15 @@ class WorkspacePanelProvider extends PanelProvider
             ->topNavigation()
             ->unsavedChangesAlerts()
             ->viteTheme('resources/css/filament/workspace/theme.css')
-            ->login()
+            ->login(Login::class)
+            ->registration(Register::class)
+            ->passwordReset(RequestPasswordReset::class, ResetPassword::class)
+            ->profile(EditProfile::class, isSimple: false)
+            ->loginRouteSlug('login')
+            ->registrationRouteSlug('register')
+            ->passwordResetRoutePrefix('password-reset')
+            ->requestPasswordResetRouteSlug('request')
+            ->resetPasswordRouteSlug('reset')
             ->colors([])
             ->icons([
                 TablesIconAlias::COLUMNS_COLLAPSE_BUTTON => Heroicon::ChevronUp,
@@ -93,7 +105,6 @@ class WorkspacePanelProvider extends PanelProvider
                             ]),
                     ]);
             })
-            ->profile(EditProfile::class, isSimple: false)
             ->plugins([
                 AuthDesignerPlugin::make()
                     ->defaults(fn (AuthPageConfig $config) => $config
@@ -108,9 +119,16 @@ class WorkspacePanelProvider extends PanelProvider
                         ->mediaSize(app(AppearanceSettings::class)->media_size)
                         ->blur(app(AppearanceSettings::class)->blur)
                     )
-                    ->login()
+                    ->login(fn (AuthPageConfig $config) => $config
+                        ->usingPage(Login::class)
+                    )
+                    ->registration(fn (AuthPageConfig $config) => $config
+                        ->usingPage(Register::class)
+                    )
                     ->passwordReset(fn (AuthPageConfig $config) => $config
                         ->mediaPosition(MediaPosition::Left)
+                        ->usingPage(RequestPasswordReset::class)
+                        ->usingResetPage(ResetPassword::class)
                     ),
                 FilamentUnsavedChangesModalPlugin::make()
                     ->modalWidth('md')

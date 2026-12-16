@@ -37,6 +37,7 @@ class UserForm
                                 ->imageEditor()
                                 ->circleCropper()
                                 ->collection('avatars')
+                                ->multiple(false)
                                 ->disk('public')
                                 ->visibility('public')
                                 ->downloadable()

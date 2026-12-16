@@ -19,7 +19,7 @@ class PageFactory extends Factory
     {
         return $this->afterCreating(function (Page $page): void {
             $page->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('thumbnails', 'public');
+                ->toMediaCollection('thumbnails');
         });
     }
 

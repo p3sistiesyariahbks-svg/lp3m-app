@@ -102,11 +102,11 @@ class ProgramFactory extends Factory
             'reviewed_at' => null,
         ])->afterCreating(function (Program $program): void {
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('assignment-letter', 'local');
+                ->toMediaCollection('assignment-letter');
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('reply-letter', 'local');
+                ->toMediaCollection('reply-letter');
             $program->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('documentation', 'public');
+                ->toMediaCollection('documentation');
         });
     }
 
@@ -123,11 +123,11 @@ class ProgramFactory extends Factory
             'reviewed_at' => now(),
         ])->afterCreating(function (Program $program): void {
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('assignment-letter', 'local');
+                ->toMediaCollection('assignment-letter');
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('reply-letter', 'local');
+                ->toMediaCollection('reply-letter');
             $program->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('documentation', 'public');
+                ->toMediaCollection('documentation');
         });
     }
 
@@ -144,11 +144,11 @@ class ProgramFactory extends Factory
             'reviewed_at' => now(),
         ])->afterCreating(function (Program $program): void {
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('assignment-letter', 'local');
+                ->toMediaCollection('assignment-letter');
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('reply-letter', 'local');
+                ->toMediaCollection('reply-letter');
             $program->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('documentation', 'public');
+                ->toMediaCollection('documentation');
         });
     }
 
@@ -165,11 +165,11 @@ class ProgramFactory extends Factory
             'reviewed_at' => now(),
         ])->afterCreating(function (Program $program): void {
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('assignment-letter', 'local');
+                ->toMediaCollection('assignment-letter');
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
-                ->toMediaCollection('reply-letter', 'local');
+                ->toMediaCollection('reply-letter');
             $program->addMediaFromUrl('https://picsum.photos/200/300')
-                ->toMediaCollection('documentation', 'public');
+                ->toMediaCollection('documentation');
         });
     }
 }
