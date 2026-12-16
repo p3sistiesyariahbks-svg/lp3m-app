@@ -6,6 +6,7 @@ use Filament\Actions\Action;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Flex;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
@@ -42,13 +43,20 @@ class EditProfile extends BaseEditProfile
                                 ->downloadable()
                                 ->alignCenter(),
                             Group::make([
-                                Text::make('Upload Avatar')
-                                    ->weight(FontWeight::Medium)
-                                    ->color('neutral'),
-                                Text::make('PNG, JPG up to 2MB'),
+                                Flex::make([
+                                    Text::make('Upload Avatar')
+                                        ->weight(FontWeight::Medium)
+                                        ->color('neutral')
+                                        ->grow(false),
+                                ])
+                                    ->alignCenter(),
+                                Flex::make([
+                                    Text::make('PNG, JPG up to 2MB')
+                                        ->grow(false),
+                                ])
+                                    ->alignCenter(),
                             ])
-                                ->gap(false)
-                                ->extraAttributes(['class' => 'text-center']),
+                                ->gap(false),
                         ])
                             ->dense(false),
                         $this->getNameFormComponent()
