@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Resources\Users\Schemas;
 
 use App\Enums\RoleType;
+use App\Models\Role;
 use Filament\Actions\Action;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
@@ -136,7 +137,13 @@ class UserForm
                                 'name',
                                 modifyQueryUsing: fn (Builder $query): Builder => $query->whereNot('name', RoleType::SuperAdmin),
                             )
-                            ->columns(3),
+                            ->getOptionLabelFromRecordUsing(
+                                fn (Role $record): string => RoleType::from($record->name)->getLabel()
+                            )
+                            ->getOptionDescriptionFromRecordUsing(
+                                fn (Role $record): string => RoleType::from($record->name)->getDescription()
+                            )
+                            ->columns(2),
                     ])
                     ->columns(1),
             ]);

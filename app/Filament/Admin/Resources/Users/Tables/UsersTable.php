@@ -51,6 +51,7 @@ class UsersTable
                     ->sortable(),
                 TextColumn::make('roles.name')
                     ->label('Roles')
+                    ->formatStateUsing(fn (string $state): string => RoleType::from($state)->getLabel())
                     ->badge()
                     ->separator(',')
                     ->limitList(2)
