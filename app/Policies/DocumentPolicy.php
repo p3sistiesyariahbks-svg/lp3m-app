@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Enums\RoleType;
 use App\Models\Document;
-use Filament\Facades\Filament;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
@@ -13,68 +13,111 @@ class DocumentPolicy
 {
     use HandlesAuthorization;
 
-    protected function getGuard(): ?string
-    {
-        return Filament::getCurrentPanel()?->getAuthGuard();
-    }
-
     public function viewAny(AuthUser $authUser): bool
     {
-        return $authUser->can('ViewAny:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function view(AuthUser $authUser, Document $document): bool
     {
-        return $authUser->can('View:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function create(AuthUser $authUser): bool
     {
-        return $authUser->can('Create:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function update(AuthUser $authUser, Document $document): bool
     {
-        return $authUser->can('Update:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function delete(AuthUser $authUser, Document $document): bool
     {
-        return $authUser->can('Delete:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function restore(AuthUser $authUser, Document $document): bool
     {
-        return $authUser->can('Restore:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function forceDelete(AuthUser $authUser, Document $document): bool
     {
-        return $authUser->can('ForceDelete:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function deleteAny(AuthUser $authUser): bool
     {
-        return $authUser->can('DeleteAny:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function restoreAny(AuthUser $authUser): bool
     {
-        return $authUser->can('RestoreAny:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function forceDeleteAny(AuthUser $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function replicate(AuthUser $authUser, Document $document): bool
     {
-        return $authUser->can('Replicate:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function reorder(AuthUser $authUser): bool
     {
-        return $authUser->can('Reorder:Document', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 }

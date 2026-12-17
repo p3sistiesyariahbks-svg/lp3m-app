@@ -30,7 +30,6 @@ use App\Filament\Admin\Resources\Partners\PartnerResource;
 use App\Filament\Admin\Resources\Periods\PeriodResource;
 use App\Filament\Admin\Resources\Programs\ProgramResource;
 use App\Filament\Admin\Resources\Registrations\RegistrationResource;
-use App\Filament\Admin\Resources\Roles\RoleResource;
 use App\Filament\Admin\Resources\Users\UserResource;
 use App\Models\Menu;
 use App\Models\MenuItem;
@@ -54,7 +53,6 @@ use Filament\Navigation\NavigationGroup;
 use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Enums\GridDirection;
 use Filament\Support\Enums\Platform;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\View\TablesIconAlias;
@@ -65,7 +63,6 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use Waguilar\FilamentGuardian\FilamentGuardianPlugin;
 
 use function Filament\Support\original_request;
 
@@ -201,31 +198,69 @@ class AdminPanelProvider extends PanelProvider
                             ]),
                         NavigationGroup::make('Activity')
                             ->items([
-                                ...DepartmentResource::getNavigationItems(),
-                                ...LocationResource::getNavigationItems(),
-                                ...PeriodResource::getNavigationItems(),
-                                ...RegistrationResource::getNavigationItems(),
-                                ...ProgramResource::getNavigationItems(),
+                                NavigationItem::make(DepartmentResource::getNavigationLabel())
+                                    ->icon(DepartmentResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.resources.departments.*'))
+                                    ->url(fn (): string => DepartmentResource::getUrl('index'))
+                                    ->visible(fn (): bool => DepartmentResource::canAccess()),
+                                NavigationItem::make(LocationResource::getNavigationLabel())
+                                    ->icon(LocationResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.resources.locations.*'))
+                                    ->url(fn (): string => LocationResource::getUrl('index'))
+                                    ->visible(fn (): bool => LocationResource::canAccess()),
+                                NavigationItem::make(PeriodResource::getNavigationLabel())
+                                    ->icon(PeriodResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.resources.periods.*'))
+                                    ->url(fn (): string => PeriodResource::getUrl('index'))
+                                    ->visible(fn (): bool => PeriodResource::canAccess()),
+                                NavigationItem::make(RegistrationResource::getNavigationLabel())
+                                    ->icon(RegistrationResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.resources.registrations.*'))
+                                    ->url(fn (): string => RegistrationResource::getUrl('index'))
+                                    ->visible(fn (): bool => RegistrationResource::canAccess()),
+                                NavigationItem::make(ProgramResource::getNavigationLabel())
+                                    ->icon(ProgramResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.resources.programs.*'))
+                                    ->url(fn (): string => ProgramResource::getUrl('index'))
+                                    ->visible(fn (): bool => ProgramResource::canAccess()),
                                 NavigationItem::make(Recap::getNavigationLabel())
                                     ->icon(Recap::getNavigationIcon())
                                     ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.pages.recap'))
-                                    ->url(fn (): string => Recap::getUrl()),
+                                    ->url(fn (): string => Recap::getUrl())
+                                    ->visible(fn (): bool => Recap::canAccess()),
                             ]),
                         NavigationGroup::make('Administrator')
                             ->items([
-                                ...MenuResource::getNavigationItems(),
-                                ...UserResource::getNavigationItems(),
-                                ...RoleResource::getNavigationItems(),
-                                ...ActivityLogResource::getNavigationItems(),
+                                NavigationItem::make(MenuResource::getNavigationLabel())
+                                    ->icon(MenuResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.resources.menus.*'))
+                                    ->url(fn (): string => MenuResource::getUrl('index'))
+                                    ->visible(fn (): bool => MenuResource::canAccess()),
+                                NavigationItem::make(UserResource::getNavigationLabel())
+                                    ->icon(UserResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.resources.users.*'))
+                                    ->url(fn (): string => UserResource::getUrl('index'))
+                                    ->visible(fn (): bool => UserResource::canAccess()),
+                                NavigationItem::make(ActivityLogResource::getNavigationLabel())
+                                    ->icon(ActivityLogResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.resources.activity-logs.*'))
+                                    ->url(fn (): string => ActivityLogResource::getUrl('index'))
+                                    ->visible(fn (): bool => ActivityLogResource::canAccess()),
                                 NavigationItem::make(Analytics::getNavigationLabel())
                                     ->icon(Analytics::getNavigationIcon())
                                     ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.pages.analytics'))
-                                    ->url(fn (): string => Analytics::getUrl()),
-                                ...BackupResource::getNavigationItems(),
+                                    ->url(fn (): string => Analytics::getUrl())
+                                    ->visible(fn (): bool => Analytics::canAccess()),
+                                NavigationItem::make(BackupResource::getNavigationLabel())
+                                    ->icon(BackupResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.resources.backups.*'))
+                                    ->url(fn (): string => BackupResource::getUrl('index'))
+                                    ->visible(fn (): bool => BackupResource::canAccess()),
                                 NavigationItem::make(SettingsCluster::getNavigationLabel())
                                     ->icon(SettingsCluster::getNavigationIcon())
                                     ->activeWhen(fn (): bool => original_request()->routeIs('filament.admin.settings.*'))
-                                    ->url(fn (): string => ManageGeneral::getUrl()),
+                                    ->url(fn (): string => ManageGeneral::getUrl())
+                                    ->visible(fn (): bool => ManageGeneral::canAccess()),
                             ]),
                     ]);
             })
@@ -257,53 +292,6 @@ class AdminPanelProvider extends PanelProvider
                     ->modalIconColor('warning')
                     ->stayButtonColor('gray')
                     ->leaveButtonColor('danger'),
-                FilamentGuardianPlugin::make()
-                    ->superAdmin()
-                    ->superAdminRoleName('Super Admin')
-                    ->superAdminIntercept('before')
-                    ->navigationLabel('Roles & Permissions')
-                    ->navigationIcon('heroicon-o-shield-check')
-                    ->activeNavigationIcon(null)
-                    ->navigationGroup('Administrator')
-                    ->navigationSort(0)
-                    ->navigationBadge(null)
-                    ->navigationBadgeColor(null)
-                    ->navigationParentItem(null)
-                    ->registerNavigation()
-                    ->modelLabel('Role & Permission')
-                    ->pluralModelLabel('Roles & Permissions')
-                    ->slug('roles')
-                    ->roleSectionLabel('Role Details')
-                    ->roleSectionDescription('')
-                    ->roleSectionIcon(false)
-                    ->roleSectionAside(false)
-                    ->permissionsSectionLabel('Permissions')
-                    ->permissionsSectionDescription('')
-                    ->permissionsSectionIcon(false)
-                    ->permissionsSectionAside(false)
-                    ->showResourcesTab()
-                    ->showPagesTab()
-                    ->showWidgetsTab()
-                    ->showCustomPermissionsTab()
-                    ->resourcesTabIcon(false)
-                    ->pagesTabIcon(false)
-                    ->widgetsTabIcon(false)
-                    ->customTabIcon(false)
-                    ->permissionCheckboxColumns(4)
-                    ->permissionCheckboxGridDirection(GridDirection::Column)
-                    ->collapseResourceSections(false)
-                    ->resourceSectionColumns(1)
-                    ->showResourceSectionIcon(false)
-                    ->searchIcon(null)
-                    ->permissionAssignedIcon(null)
-                    ->selectAllOnIcon(false)
-                    ->selectAllOffIcon(false)
-                    ->contentTabLabel(null)
-                    ->contentTabIcon(null)
-                    ->contentTabPosition(null)
-                    ->combineRelationManagerTabsWithContent(false)
-                    ->combineRelationManagerTabsWithContentOnView(false)
-                    ->combineRelationManagerTabsWithContentOnEdit(false),
                 FilamentMenuBuilderPlugin::make()
                     ->addLocations([
                         'header' => 'Header',

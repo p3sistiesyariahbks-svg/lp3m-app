@@ -1,0 +1,135 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Policies;
+
+use App\Enums\RoleType;
+use App\Models\Program;
+use Illuminate\Auth\Access\HandlesAuthorization;
+use Illuminate\Foundation\Auth\User as AuthUser;
+
+class ProgramPolicy
+{
+    use HandlesAuthorization;
+
+    public function viewAny(AuthUser $authUser): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function view(AuthUser $authUser, Program $program): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function create(AuthUser $authUser): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function update(AuthUser $authUser, Program $program): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function delete(AuthUser $authUser, Program $program): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function restore(AuthUser $authUser, Program $program): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function forceDelete(AuthUser $authUser, Program $program): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function deleteAny(AuthUser $authUser): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function restoreAny(AuthUser $authUser): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function forceDeleteAny(AuthUser $authUser): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function replicate(AuthUser $authUser, Program $program): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+
+    public function reorder(AuthUser $authUser): bool
+    {
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+            RoleType::User,
+        ]);
+    }
+}

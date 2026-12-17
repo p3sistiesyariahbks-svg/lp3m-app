@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Enums\RoleType;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use Waguilar\FilamentGuardian\Facades\Guardian;
 
 /**
  * @extends Factory<User>
@@ -54,8 +54,47 @@ class UserFactory extends Factory
             'email' => 'admin@domain.com',
             'password' => Hash::make('password'),
         ])->afterCreating(function (User $user): void {
-            Guardian::createSuperAdminRole('admin');
-            Guardian::assignSuperAdminTo($user, 'admin');
+            $user->assignRole(RoleType::SuperAdmin);
+        });
+    }
+
+    /**
+     * Indicate that the user is admin.
+     */
+    public function admin(): Factory
+    {
+        return $this->afterCreating(function (User $user): void {
+            $user->assignRole(RoleType::Admin);
+        });
+    }
+
+    /**
+     * Indicate that the user is operator.
+     */
+    public function operator(): Factory
+    {
+        return $this->afterCreating(function (User $user): void {
+            $user->assignRole(RoleType::Operator);
+        });
+    }
+
+    /**
+     * Indicate that the user is supervisor.
+     */
+    public function supervisor(): Factory
+    {
+        return $this->afterCreating(function (User $user): void {
+            $user->assignRole(RoleType::Supervisor);
+        });
+    }
+
+    /**
+     * Indicate that the user is user.
+     */
+    public function user(): Factory
+    {
+        return $this->afterCreating(function (User $user): void {
+            $user->assignRole(RoleType::User);
         });
     }
 }

@@ -2,12 +2,12 @@
 
 namespace App\Filament\Admin\Resources\Users\Widgets;
 
+use App\Enums\RoleType;
 use App\Filament\Admin\Resources\Users\Pages\ListUsers;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\Concerns\InteractsWithPageTable;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
-use Waguilar\FilamentGuardian\Facades\Guardian;
 
 class UserStatsOverview extends StatsOverviewWidget
 {
@@ -47,7 +47,10 @@ class UserStatsOverview extends StatsOverviewWidget
             Stat::make(
                 'Admin Users',
                 $this->getPageTableQuery()
-                    ->role(Guardian::getSuperAdminRoleName())
+                    ->role([
+                        RoleType::SuperAdmin,
+                        RoleType::Admin,
+                    ])
                     ->count()
             )
                 ->icon(Heroicon::OutlinedShieldCheck)

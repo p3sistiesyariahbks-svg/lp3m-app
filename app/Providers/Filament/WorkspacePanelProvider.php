@@ -101,7 +101,11 @@ class WorkspacePanelProvider extends PanelProvider
                         NavigationGroup::make()
                             ->items([
                                 ...ProgramResource::getNavigationItems(),
-                                ...SupervisionResource::getNavigationItems(),
+                                NavigationItem::make(SupervisionResource::getNavigationLabel())
+                                    ->icon(SupervisionResource::getNavigationIcon())
+                                    ->activeWhen(fn (): bool => original_request()->routeIs('filament.workspace.resources.supervisions.*'))
+                                    ->url(fn (): string => SupervisionResource::getUrl('index'))
+                                    ->visible(fn (): bool => SupervisionResource::canAccess()),
                             ]),
                     ]);
             })

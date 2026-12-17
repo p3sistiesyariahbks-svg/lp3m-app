@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Enums\RoleType;
 use App\Models\Page;
-use Filament\Facades\Filament;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
@@ -13,68 +13,111 @@ class PagePolicy
 {
     use HandlesAuthorization;
 
-    protected function getGuard(): ?string
-    {
-        return Filament::getCurrentPanel()?->getAuthGuard();
-    }
-
     public function viewAny(AuthUser $authUser): bool
     {
-        return $authUser->can('ViewAny:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function view(AuthUser $authUser, Page $page): bool
     {
-        return $authUser->can('View:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function create(AuthUser $authUser): bool
     {
-        return $authUser->can('Create:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function update(AuthUser $authUser, Page $page): bool
     {
-        return $authUser->can('Update:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function delete(AuthUser $authUser, Page $page): bool
     {
-        return $authUser->can('Delete:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function restore(AuthUser $authUser, Page $page): bool
     {
-        return $authUser->can('Restore:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function forceDelete(AuthUser $authUser, Page $page): bool
     {
-        return $authUser->can('ForceDelete:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function deleteAny(AuthUser $authUser): bool
     {
-        return $authUser->can('DeleteAny:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function restoreAny(AuthUser $authUser): bool
     {
-        return $authUser->can('RestoreAny:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function forceDeleteAny(AuthUser $authUser): bool
     {
-        return $authUser->can('ForceDeleteAny:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function replicate(AuthUser $authUser, Page $page): bool
     {
-        return $authUser->can('Replicate:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 
     public function reorder(AuthUser $authUser): bool
     {
-        return $authUser->can('Reorder:Page', $this->getGuard());
+        return $authUser->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Operator,
+        ]);
     }
 }

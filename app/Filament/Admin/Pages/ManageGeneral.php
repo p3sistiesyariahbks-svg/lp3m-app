@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Enums\RoleType;
 use App\Enums\SiteLanguage;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Settings\GeneralSettings;
@@ -37,6 +38,14 @@ class ManageGeneral extends SettingsPage
     protected static ?string $navigationLabel = 'General';
 
     protected static string $settings = GeneralSettings::class;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+        ]);
+    }
 
     public function form(Schema $schema): Schema
     {

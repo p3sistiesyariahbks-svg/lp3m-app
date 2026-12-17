@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Enums\RoleType;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Settings\AnalyticsSettings;
 use BackedEnum;
@@ -25,6 +26,14 @@ class ManageAnalytics extends SettingsPage
     protected static ?string $navigationLabel = 'Analytics';
 
     protected static string $settings = AnalyticsSettings::class;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+        ]);
+    }
 
     public function form(Schema $schema): Schema
     {

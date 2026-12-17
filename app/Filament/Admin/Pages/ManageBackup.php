@@ -6,6 +6,7 @@ use App\Enums\BackupFrequency;
 use App\Enums\BackupRetentionPeriod;
 use App\Enums\BackupTimeOfDay;
 use App\Enums\BackupType;
+use App\Enums\RoleType;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Settings\BackupSettings;
 use BackedEnum;
@@ -28,6 +29,14 @@ class ManageBackup extends SettingsPage
     protected static ?string $navigationLabel = 'Backup';
 
     protected static string $settings = BackupSettings::class;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+        ]);
+    }
 
     public function form(Schema $schema): Schema
     {

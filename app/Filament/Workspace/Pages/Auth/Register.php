@@ -2,8 +2,10 @@
 
 namespace App\Filament\Workspace\Pages\Auth;
 
+use App\Enums\RoleType;
 use Caresome\FilamentAuthDesigner\Pages\Auth\Register as BaseRegister;
 use Filament\Schemas\Schema;
+use Illuminate\Database\Eloquent\Model;
 
 class Register extends BaseRegister
 {
@@ -20,5 +22,13 @@ class Register extends BaseRegister
                     ->maxLength(255),
                 $this->getPasswordConfirmationFormComponent(),
             ]);
+    }
+
+    protected function handleRegistration(array $data): Model
+    {
+        $user = $this->getUserModel()::create($data);
+        $user->assignRole(RoleType::User);
+
+        return $user;
     }
 }

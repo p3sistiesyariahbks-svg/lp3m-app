@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\MailDriver;
+use App\Enums\RoleType;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Settings\EmailSettings;
 use BackedEnum;
@@ -26,6 +27,14 @@ class ManageEmail extends SettingsPage
     protected static ?string $navigationLabel = 'Email';
 
     protected static string $settings = EmailSettings::class;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+        ]);
+    }
 
     public function form(Schema $schema): Schema
     {

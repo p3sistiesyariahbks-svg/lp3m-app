@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Users\Tables;
 
+use App\Enums\RoleType;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -18,7 +19,6 @@ use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
 use STS\FilamentImpersonate\Actions\Impersonate;
-use Waguilar\FilamentGuardian\Facades\Guardian;
 
 class UsersTable
 {
@@ -102,7 +102,7 @@ class UsersTable
                         ->action(fn (User $record) => $record->ban())
                         ->successNotificationTitle('Banned')
                         ->visible(
-                            fn (User $record): bool => $record->isNotBanned() && ! Guardian::userIsSuperAdmin($record),
+                            fn (User $record): bool => $record->isNotBanned() && ! $record->hasRole(RoleType::SuperAdmin),
                         ),
                     Action::make('unban')
                         ->icon(Heroicon::CheckCircle)
@@ -114,16 +114,20 @@ class UsersTable
                         ->action(fn (User $record) => $record->unban())
                         ->successNotificationTitle('Unbanned')
                         ->visible(
-                            fn (User $record): bool => $record->isBanned() && ! Guardian::userIsSuperAdmin($record),
+                            fn (User $record): bool => $record->isBanned() && ! $record->hasRole(RoleType::SuperAdmin),
                         ),
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->visible(fn (User $record): bool => ! Guardian::userIsSuperAdmin($record)),
+                        ->disabled(fn (User $record): bool => $record->hasRole(RoleType::SuperAdmin))
+                        ->authorizationTooltip()
+                        ->authorizationMessage('The super admin cannot be edited'),
                     DeleteAction::make()
                         ->color('gray')
                         ->hiddenLabel()
-                        ->visible(fn (User $record): bool => ! Guardian::userIsSuperAdmin($record)),
+                        ->disabled(fn (User $record): bool => $record->hasRole(RoleType::SuperAdmin))
+                        ->authorizationTooltip()
+                        ->authorizationMessage('The super admin cannot be deleted'),
                 ])
                     ->buttonGroup(),
             ])
@@ -152,7 +156,7 @@ class UsersTable
                 ]),
             ])
             ->checkIfRecordIsSelectableUsing(
-                fn (User $record): bool => ! Guardian::userIsSuperAdmin($record),
+                fn (User $record): bool => ! $record->hasRole(RoleType::SuperAdmin),
             )
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('users')

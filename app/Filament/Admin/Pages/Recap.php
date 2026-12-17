@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Pages;
 
 use App\Enums\ProgramType;
 use App\Enums\RegionLevel;
+use App\Enums\RoleType;
 use App\Enums\Semester;
 use App\Filament\Admin\Widgets\OutputStatsOverview;
 use App\Filament\Admin\Widgets\ProgramTypesTable;
@@ -26,6 +27,14 @@ class Recap extends BaseDashboard
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentChartBar;
 
     protected static ?string $title = 'Recap';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+        ]);
+    }
 
     public function getColumns(): int|array
     {

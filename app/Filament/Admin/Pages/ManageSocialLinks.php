@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Enums\RoleType;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Settings\SocialLinksSettings;
 use BackedEnum;
@@ -20,6 +21,14 @@ class ManageSocialLinks extends SettingsPage
     protected static ?string $navigationLabel = 'Social Links';
 
     protected static string $settings = SocialLinksSettings::class;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+        ]);
+    }
 
     public function form(Schema $schema): Schema
     {

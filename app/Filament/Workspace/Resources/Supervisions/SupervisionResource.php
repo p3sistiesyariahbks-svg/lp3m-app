@@ -3,6 +3,7 @@
 namespace App\Filament\Workspace\Resources\Supervisions;
 
 use App\Enums\ProgramStatus;
+use App\Enums\RoleType;
 use App\Filament\Workspace\Resources\Supervisions\Pages\ListSupervisions;
 use App\Filament\Workspace\Resources\Supervisions\Pages\ManageSupervisionGrades;
 use App\Filament\Workspace\Resources\Supervisions\Pages\ViewSupervision;
@@ -34,6 +35,15 @@ class SupervisionResource extends Resource
     public static function table(Table $table): Table
     {
         return SupervisionsTable::configure($table);
+    }
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+            RoleType::Supervisor,
+        ]);
     }
 
     public static function getEloquentQuery(): Builder

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Enums\RoleType;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Settings\SeoSettings;
 use BackedEnum;
@@ -28,6 +29,14 @@ class ManageSeo extends SettingsPage
     protected static ?string $navigationLabel = 'SEO';
 
     protected static string $settings = SeoSettings::class;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+        ]);
+    }
 
     public function form(Schema $schema): Schema
     {

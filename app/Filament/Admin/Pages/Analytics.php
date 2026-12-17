@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Enums\RoleType;
 use App\Filament\Admin\Widgets\AnalyticsStatsOverview;
 use App\Filament\Admin\Widgets\AnalyticsVisitorsChart;
 use App\Filament\Admin\Widgets\BrowsersChart;
@@ -26,6 +27,14 @@ class Analytics extends BaseDashboard
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChartBar;
 
     protected static ?string $title = 'Analytics';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+        ]);
+    }
 
     public function getColumns(): int|array
     {
