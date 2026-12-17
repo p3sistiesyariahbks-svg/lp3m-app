@@ -15,8 +15,6 @@ class GallerySeeder extends Seeder
     {
         Gallery::factory()
             ->count(12)
-            ->photo()
-            ->draft()
             ->has(
                 GalleryPhoto::factory()
                     ->count(5),
@@ -26,7 +24,6 @@ class GallerySeeder extends Seeder
 
         Gallery::factory()
             ->count(12)
-            ->photo()
             ->published()
             ->has(
                 GalleryPhoto::factory()
@@ -37,7 +34,6 @@ class GallerySeeder extends Seeder
 
         Gallery::factory()
             ->count(12)
-            ->photo()
             ->scheduled()
             ->has(
                 GalleryPhoto::factory()
@@ -49,7 +45,6 @@ class GallerySeeder extends Seeder
         Gallery::factory()
             ->count(12)
             ->video()
-            ->draft()
             ->create();
 
         Gallery::factory()

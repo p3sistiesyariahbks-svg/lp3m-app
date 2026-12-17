@@ -30,7 +30,7 @@ class GalleryPhotoFactory extends Factory
     public function definition(): array
     {
         return [
-            'gallery_id' => Gallery::factory()->photo(),
+            'gallery_id' => Gallery::factory(),
             'alt' => fake()->sentence(3),
             'sort_order' => 0,
         ];

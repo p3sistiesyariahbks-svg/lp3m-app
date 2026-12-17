@@ -19,6 +19,16 @@ class UserFactory extends Factory
     protected static ?string $password;
 
     /**
+     * Configure the model factory.
+     */
+    public function configure(): static
+    {
+        return $this->afterCreating(function (User $user): void {
+            $user->assignRole(RoleType::User);
+        });
+    }
+
+    /**
      * Define the model's default state.
      *
      * @return array<string, mixed>
@@ -52,9 +62,8 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'name' => 'Admin',
             'email' => 'admin@domain.com',
-            'password' => Hash::make('password'),
         ])->afterCreating(function (User $user): void {
-            $user->assignRole(RoleType::SuperAdmin);
+            $user->syncRoles(RoleType::SuperAdmin);
         });
     }
 
@@ -64,7 +73,7 @@ class UserFactory extends Factory
     public function admin(): Factory
     {
         return $this->afterCreating(function (User $user): void {
-            $user->assignRole(RoleType::Admin);
+            $user->syncRoles(RoleType::Admin);
         });
     }
 
@@ -74,7 +83,7 @@ class UserFactory extends Factory
     public function operator(): Factory
     {
         return $this->afterCreating(function (User $user): void {
-            $user->assignRole(RoleType::Operator);
+            $user->syncRoles(RoleType::Operator);
         });
     }
 
@@ -84,17 +93,7 @@ class UserFactory extends Factory
     public function supervisor(): Factory
     {
         return $this->afterCreating(function (User $user): void {
-            $user->assignRole(RoleType::Supervisor);
-        });
-    }
-
-    /**
-     * Indicate that the user is user.
-     */
-    public function user(): Factory
-    {
-        return $this->afterCreating(function (User $user): void {
-            $user->assignRole(RoleType::User);
+            $user->syncRoles(RoleType::Supervisor);
         });
     }
 }

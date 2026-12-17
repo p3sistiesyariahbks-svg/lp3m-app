@@ -65,7 +65,7 @@ class ProgramFactory extends Factory
             'membership_type' => fake()->randomElement(MembershipType::class),
             'video_link' => fake()->url(),
             'news_link' => fake()->url(),
-            'status' => fake()->randomElement(ProgramStatus::class),
+            'status' => ProgramStatus::Draft,
             'submitted_at' => null,
             'note' => null,
             'reviewed_by' => null,
@@ -73,20 +73,6 @@ class ProgramFactory extends Factory
             'graded_by' => null,
             'graded_at' => null,
         ];
-    }
-
-    /**
-     * Indicate that the program is a draft.
-     */
-    public function draft(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
-            'status' => ProgramStatus::Draft,
-            'submitted_at' => null,
-            'note' => null,
-            'reviewed_by' => null,
-            'reviewed_at' => null,
-        ]);
     }
 
     /**
@@ -119,7 +105,7 @@ class ProgramFactory extends Factory
             'status' => ProgramStatus::Approved,
             'submitted_at' => now(),
             'note' => null,
-            'reviewed_by' => User::factory(),
+            'reviewed_by' => User::factory()->admin(),
             'reviewed_at' => now(),
         ])->afterCreating(function (Program $program): void {
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
@@ -140,7 +126,7 @@ class ProgramFactory extends Factory
             'status' => ProgramStatus::Revision,
             'submitted_at' => now(),
             'note' => 'Please complete the report.',
-            'reviewed_by' => User::factory(),
+            'reviewed_by' => User::factory()->admin(),
             'reviewed_at' => now(),
         ])->afterCreating(function (Program $program): void {
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')
@@ -161,7 +147,7 @@ class ProgramFactory extends Factory
             'status' => ProgramStatus::Rejected,
             'submitted_at' => now(),
             'note' => 'The program does not meet the requirements.',
-            'reviewed_by' => User::factory(),
+            'reviewed_by' => User::factory()->admin(),
             'reviewed_at' => now(),
         ])->afterCreating(function (Program $program): void {
             $program->addMediaFromUrl('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')

@@ -14,7 +14,6 @@ class PartnerSeeder extends Seeder
     {
         Partner::factory()
             ->count(10)
-            ->draft()
             ->create();
 
         Partner::factory()

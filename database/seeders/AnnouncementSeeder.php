@@ -14,7 +14,6 @@ class AnnouncementSeeder extends Seeder
     {
         Announcement::factory()
             ->count(12)
-            ->draft()
             ->create();
 
         Announcement::factory()

@@ -14,7 +14,6 @@ class PageSeeder extends Seeder
     {
         Page::factory()
             ->count(10)
-            ->draft()
             ->create();
 
         Page::factory()

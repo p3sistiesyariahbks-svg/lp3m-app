@@ -23,7 +23,7 @@ class PlacementFactory extends Factory
         return [
             'period_id' => Period::factory(),
             'location_id' => Location::factory(),
-            'supervisor_id' => User::factory(),
+            'supervisor_id' => User::factory()->supervisor(),
             'quota' => fake()->randomDigitNotZero(),
             'filled' => 0,
         ];

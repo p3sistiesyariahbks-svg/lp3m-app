@@ -20,18 +20,8 @@ class DepartmentFactory extends Factory
         return [
             'name' => fake()->words(4, true),
             'code' => fake()->unique()->numerify('#####'),
-            'is_active' => fake()->boolean(),
-        ];
-    }
-
-    /**
-     * Indicate that the department is active.
-     */
-    public function active(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
             'is_active' => true,
-        ]);
+        ];
     }
 
     /**

@@ -23,11 +23,10 @@ class PeriodSeeder extends Seeder
     {
         Period::factory()
             ->count(2)
-            ->draft()
             ->has(
                 Placement::factory()
                     ->count(4)
-                    ->for(User::factory(), 'supervisor'),
+                    ->for(User::factory()->supervisor(), 'supervisor'),
                 'placements',
             )
             ->create();
@@ -38,10 +37,9 @@ class PeriodSeeder extends Seeder
             ->has(
                 Placement::factory()
                     ->count(4)
-                    ->for(User::factory(), 'supervisor')
+                    ->for(User::factory()->supervisor(), 'supervisor')
                     ->has(
-                        Registration::factory()
-                            ->draft(),
+                        Registration::factory(),
                         'registrations',
                     )
                     ->has(
@@ -57,8 +55,7 @@ class PeriodSeeder extends Seeder
                                         'studentProfile',
                                     )
                                     ->has(
-                                        Guardian::factory()
-                                            ->father(),
+                                        Guardian::factory(),
                                         'guardians',
                                     )
                                     ->has(
@@ -82,8 +79,7 @@ class PeriodSeeder extends Seeder
                                         'studentProfile',
                                     )
                                     ->has(
-                                        Guardian::factory()
-                                            ->father(),
+                                        Guardian::factory(),
                                         'guardians',
                                     )
                                     ->has(
@@ -94,7 +90,6 @@ class PeriodSeeder extends Seeder
                             ])
                             ->has(
                                 Program::factory()
-                                    ->draft()
                                     ->state(fn (array $attributes, Registration $registration): array => [
                                         'user_id' => $registration->user_id,
                                         'program_type' => $registration->period->program_type,
@@ -105,8 +100,7 @@ class PeriodSeeder extends Seeder
                                         'program_ends_at' => $registration->period->program_ends_at,
                                     ])
                                     ->has(
-                                        ProgramMember::factory()
-                                            ->lecturer(),
+                                        ProgramMember::factory(),
                                         'members',
                                     )
                                     ->has(
@@ -116,8 +110,7 @@ class PeriodSeeder extends Seeder
                                         'members',
                                     )
                                     ->has(
-                                        ProgramOutput::factory()
-                                            ->journal(),
+                                        ProgramOutput::factory(),
                                         'outputs',
                                     )
                                     ->has(
@@ -145,8 +138,7 @@ class PeriodSeeder extends Seeder
                                         'program_ends_at' => $registration->period->program_ends_at,
                                     ])
                                     ->has(
-                                        ProgramMember::factory()
-                                            ->lecturer(),
+                                        ProgramMember::factory(),
                                         'members',
                                     )
                                     ->has(
@@ -156,8 +148,7 @@ class PeriodSeeder extends Seeder
                                         'members',
                                     )
                                     ->has(
-                                        ProgramOutput::factory()
-                                            ->journal(),
+                                        ProgramOutput::factory(),
                                         'outputs',
                                     )
                                     ->has(
@@ -189,8 +180,7 @@ class PeriodSeeder extends Seeder
                                         'program_ends_at' => $registration->period->program_ends_at,
                                     ])
                                     ->has(
-                                        ProgramMember::factory()
-                                            ->lecturer(),
+                                        ProgramMember::factory(),
                                         'members',
                                     )
                                     ->has(
@@ -201,8 +191,7 @@ class PeriodSeeder extends Seeder
                                         'members',
                                     )
                                     ->has(
-                                        ProgramOutput::factory()
-                                            ->journal(),
+                                        ProgramOutput::factory(),
                                         'outputs',
                                     )
                                     ->has(
@@ -234,8 +223,7 @@ class PeriodSeeder extends Seeder
                                         'program_ends_at' => $registration->period->program_ends_at,
                                     ])
                                     ->has(
-                                        ProgramMember::factory()
-                                            ->lecturer(),
+                                        ProgramMember::factory(),
                                         'members',
                                     )
                                     ->has(
@@ -245,8 +233,7 @@ class PeriodSeeder extends Seeder
                                         'members',
                                     )
                                     ->has(
-                                        ProgramOutput::factory()
-                                            ->journal(),
+                                        ProgramOutput::factory(),
                                         'outputs',
                                     )
                                     ->has(
@@ -278,8 +265,7 @@ class PeriodSeeder extends Seeder
                                         'program_ends_at' => $registration->period->program_ends_at,
                                     ])
                                     ->has(
-                                        ProgramMember::factory()
-                                            ->lecturer(),
+                                        ProgramMember::factory(),
                                         'members',
                                     )
                                     ->has(
@@ -289,8 +275,7 @@ class PeriodSeeder extends Seeder
                                         'members',
                                     )
                                     ->has(
-                                        ProgramOutput::factory()
-                                            ->journal(),
+                                        ProgramOutput::factory(),
                                         'outputs',
                                     )
                                     ->has(
@@ -324,8 +309,7 @@ class PeriodSeeder extends Seeder
                                         'studentProfile',
                                     )
                                     ->has(
-                                        Guardian::factory()
-                                            ->father(),
+                                        Guardian::factory(),
                                         'guardians',
                                     )
                                     ->has(
@@ -349,8 +333,7 @@ class PeriodSeeder extends Seeder
                                         'studentProfile',
                                     )
                                     ->has(
-                                        Guardian::factory()
-                                            ->father(),
+                                        Guardian::factory(),
                                         'guardians',
                                     )
                                     ->has(
@@ -371,7 +354,7 @@ class PeriodSeeder extends Seeder
             ->has(
                 Placement::factory()
                     ->count(4)
-                    ->for(User::factory(), 'supervisor'),
+                    ->for(User::factory()->supervisor(), 'supervisor'),
                 'placements',
             )
             ->create();

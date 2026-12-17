@@ -74,20 +74,9 @@ class NewsFactory extends Factory
                 )
                 ->bulletList()
                 ->toHtml(),
-            'status' => fake()->randomElement(StatusType::class),
-            'published_at' => null,
-        ];
-    }
-
-    /**
-     * Indicate that the news is draft.
-     */
-    public function draft(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Draft,
             'published_at' => null,
-        ]);
+        ];
     }
 
     /**

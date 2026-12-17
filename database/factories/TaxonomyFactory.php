@@ -25,18 +25,8 @@ class TaxonomyFactory extends Factory
                 return Str::slug($attributes['name']);
             },
             'description' => fake()->sentence(),
-            'type' => fake()->randomElement(TaxonomyType::class),
-        ];
-    }
-
-    /**
-     * Indicate that the taxonomy is news.
-     */
-    public function news(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
             'type' => TaxonomyType::News,
-        ]);
+        ];
     }
 
     /**

@@ -32,20 +32,9 @@ class PartnerFactory extends Factory
         return [
             'name' => fake()->company(),
             'url' => fake()->url(),
-            'status' => fake()->randomElement(StatusType::class),
-            'published_at' => null,
-        ];
-    }
-
-    /**
-     * Indicate that the partner is draft.
-     */
-    public function draft(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Draft,
             'published_at' => null,
-        ]);
+        ];
     }
 
     /**

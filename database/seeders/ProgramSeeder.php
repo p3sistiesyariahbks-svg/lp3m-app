@@ -18,11 +18,9 @@ class ProgramSeeder extends Seeder
     {
         Program::factory()
             ->count(2)
-            ->draft()
             ->for(User::factory(), 'user')
             ->has(
-                ProgramMember::factory()
-                    ->lecturer(),
+                ProgramMember::factory(),
                 'members',
             )
             ->has(
@@ -32,8 +30,7 @@ class ProgramSeeder extends Seeder
                 'members',
             )
             ->has(
-                ProgramOutput::factory()
-                    ->journal(),
+                ProgramOutput::factory(),
                 'outputs',
             )
             ->has(
@@ -53,8 +50,7 @@ class ProgramSeeder extends Seeder
             ->submitted()
             ->for(User::factory(), 'user')
             ->has(
-                ProgramMember::factory()
-                    ->lecturer(),
+                ProgramMember::factory(),
                 'members',
             )
             ->has(
@@ -64,8 +60,7 @@ class ProgramSeeder extends Seeder
                 'members',
             )
             ->has(
-                ProgramOutput::factory()
-                    ->journal(),
+                ProgramOutput::factory(),
                 'outputs',
             )
             ->has(
@@ -89,8 +84,7 @@ class ProgramSeeder extends Seeder
             ->approved()
             ->for(User::factory(), 'user')
             ->has(
-                ProgramMember::factory()
-                    ->lecturer(),
+                ProgramMember::factory(),
                 'members',
             )
             ->has(
@@ -100,8 +94,7 @@ class ProgramSeeder extends Seeder
                 'members',
             )
             ->has(
-                ProgramOutput::factory()
-                    ->journal(),
+                ProgramOutput::factory(),
                 'outputs',
             )
             ->has(
@@ -125,8 +118,7 @@ class ProgramSeeder extends Seeder
             ->revision()
             ->for(User::factory(), 'user')
             ->has(
-                ProgramMember::factory()
-                    ->lecturer(),
+                ProgramMember::factory(),
                 'members',
             )
             ->has(
@@ -136,8 +128,7 @@ class ProgramSeeder extends Seeder
                 'members',
             )
             ->has(
-                ProgramOutput::factory()
-                    ->journal(),
+                ProgramOutput::factory(),
                 'outputs',
             )
             ->has(
@@ -161,8 +152,7 @@ class ProgramSeeder extends Seeder
             ->rejected()
             ->for(User::factory(), 'user')
             ->has(
-                ProgramMember::factory()
-                    ->lecturer(),
+                ProgramMember::factory(),
                 'members',
             )
             ->has(
@@ -172,8 +162,7 @@ class ProgramSeeder extends Seeder
                 'members',
             )
             ->has(
-                ProgramOutput::factory()
-                    ->journal(),
+                ProgramOutput::factory(),
                 'outputs',
             )
             ->has(

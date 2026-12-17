@@ -37,28 +37,13 @@ class RegistrationFactory extends Factory
             'period_id' => function (array $attributes): string {
                 return Placement::find($attributes['placement_id'])->period_id;
             },
-            'status' => fake()->randomElement(RegistrationStatus::class),
-            'amount' => null,
-            'submitted_at' => null,
-            'note' => null,
-            'reviewed_by' => null,
-            'reviewed_at' => null,
-        ];
-    }
-
-    /**
-     * Indicate that the registration is a draft.
-     */
-    public function draft(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
             'status' => RegistrationStatus::Draft,
             'amount' => null,
             'submitted_at' => null,
             'note' => null,
             'reviewed_by' => null,
             'reviewed_at' => null,
-        ]);
+        ];
     }
 
     /**
@@ -101,7 +86,7 @@ class RegistrationFactory extends Factory
             },
             'submitted_at' => now(),
             'note' => null,
-            'reviewed_by' => User::factory(),
+            'reviewed_by' => User::factory()->admin(),
             'reviewed_at' => now(),
         ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
@@ -129,7 +114,7 @@ class RegistrationFactory extends Factory
             },
             'submitted_at' => now(),
             'note' => 'Please re-upload a clearer ID card.',
-            'reviewed_by' => User::factory(),
+            'reviewed_by' => User::factory()->admin(),
             'reviewed_at' => now(),
         ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')
@@ -157,7 +142,7 @@ class RegistrationFactory extends Factory
             },
             'submitted_at' => now(),
             'note' => 'Registration documents are incomplete.',
-            'reviewed_by' => User::factory(),
+            'reviewed_by' => User::factory()->admin(),
             'reviewed_at' => now(),
         ])->afterCreating(function (Registration $registration): void {
             $registration->addMediaFromUrl('https://picsum.photos/200/300')

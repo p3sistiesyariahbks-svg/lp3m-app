@@ -22,7 +22,7 @@ class GuardianFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'relation' => fake()->randomElement(GuardianRelation::class),
+            'relation' => GuardianRelation::Father,
             'name' => fake()->name(),
             'birth_place' => fake()->city(),
             'birth_date' => fake()->dateTimeBetween('-60 years', '-40 years'),
@@ -30,16 +30,6 @@ class GuardianFactory extends Factory
             'occupation' => fake()->jobTitle(),
             'address' => fake()->address(),
         ];
-    }
-
-    /**
-     * Indicate that the guardian is the father.
-     */
-    public function father(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
-            'relation' => GuardianRelation::Father,
-        ]);
     }
 
     /**

@@ -15,11 +15,9 @@ class DepartmentSeeder extends Seeder
     {
         Department::factory()
             ->count(4)
-            ->active()
             ->has(
                 StudyProgram::factory()
-                    ->count(3)
-                    ->active(),
+                    ->count(3),
                 'studyPrograms',
             )
             ->create();

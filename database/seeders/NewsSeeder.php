@@ -14,7 +14,6 @@ class NewsSeeder extends Seeder
     {
         News::factory()
             ->count(12)
-            ->draft()
             ->create();
 
         News::factory()

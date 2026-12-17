@@ -35,7 +35,7 @@ class LocationFactory extends Factory
             'latitude' => fake()->latitude(),
             'longitude' => fake()->longitude(),
             'address' => fake()->address(),
-            'is_active' => fake()->boolean(),
+            'is_active' => true,
         ];
     }
 }

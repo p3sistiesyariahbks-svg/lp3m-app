@@ -24,18 +24,8 @@ class StudyProgramFactory extends Factory
             'name' => fake()->words(4, true),
             'code' => fake()->unique()->numerify('#####'),
             'degree' => fake()->randomElement(DegreeLevel::class),
-            'is_active' => fake()->boolean(),
-        ];
-    }
-
-    /**
-     * Indicate that the study program is active.
-     */
-    public function active(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
             'is_active' => true,
-        ]);
+        ];
     }
 
     /**

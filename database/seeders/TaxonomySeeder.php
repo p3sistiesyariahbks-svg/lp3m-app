@@ -14,15 +14,12 @@ class TaxonomySeeder extends Seeder
     {
         Taxonomy::factory()
             ->count(1)
-            ->news()
             ->has(
                 Taxonomy::factory()
                     ->count(2)
-                    ->news()
                     ->has(
                         Taxonomy::factory()
-                            ->count(2)
-                            ->news(),
+                            ->count(2),
                         'children',
                     ),
                 'children',

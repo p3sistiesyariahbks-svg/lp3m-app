@@ -23,7 +23,7 @@ class ProgramMemberFactory extends Factory
     {
         return [
             'program_id' => Program::factory(),
-            'member_type' => fake()->randomElement(MemberType::class),
+            'member_type' => MemberType::Lecturer,
             'name' => fake()->name(),
             'identity_number' => fake()->unique()->numerify('##########'),
             'study_program_id' => StudyProgram::factory(),
@@ -33,16 +33,6 @@ class ProgramMemberFactory extends Factory
             'ethics_score' => null,
             'sort_order' => 0,
         ];
-    }
-
-    /**
-     * Indicate that the member is a lecturer.
-     */
-    public function lecturer(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
-            'member_type' => MemberType::Lecturer,
-        ]);
     }
 
     /**

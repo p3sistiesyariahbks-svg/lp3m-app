@@ -14,7 +14,6 @@ class DocumentSeeder extends Seeder
     {
         Document::factory()
             ->count(12)
-            ->draft()
             ->create();
 
         Document::factory()

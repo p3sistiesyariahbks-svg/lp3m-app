@@ -23,27 +23,6 @@ class ProgramOutputFactory extends Factory
     {
         return [
             'program_id' => Program::factory(),
-            'output_type' => fake()->randomElement(ExpectedOutputType::class),
-            'journal_name' => fake()->sentence(3),
-            'publication_media' => fake()->randomElement(PublicationMedia::class),
-            'article_link' => fake()->url(),
-            'book_title' => fake()->sentence(4),
-            'isbn' => fake()->isbn13(),
-            'publisher' => fake()->company(),
-            'ip_name' => fake()->sentence(3),
-            'ip_type' => fake()->randomElement(IntellectualPropertyType::class),
-            'certificate_number' => fake()->numerify('EC##########'),
-            'certificate_year' => fake()->year(),
-            'sort_order' => 0,
-        ];
-    }
-
-    /**
-     * Indicate that the output is a journal.
-     */
-    public function journal(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
             'output_type' => ExpectedOutputType::Journal,
             'journal_name' => fake()->sentence(3),
             'publication_media' => fake()->randomElement(PublicationMedia::class),
@@ -55,7 +34,8 @@ class ProgramOutputFactory extends Factory
             'ip_type' => null,
             'certificate_number' => null,
             'certificate_year' => null,
-        ]);
+            'sort_order' => 0,
+        ];
     }
 
     /**

@@ -54,7 +54,7 @@ class GalleryFactory extends Factory
     public function definition(): array
     {
         return [
-            'type' => fake()->randomElement(GalleryType::class),
+            'type' => GalleryType::Photos,
             'title' => fake()->unique()->sentence(),
             'slug' => function (array $attributes): string {
                 return Str::slug($attributes['title']);
@@ -70,21 +70,10 @@ class GalleryFactory extends Factory
                 )
                 ->bulletList()
                 ->toHtml(),
-            'video_url' => 'https://www.youtube.com/embed/tgbNymZ7vqY',
-            'status' => fake()->randomElement(StatusType::class),
+            'video_url' => null,
+            'status' => StatusType::Draft,
             'published_at' => null,
         ];
-    }
-
-    /**
-     * Indicate that the gallery is a photo.
-     */
-    public function photo(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
-            'type' => GalleryType::Photos,
-            'video_url' => null,
-        ]);
     }
 
     /**
@@ -95,17 +84,6 @@ class GalleryFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'type' => GalleryType::Videos,
             'video_url' => 'https://www.youtube.com/embed/tgbNymZ7vqY',
-        ]);
-    }
-
-    /**
-     * Indicate that the gallery is draft.
-     */
-    public function draft(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
-            'status' => StatusType::Draft,
-            'published_at' => null,
         ]);
     }
 

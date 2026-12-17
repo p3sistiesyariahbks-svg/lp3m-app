@@ -47,20 +47,9 @@ class DocumentFactory extends Factory
                 return Str::slug($attributes['title']);
             },
             'file_url' => 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-            'status' => fake()->randomElement(StatusType::class),
-            'published_at' => null,
-        ];
-    }
-
-    /**
-     * Indicate that the document is draft.
-     */
-    public function draft(): Factory
-    {
-        return $this->state(fn (array $attributes): array => [
             'status' => StatusType::Draft,
             'published_at' => null,
-        ]);
+        ];
     }
 
     /**
