@@ -18,7 +18,6 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
-use STS\FilamentImpersonate\Actions\Impersonate;
 
 class UsersTable
 {
@@ -89,9 +88,12 @@ class UsersTable
             ])
             ->recordActions([
                 ActionGroup::make([
-                    Impersonate::make()
+                    Action::make('impersonate')
+                        ->icon(Heroicon::FingerPrint)
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->url(fn (User $record): string => route('impersonate', $record->id))
+                        ->disabled(fn (User $record): bool => ! auth()->user()->canImpersonate() || ! $record->canBeImpersonated()),
                     Action::make('ban')
                         ->icon(Heroicon::NoSymbol)
                         ->color('gray')
@@ -101,9 +103,8 @@ class UsersTable
                         ->modalHeading(fn (Action $action): string => "Ban {$action->getRecordTitle()}")
                         ->action(fn (User $record) => $record->ban())
                         ->successNotificationTitle('Banned')
-                        ->visible(
-                            fn (User $record): bool => $record->isNotBanned() && ! $record->hasRole(RoleType::SuperAdmin),
-                        ),
+                        ->visible(fn (User $record): bool => $record->isNotBanned())
+                        ->disabled(fn (User $record): bool => $record->hasRole(RoleType::SuperAdmin)),
                     Action::make('unban')
                         ->icon(Heroicon::CheckCircle)
                         ->color('gray')
@@ -113,9 +114,8 @@ class UsersTable
                         ->modalHeading(fn (Action $action): string => "Unban {$action->getRecordTitle()}")
                         ->action(fn (User $record) => $record->unban())
                         ->successNotificationTitle('Unbanned')
-                        ->visible(
-                            fn (User $record): bool => $record->isBanned() && ! $record->hasRole(RoleType::SuperAdmin),
-                        ),
+                        ->visible(fn (User $record): bool => $record->isBanned())
+                        ->disabled(fn (User $record): bool => $record->hasRole(RoleType::SuperAdmin)),
                     EditAction::make()
                         ->color('gray')
                         ->hiddenLabel()

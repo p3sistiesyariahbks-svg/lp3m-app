@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Lab404\Impersonate\Models\Impersonate;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
@@ -27,7 +28,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements BannableInterface, FilamentUser, HasAvatar, HasMedia, HasRichContent
 {
     /** @use HasFactory<UserFactory> */
-    use Bannable, HasFactory, HasRoles, HasUuids, InteractsWithMedia, InteractsWithRichContent, LogsActivity, Notifiable;
+    use Bannable, HasFactory, HasRoles, HasUuids, Impersonate, InteractsWithMedia, InteractsWithRichContent, LogsActivity, Notifiable;
 
     /**
      * The table associated with the model.
@@ -114,11 +115,14 @@ class User extends Authenticatable implements BannableInterface, FilamentUser, H
     }
 
     /**
-     * Only super admins can impersonate.
+     * Only super admins and admins can impersonate.
      */
     public function canImpersonate(): bool
     {
-        return $this->hasRole(RoleType::SuperAdmin);
+        return $this->hasAnyRole([
+            RoleType::SuperAdmin,
+            RoleType::Admin,
+        ]);
     }
 
     /**

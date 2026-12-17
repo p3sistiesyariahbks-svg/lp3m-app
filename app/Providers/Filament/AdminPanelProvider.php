@@ -44,6 +44,7 @@ use Cog\Laravel\Ban\Http\Middleware\LogsOutBannedUser;
 use Datlechin\FilamentMenuBuilder\FilamentMenuBuilderPlugin;
 use Datlechin\FilamentMenuBuilder\MenuPanel\ModelMenuPanel;
 use Datlechin\FilamentMenuBuilder\MenuPanel\StaticMenuPanel;
+use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -80,6 +81,15 @@ class AdminPanelProvider extends PanelProvider
             ->login(Login::class)
             ->passwordReset(RequestPasswordReset::class, ResetPassword::class)
             ->profile(EditProfile::class, isSimple: false)
+            ->userMenuItems([
+                'logout' => fn (Action $action): Action => $action
+                    ->visible(fn (): bool => ! auth()->user()->isImpersonated()),
+                Action::make('leaveImpersonation')
+                    ->label('Leave Impersonation')
+                    ->icon(Heroicon::ArrowLeftEndOnRectangle)
+                    ->url(fn (): string => route('impersonate.leave'))
+                    ->visible(fn (): bool => auth()->user()->isImpersonated()),
+            ])
             ->loginRouteSlug('login')
             ->passwordResetRoutePrefix('password-reset')
             ->requestPasswordResetRouteSlug('request')
