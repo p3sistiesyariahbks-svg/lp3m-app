@@ -202,6 +202,9 @@ class ProgramsTable
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedBriefcase)
+            ->emptyStateHeading('No programs yet')
+            ->emptyStateDescription('Once users submit a program, it will appear here.')
             ->groups([
                 Group::make('academic_year')
                     ->label('Academic Year')

@@ -8,6 +8,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Kisame76\FilamentTreeTable\ExpandableRows;
@@ -84,6 +85,9 @@ class GalleryCategoriesTable
                                 ->label('Delete Selected'),
                         ]),
                     ])
+                    ->emptyStateIcon(Heroicon::OutlinedTag)
+                    ->emptyStateHeading('No categories yet')
+                    ->emptyStateDescription('Once you add your first category, it will appear here.')
             )
             ->identifier('gallery-categories')
             ->queryStringIdentifier('gallery-categories');

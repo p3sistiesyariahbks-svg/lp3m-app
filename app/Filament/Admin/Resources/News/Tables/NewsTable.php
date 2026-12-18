@@ -111,6 +111,9 @@ class NewsTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedNewspaper)
+            ->emptyStateHeading('No news yet')
+            ->emptyStateDescription('Once you write your first news, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('news')
             ->queryStringIdentifier('news');

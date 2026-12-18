@@ -204,7 +204,7 @@ class Program extends Model implements HasMedia
     }
 
     /**
-/     * Get the user that owns the program.
+     * Get the user that owns the program.
      */
     public function user(): BelongsTo
     {

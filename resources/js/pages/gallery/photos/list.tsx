@@ -7,7 +7,7 @@ import {
   CalendarIcon,
   DotIcon,
   UserIcon,
-  ImagesIcon,
+  ImageIcon,
   TagIcon,
 } from 'lucide-react';
 import { useInterval, useReducedMotion } from '@mantine/hooks';
@@ -314,7 +314,7 @@ export function GalleryEmptyState() {
     <Empty className="mt-4 border border-solid">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <ImagesIcon />
+          <ImageIcon />
         </EmptyMedia>
         <EmptyTitle>{t('portal.photos.empty_title')}</EmptyTitle>
         <EmptyDescription>

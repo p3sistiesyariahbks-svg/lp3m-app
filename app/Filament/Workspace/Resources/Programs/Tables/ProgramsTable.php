@@ -16,6 +16,7 @@ use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\TextSize;
 use Filament\Support\Enums\Width;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\Panel;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
@@ -204,6 +205,9 @@ class ProgramsTable
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedBriefcase)
+            ->emptyStateHeading('No programs yet')
+            ->emptyStateDescription('Once you create your first program, it will appear here.')
             ->recordUrl(null)
             ->recordAction(null)
             ->reorderableColumns(false)

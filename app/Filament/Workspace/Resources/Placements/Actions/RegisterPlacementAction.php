@@ -4,6 +4,7 @@ namespace App\Filament\Workspace\Resources\Placements\Actions;
 
 use App\Filament\Workspace\Resources\Registrations\RegistrationResource;
 use App\Models\Placement;
+use App\Models\Registration;
 use Filament\Actions\Action;
 use Filament\Support\Icons\Heroicon;
 
@@ -19,17 +20,34 @@ class RegisterPlacementAction
             ->modalDescription(fn (Placement $record): string => "Are you sure you want to register for {$record->location->name}?")
             ->modalSubmitActionLabel('Confirm')
             ->modalCancelActionLabel('Cancel')
+            ->disabled(fn (Placement $record): bool => $record->is_unavailable)
             ->databaseTransaction()
             ->action(function (Placement $record, Action $action): void {
-                $record->registrations()->create([
+                $placement = Placement::query()
+                    ->lockForUpdate()
+                    ->find($record->getKey());
+
+                if ($placement->filled >= $placement->quota) {
+                    $action->failure();
+
+                    return;
+                }
+
+                $registration = Registration::query()->createOrFirst([
                     'user_id' => auth()->id(),
-                    'period_id' => $record->period_id,
+                    'period_id' => $placement->period_id,
+                ], [
+                    'placement_id' => $placement->getKey(),
                 ]);
-                $record->increment('filled');
+
+                if ($registration->wasRecentlyCreated) {
+                    $placement->increment('filled');
+                }
 
                 $action->success();
             })
             ->successNotificationTitle('Registration created')
+            ->failureNotificationTitle('This placement is already full')
             ->successRedirectUrl(fn (): string => RegistrationResource::getUrl('index'));
     }
 }

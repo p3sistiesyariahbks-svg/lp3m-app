@@ -202,6 +202,9 @@ class SupervisionsTable
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedAcademicCap)
+            ->emptyStateHeading('No supervisions yet')
+            ->emptyStateDescription('Once you are assigned to supervise a program, it will appear here.')
             ->groups([
                 Group::make('academic_year')
                     ->label('Academic Year')

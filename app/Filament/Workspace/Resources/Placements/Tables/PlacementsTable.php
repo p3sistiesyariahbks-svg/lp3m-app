@@ -140,6 +140,9 @@ class PlacementsTable
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedMapPin)
+            ->emptyStateHeading('No placements yet')
+            ->emptyStateDescription('Once placements open for registration, they will appear here.')
             ->paginated(false)
             ->recordUrl(null)
             ->reorderableColumns(false)

@@ -5,7 +5,7 @@ import { useLaravelReactI18n } from 'laravel-react-i18n';
 import {
   CalendarIcon,
   DotIcon,
-  FileTextIcon,
+  GalleryVerticalEndIcon,
   UserIcon,
   TagIcon,
 } from 'lucide-react';
@@ -255,7 +255,7 @@ export function DocumentEmptyState() {
     <Empty className="mt-4 border border-solid">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <FileTextIcon />
+          <GalleryVerticalEndIcon />
         </EmptyMedia>
         <EmptyTitle>{t('portal.documents.empty_title')}</EmptyTitle>
         <EmptyDescription>

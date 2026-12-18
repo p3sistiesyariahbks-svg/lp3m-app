@@ -229,6 +229,9 @@ class RegistrationsTable
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedClipboardDocumentList)
+            ->emptyStateHeading('No registrations yet')
+            ->emptyStateDescription('Once users submit a registration, it will appear here.')
             ->groups([
                 Group::make('period.academic_year')
                     ->label('Academic Year')

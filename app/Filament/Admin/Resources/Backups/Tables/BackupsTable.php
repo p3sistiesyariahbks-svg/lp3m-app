@@ -72,6 +72,9 @@ class BackupsTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedArchiveBox)
+            ->emptyStateHeading('No backups yet')
+            ->emptyStateDescription('Once you create your first backup, it will appear here.')
             ->poll('5s')
             ->recordUrl(null)
             ->recordAction(null)

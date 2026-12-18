@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Widgets;
 
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
@@ -46,6 +47,9 @@ class MostVisitedPagesTable extends TableWidget
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedTableCells)
+            ->emptyStateHeading('No page views yet')
+            ->emptyStateDescription('Once visitors view your pages, they will appear here.')
             ->paginated(false)
             ->recordUrl(null)
             ->recordAction(null)

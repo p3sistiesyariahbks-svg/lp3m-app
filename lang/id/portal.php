@@ -54,6 +54,8 @@ return [
         'partners' => [
             'title' => 'Mitra',
             'description' => 'Bekerja sama untuk memajukan penelitian dan melayani masyarakat.',
+            'empty_title' => 'Belum ada mitra',
+            'empty_description' => 'Setelah mitra dipublikasikan, mitra akan ditampilkan di sini.',
         ],
     ],
 
@@ -63,7 +65,7 @@ return [
         'count' => ':count berita',
         'load_more' => 'Muat berita lainnya',
         'empty_title' => 'Belum ada berita',
-        'empty_description' => 'Berita akan ditampilkan di sini setelah dipublikasikan.',
+        'empty_description' => 'Setelah berita dipublikasikan, berita akan ditampilkan di sini.',
         'share' => 'Bagikan berita ini:',
         'related' => 'Berita Terkait',
     ],
@@ -74,7 +76,7 @@ return [
         'count' => ':count dokumen',
         'load_more' => 'Muat dokumen lainnya',
         'empty_title' => 'Belum ada dokumen',
-        'empty_description' => 'Dokumen akan ditampilkan di sini setelah dipublikasikan.',
+        'empty_description' => 'Setelah dokumen dipublikasikan, dokumen akan ditampilkan di sini.',
     ],
 
     'photos' => [
@@ -83,7 +85,7 @@ return [
         'count' => ':count foto',
         'load_more' => 'Muat foto lainnya',
         'empty_title' => 'Belum ada foto',
-        'empty_description' => 'Foto akan ditampilkan di sini setelah dipublikasikan.',
+        'empty_description' => 'Setelah foto dipublikasikan, foto akan ditampilkan di sini.',
         'share' => 'Bagikan foto ini:',
         'related' => 'Foto Terkait',
     ],
@@ -94,14 +96,14 @@ return [
         'count' => ':count video',
         'load_more' => 'Muat video lainnya',
         'empty_title' => 'Belum ada video',
-        'empty_description' => 'Video akan ditampilkan di sini setelah dipublikasikan.',
+        'empty_description' => 'Setelah video dipublikasikan, video akan ditampilkan di sini.',
         'share' => 'Bagikan video ini:',
         'related' => 'Video Terkait',
     ],
 
     'announcements' => [
         'empty_title' => 'Belum ada pengumuman',
-        'empty_description' => 'Pengumuman akan ditampilkan di sini setelah dipublikasikan.',
+        'empty_description' => 'Setelah pengumuman dipublikasikan, pengumuman akan ditampilkan di sini.',
         'share' => 'Bagikan pengumuman ini:',
     ],
 

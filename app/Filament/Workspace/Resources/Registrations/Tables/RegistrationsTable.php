@@ -232,6 +232,9 @@ class RegistrationsTable
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedClipboardDocumentList)
+            ->emptyStateHeading('No registrations yet')
+            ->emptyStateDescription('Once you register for a placement, it will appear here.')
             ->recordUrl(null)
             ->recordAction(null)
             ->reorderableColumns(false)

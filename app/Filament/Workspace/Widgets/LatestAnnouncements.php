@@ -4,6 +4,7 @@ namespace App\Filament\Workspace\Widgets;
 
 use App\Enums\StatusType;
 use App\Models\Announcement;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
@@ -44,6 +45,9 @@ class LatestAnnouncements extends TableWidget
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedTableCells)
+            ->emptyStateHeading('No announcements yet')
+            ->emptyStateDescription('Once announcements are published, they will appear here.')
             ->paginated(false)
             ->recordUrl(fn (Announcement $record): string => route('announcements.show', $record->slug))
             ->openRecordUrlInNewTab()

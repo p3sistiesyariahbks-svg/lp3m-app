@@ -30,8 +30,8 @@ class SettingsCluster extends Cluster
             ManageSocialLinks::class,
             ManageAnalytics::class,
             ManageEmail::class,
-            ManageAppearance::class,
             ManageBackup::class,
+            ManageAppearance::class,
         ];
     }
 }

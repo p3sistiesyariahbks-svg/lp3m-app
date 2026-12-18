@@ -115,6 +115,9 @@ class GalleryPhotosTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedPhoto)
+            ->emptyStateHeading('No photos yet')
+            ->emptyStateDescription('Once you upload your first photo, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('gallery-photos')
             ->queryStringIdentifier('gallery-photos');

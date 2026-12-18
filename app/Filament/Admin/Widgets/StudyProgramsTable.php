@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Widgets;
 
 use App\Enums\MemberType;
 use App\Models\ProgramMember;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Summarizers\Count;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Grouping\Group;
@@ -68,6 +69,9 @@ class StudyProgramsTable extends TableWidget
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedTableCells)
+            ->emptyStateHeading('No members yet')
+            ->emptyStateDescription('Once programs are approved, their members will appear here.')
             ->groups([
                 Group::make('study_program_id')
                     ->label('Study Program')

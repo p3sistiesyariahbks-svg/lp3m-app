@@ -15,6 +15,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -119,6 +120,9 @@ class PlacementsRelationManager extends RelationManager
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedMapPin)
+            ->emptyStateHeading('No placements yet')
+            ->emptyStateDescription('Once you add your first placement, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('placements')
             ->queryStringIdentifier('placements');

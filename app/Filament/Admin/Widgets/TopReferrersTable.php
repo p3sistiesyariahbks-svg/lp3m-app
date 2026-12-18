@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Widgets;
 
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
@@ -46,6 +47,9 @@ class TopReferrersTable extends TableWidget
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedTableCells)
+            ->emptyStateHeading('No referrers yet')
+            ->emptyStateDescription('Once visitors arrive from other sites, they will appear here.')
             ->paginated(false)
             ->recordUrl(null)
             ->recordAction(null)

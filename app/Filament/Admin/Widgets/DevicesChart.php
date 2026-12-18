@@ -2,6 +2,8 @@
 
 namespace App\Filament\Admin\Widgets;
 
+use BackedEnum;
+use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\ChartWidget;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Illuminate\Support\Str;
@@ -15,6 +17,12 @@ class DevicesChart extends ChartWidget
     protected ?string $heading = 'Devices';
 
     protected ?string $maxHeight = '200px';
+
+    protected ?string $emptyStateHeading = 'No devices yet';
+
+    protected ?string $emptyStateDescription = 'Once visitors view your site, their devices will appear here.';
+
+    protected string|BackedEnum|null $emptyStateIcon = Heroicon::OutlinedChartBar;
 
     protected function getData(): array
     {

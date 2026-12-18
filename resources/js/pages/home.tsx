@@ -2,8 +2,20 @@ import * as React from 'react';
 import { cn } from 'cn';
 import { Head, Link, InfiniteScroll, usePage } from '@inertiajs/react';
 import { useLaravelReactI18n } from 'laravel-react-i18n';
-import { ArrowRightIcon, BadgeCheck, ChevronRightIcon } from 'lucide-react';
+import {
+  ArrowRightIcon,
+  BadgeCheck,
+  ChevronRightIcon,
+  LinkIcon,
+} from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Spinner } from '@/components/ui/spinner';
 import {
@@ -288,41 +300,63 @@ export default function HomePage() {
               </p>
             </div>
 
-            <Marquee
-              className="relative z-0 mt-14 w-full"
-              aria-label={t('portal.home.partners.title')}
-              pauseOnHover
-              pauseOnKeyboard
-            >
-              <MarqueeContent>
-                {partners.map((partner) => (
-                  <MarqueeItem key={partner.id}>
-                    <Link
-                      href={partner.url}
-                      className="bg-card text-card-foreground flex w-48 flex-col gap-1 rounded-md border p-2 shadow-none"
-                      target="_blank"
-                    >
-                      <AspectRatio
-                        ratio={16 / 9}
-                        className="relative w-full overflow-hidden border-none"
+            {partners.length > 0 ? (
+              <Marquee
+                className="relative z-0 mt-14 w-full"
+                aria-label={t('portal.home.partners.title')}
+                pauseOnHover
+                pauseOnKeyboard
+              >
+                <MarqueeContent>
+                  {partners.map((partner) => (
+                    <MarqueeItem key={partner.id}>
+                      <Link
+                        href={partner.url}
+                        className="bg-card text-card-foreground flex w-48 flex-col gap-1 rounded-md border p-2 shadow-none"
+                        target="_blank"
                       >
-                        <img
-                          className="bg-background size-full object-contain"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          src={partner.logo.url}
-                          alt={partner.name}
-                        />
-                      </AspectRatio>
-                    </Link>
-                  </MarqueeItem>
-                ))}
-              </MarqueeContent>
-              <MarqueeEdge side="left" />
-              <MarqueeEdge side="right" />
-            </Marquee>
+                        <AspectRatio
+                          ratio={16 / 9}
+                          className="relative w-full overflow-hidden border-none"
+                        >
+                          <img
+                            className="bg-background size-full object-contain"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            src={partner.logo.url}
+                            alt={partner.name}
+                          />
+                        </AspectRatio>
+                      </Link>
+                    </MarqueeItem>
+                  ))}
+                </MarqueeContent>
+                <MarqueeEdge side="left" />
+                <MarqueeEdge side="right" />
+              </Marquee>
+            ) : (
+              <PartnerEmptyState />
+            )}
           </div>
         </div>
       </section>
     </React.Fragment>
+  );
+}
+
+export function PartnerEmptyState() {
+  const { t } = useLaravelReactI18n();
+
+  return (
+    <Empty className="mt-14 border border-solid">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <LinkIcon />
+        </EmptyMedia>
+        <EmptyTitle>{t('portal.home.partners.empty_title')}</EmptyTitle>
+        <EmptyDescription>
+          {t('portal.home.partners.empty_description')}
+        </EmptyDescription>
+      </EmptyHeader>
+    </Empty>
   );
 }

@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Resources\ActivityLogs\Tables;
 
 use App\Models\ActivityLog;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\Panel;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\TextColumn;
@@ -74,6 +75,9 @@ class ActivityLogsTable
             ->toolbarActions([
                 //
             ])
+            ->emptyStateIcon(Heroicon::OutlinedClock)
+            ->emptyStateHeading('No activity yet')
+            ->emptyStateDescription('Once content changes, it will appear here.')
             ->groups([
                 Group::make('created_at')
                     ->label('Created At')

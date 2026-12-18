@@ -116,6 +116,9 @@ class GalleryVideosTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedVideoCamera)
+            ->emptyStateHeading('No videos yet')
+            ->emptyStateDescription('Once you add your first video, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('gallery-videos')
             ->queryStringIdentifier('gallery-videos');

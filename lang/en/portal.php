@@ -54,6 +54,8 @@ return [
         'partners' => [
             'title' => 'Partners',
             'description' => 'Working together to advance research and serve communities.',
+            'empty_title' => 'No partners yet',
+            'empty_description' => 'Once partners are published, they will appear here.',
         ],
     ],
 
@@ -63,7 +65,7 @@ return [
         'count' => ':count news article|:count news articles',
         'load_more' => 'Load more news',
         'empty_title' => 'No news yet',
-        'empty_description' => 'News articles will appear here once they are published.',
+        'empty_description' => 'Once news articles are published, they will appear here.',
         'share' => 'Share this news article:',
         'related' => 'Related News',
     ],
@@ -74,7 +76,7 @@ return [
         'count' => ':count document|:count documents',
         'load_more' => 'Load more documents',
         'empty_title' => 'No documents yet',
-        'empty_description' => 'Documents will appear here once they are published.',
+        'empty_description' => 'Once documents are published, they will appear here.',
     ],
 
     'photos' => [
@@ -83,7 +85,7 @@ return [
         'count' => ':count photo|:count photos',
         'load_more' => 'Load more photos',
         'empty_title' => 'No photos yet',
-        'empty_description' => 'Photos will appear here once they are published.',
+        'empty_description' => 'Once photos are published, they will appear here.',
         'share' => 'Share this photo:',
         'related' => 'Related Photos',
     ],
@@ -94,14 +96,14 @@ return [
         'count' => ':count video|:count videos',
         'load_more' => 'Load more videos',
         'empty_title' => 'No videos yet',
-        'empty_description' => 'Videos will appear here once they are published.',
+        'empty_description' => 'Once videos are published, they will appear here.',
         'share' => 'Share this video:',
         'related' => 'Related Videos',
     ],
 
     'announcements' => [
         'empty_title' => 'No announcements yet',
-        'empty_description' => 'Announcements will appear here once they are published.',
+        'empty_description' => 'Once announcements are published, they will appear here.',
         'share' => 'Share this announcement:',
     ],
 

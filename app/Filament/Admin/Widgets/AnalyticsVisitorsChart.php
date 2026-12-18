@@ -2,6 +2,8 @@
 
 namespace App\Filament\Admin\Widgets;
 
+use BackedEnum;
+use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\ChartWidget;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Spatie\Analytics\Facades\Analytics;
@@ -16,6 +18,12 @@ class AnalyticsVisitorsChart extends ChartWidget
     protected ?string $maxHeight = '300px';
 
     protected int|string|array $columnSpan = 'full';
+
+    protected ?string $emptyStateHeading = 'No visitors yet';
+
+    protected ?string $emptyStateDescription = 'Once visitors view your site, they will appear here.';
+
+    protected string|BackedEnum|null $emptyStateIcon = Heroicon::OutlinedChartBar;
 
     protected function getData(): array
     {

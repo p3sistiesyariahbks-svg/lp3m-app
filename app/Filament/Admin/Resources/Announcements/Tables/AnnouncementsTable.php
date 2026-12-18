@@ -104,6 +104,9 @@ class AnnouncementsTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedInformationCircle)
+            ->emptyStateHeading('No announcements yet')
+            ->emptyStateDescription('Once you write your first announcement, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('announcements')
             ->queryStringIdentifier('announcements');

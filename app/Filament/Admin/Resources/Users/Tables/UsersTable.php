@@ -30,7 +30,8 @@ class UsersTable
                     ->alt(fn (User $record): string => $record->name)
                     ->imageHeight(40)
                     ->circular()
-                    ->collection('avatars'),
+                    ->collection('avatars')
+                    ->defaultImageUrl(fn (User $record): string => filament()->getUserAvatarUrl($record)),
                 TextColumn::make('name')
                     ->label('Name')
                     ->words(10)
@@ -156,6 +157,9 @@ class UsersTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedUserCircle)
+            ->emptyStateHeading('No users yet')
+            ->emptyStateDescription('Once you add your first user, it will appear here.')
             ->checkIfRecordIsSelectableUsing(
                 fn (User $record): bool => ! $record->hasRole(RoleType::SuperAdmin),
             )

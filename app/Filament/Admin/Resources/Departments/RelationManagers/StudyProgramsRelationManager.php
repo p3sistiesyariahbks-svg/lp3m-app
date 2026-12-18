@@ -17,6 +17,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
@@ -120,6 +121,9 @@ class StudyProgramsRelationManager extends RelationManager
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedAcademicCap)
+            ->emptyStateHeading('No study programs yet')
+            ->emptyStateDescription('Once you add your first study program, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('study-programs')
             ->queryStringIdentifier('study-programs');

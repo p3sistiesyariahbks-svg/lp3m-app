@@ -111,6 +111,9 @@ class PagesTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedDocument)
+            ->emptyStateHeading('No pages yet')
+            ->emptyStateDescription('Once you create your first page, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('pages')
             ->queryStringIdentifier('pages');

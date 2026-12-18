@@ -8,6 +8,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
@@ -80,6 +81,9 @@ class LocationsTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedMapPin)
+            ->emptyStateHeading('No locations yet')
+            ->emptyStateDescription('Once you add your first location, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('locations')
             ->queryStringIdentifier('locations');

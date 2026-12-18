@@ -116,6 +116,9 @@ class DocumentsTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedRectangleStack)
+            ->emptyStateHeading('No documents yet')
+            ->emptyStateDescription('Once you upload your first document, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('documents')
             ->queryStringIdentifier('documents');

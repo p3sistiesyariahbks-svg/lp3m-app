@@ -8,7 +8,7 @@ import {
   DotIcon,
   MailIcon,
   UserIcon,
-  MegaphoneIcon,
+  InfoIcon,
 } from 'lucide-react';
 import {
   SiFacebook,
@@ -241,7 +241,7 @@ export function AnnouncementEmptyState() {
     <Empty className="mt-0 border border-solid">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <MegaphoneIcon />
+          <InfoIcon />
         </EmptyMedia>
         <EmptyTitle>{t('portal.announcements.empty_title')}</EmptyTitle>
         <EmptyDescription>

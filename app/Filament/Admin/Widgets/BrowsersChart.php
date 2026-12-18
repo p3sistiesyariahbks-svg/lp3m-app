@@ -2,6 +2,8 @@
 
 namespace App\Filament\Admin\Widgets;
 
+use BackedEnum;
+use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\ChartWidget;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Spatie\Analytics\Facades\Analytics;
@@ -14,6 +16,12 @@ class BrowsersChart extends ChartWidget
     protected ?string $heading = 'Browsers';
 
     protected ?string $maxHeight = '200px';
+
+    protected ?string $emptyStateHeading = 'No browsers yet';
+
+    protected ?string $emptyStateDescription = 'Once visitors view your site, their browsers will appear here.';
+
+    protected string|BackedEnum|null $emptyStateIcon = Heroicon::OutlinedChartBar;
 
     protected function getData(): array
     {

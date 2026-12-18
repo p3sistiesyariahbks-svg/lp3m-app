@@ -9,6 +9,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -95,6 +96,9 @@ class PartnersTable
                         ->label('Delete Selected'),
                 ]),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedLink)
+            ->emptyStateHeading('No partners yet')
+            ->emptyStateDescription('Once you add your first partner, it will appear here.')
             ->defaultSort('created_at', direction: 'desc')
             ->identifier('partners')
             ->queryStringIdentifier('partners');
