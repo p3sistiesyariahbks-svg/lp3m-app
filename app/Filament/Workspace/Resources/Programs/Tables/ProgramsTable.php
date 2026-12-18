@@ -12,6 +12,7 @@ use Filament\Actions\ViewAction;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\RepeatableEntry\TableColumn;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\TextSize;
@@ -196,6 +197,12 @@ class ProgramsTable
                     DeleteAction::make()
                         ->color('gray')
                         ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Program deleted')
+                                ->success()
+                                ->body('The program has been deleted successfully.'),
+                        )
                         ->disabled(fn (Program $record): bool => $record->status !== ProgramStatus::Draft)
                         ->authorizationTooltip()
                         ->authorizationMessage('Only draft programs can be deleted'),

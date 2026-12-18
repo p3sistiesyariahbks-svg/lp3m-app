@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\Periods\Pages;
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\Periods\PeriodResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditPeriod extends EditRecord
@@ -15,7 +16,13 @@ class EditPeriod extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('Period deleted')
+                        ->success()
+                        ->body('The period has been deleted successfully.'),
+                ),
         ];
     }
 
@@ -34,5 +41,13 @@ class EditPeriod extends EditRecord
         }
 
         return $data;
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Period updated')
+            ->success()
+            ->body('The period has been saved successfully.');
     }
 }

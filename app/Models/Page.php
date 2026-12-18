@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\StatusType;
+use App\Observers\PageObserver;
 use Closure;
 use Cviebrock\EloquentSluggable\Sluggable;
 use CyrildeWit\EloquentViewable\Contracts\Viewable;
@@ -11,6 +12,7 @@ use Database\Factories\PageFactory;
 use Datlechin\FilamentMenuBuilder\Contracts\MenuPanelable;
 use Filament\Forms\Components\RichEditor\Models\Concerns\InteractsWithRichContent;
 use Filament\Forms\Components\RichEditor\Models\Contracts\HasRichContent;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -28,6 +30,7 @@ use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
+#[ObservedBy([PageObserver::class])]
 class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Viewable
 {
     /** @use HasFactory<PageFactory> */

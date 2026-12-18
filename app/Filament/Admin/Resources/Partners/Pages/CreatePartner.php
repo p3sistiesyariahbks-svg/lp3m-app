@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Partners\Pages;
 
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\Partners\PartnerResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreatePartner extends CreateRecord
@@ -17,5 +18,13 @@ class CreatePartner extends CreateRecord
         }
 
         return $data;
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Partner created')
+            ->success()
+            ->body('The partner has been created successfully.');
     }
 }

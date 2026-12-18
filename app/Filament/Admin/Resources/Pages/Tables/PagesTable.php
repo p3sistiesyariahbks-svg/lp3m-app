@@ -10,6 +10,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -93,7 +94,7 @@ class PagesTable
                         ->icon(Heroicon::GlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (Page $record): string => route('pages.show', $record->slug))
+                        ->url(fn (Page $record): string => $record->getUrlForSEO())
                         ->openUrlInNewTab()
                         ->disabled(fn (Page $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()
@@ -101,14 +102,26 @@ class PagesTable
                         ->hiddenLabel(),
                     DeleteAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Page deleted')
+                                ->success()
+                                ->body('The page has been deleted successfully.'),
+                        ),
                 ])
                     ->buttonGroup(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
-                        ->label('Delete Selected'),
+                        ->label('Delete Selected')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Pages deleted')
+                                ->success()
+                                ->body('The selected pages have been deleted successfully.'),
+                        ),
                 ]),
             ])
             ->emptyStateIcon(Heroicon::OutlinedDocument)

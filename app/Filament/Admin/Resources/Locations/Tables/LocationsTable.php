@@ -8,6 +8,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
@@ -71,14 +72,26 @@ class LocationsTable
                         ->hiddenLabel(),
                     DeleteAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Location deleted')
+                                ->success()
+                                ->body('The location has been deleted successfully.'),
+                        ),
                 ])
                     ->buttonGroup(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
-                        ->label('Delete Selected'),
+                        ->label('Delete Selected')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Locations deleted')
+                                ->success()
+                                ->body('The selected locations have been deleted successfully.'),
+                        ),
                 ]),
             ])
             ->emptyStateIcon(Heroicon::OutlinedMapPin)

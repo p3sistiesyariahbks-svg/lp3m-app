@@ -6,11 +6,13 @@ use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
 use App\Enums\SortByType;
 use App\Enums\StatusType;
 use App\Enums\TaxonomyType;
+use App\Observers\DocumentObserver;
 use Closure;
 use Cviebrock\EloquentSluggable\Sluggable;
 use CyrildeWit\EloquentViewable\Contracts\Viewable;
 use CyrildeWit\EloquentViewable\InteractsWithViews;
 use Database\Factories\DocumentFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -28,6 +30,7 @@ use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
+#[ObservedBy([DocumentObserver::class])]
 class Document extends Model implements HasMedia, Viewable
 {
     /** @use HasFactory<DocumentFactory> */

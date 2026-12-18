@@ -6,6 +6,7 @@ use App\Filament\Workspace\Resources\Registrations\RegistrationResource;
 use App\Models\Placement;
 use App\Models\Registration;
 use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 
 class RegisterPlacementAction
@@ -46,8 +47,18 @@ class RegisterPlacementAction
 
                 $action->success();
             })
-            ->successNotificationTitle('Registration created')
-            ->failureNotificationTitle('This placement is already full')
+            ->successNotification(
+                Notification::make()
+                    ->title('Registration created')
+                    ->success()
+                    ->body('The registration has been created successfully.'),
+            )
+            ->failureNotification(
+                Notification::make()
+                    ->title('This placement is already full')
+                    ->danger()
+                    ->body('Please choose another placement.'),
+            )
             ->successRedirectUrl(fn (): string => RegistrationResource::getUrl('index'));
     }
 }

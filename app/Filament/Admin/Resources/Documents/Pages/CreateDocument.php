@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Documents\Pages;
 
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\Documents\DocumentResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateDocument extends CreateRecord
@@ -25,5 +26,13 @@ class CreateDocument extends CreateRecord
             'title' => $this->data['seo_title'],
             'description' => $this->data['meta_description'],
         ]);
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Document created')
+            ->success()
+            ->body('The document has been created successfully.');
     }
 }

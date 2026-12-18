@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Pages\Pages;
 
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\Pages\PageResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreatePage extends CreateRecord
@@ -25,5 +26,13 @@ class CreatePage extends CreateRecord
             'title' => $this->data['seo_title'],
             'description' => $this->data['meta_description'],
         ]);
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Page created')
+            ->success()
+            ->body('The page has been created successfully.');
     }
 }

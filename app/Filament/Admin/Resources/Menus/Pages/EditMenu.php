@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\Menus\Pages;
 use App\Filament\Admin\Resources\Menus\MenuResource;
 use Datlechin\FilamentMenuBuilder\Resources\MenuResource\Pages\EditMenu as BaseEditMenu;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 
 class EditMenu extends BaseEditMenu
 {
@@ -15,7 +16,21 @@ class EditMenu extends BaseEditMenu
         return [
             $this->getLocationAction(),
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('Menu deleted')
+                        ->success()
+                        ->body('The menu has been deleted successfully.'),
+                ),
         ];
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Menu updated')
+            ->success()
+            ->body('The menu has been saved successfully.');
     }
 }

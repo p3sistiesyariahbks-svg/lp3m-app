@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\Partners\Pages;
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\Partners\PartnerResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditPartner extends EditRecord
@@ -15,7 +16,13 @@ class EditPartner extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('Partner deleted')
+                        ->success()
+                        ->body('The partner has been deleted successfully.'),
+                ),
         ];
     }
 
@@ -34,5 +41,13 @@ class EditPartner extends EditRecord
         }
 
         return $data;
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Partner updated')
+            ->success()
+            ->body('The partner has been saved successfully.');
     }
 }

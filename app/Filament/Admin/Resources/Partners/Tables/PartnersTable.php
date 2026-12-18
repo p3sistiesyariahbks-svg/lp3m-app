@@ -9,6 +9,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -86,14 +87,26 @@ class PartnersTable
                         ->hiddenLabel(),
                     DeleteAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Partner deleted')
+                                ->success()
+                                ->body('The partner has been deleted successfully.'),
+                        ),
                 ])
                     ->buttonGroup(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
-                        ->label('Delete Selected'),
+                        ->label('Delete Selected')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Partners deleted')
+                                ->success()
+                                ->body('The selected partners have been deleted successfully.'),
+                        ),
                 ]),
             ])
             ->emptyStateIcon(Heroicon::OutlinedLink)

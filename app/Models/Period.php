@@ -5,7 +5,9 @@ namespace App\Models;
 use App\Enums\ProgramType;
 use App\Enums\Semester;
 use App\Enums\StatusType;
+use App\Observers\PeriodObserver;
 use Database\Factories\PeriodFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,6 +16,7 @@ use Mattiverse\Userstamps\Traits\Userstamps;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
+#[ObservedBy([PeriodObserver::class])]
 class Period extends Model
 {
     /** @use HasFactory<PeriodFactory> */

@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Locations\Pages;
 
 use App\Filament\Admin\Resources\Locations\LocationResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditLocation extends EditRecord
@@ -14,7 +15,21 @@ class EditLocation extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('Location deleted')
+                        ->success()
+                        ->body('The location has been deleted successfully.'),
+                ),
         ];
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Location updated')
+            ->success()
+            ->body('The location has been saved successfully.');
     }
 }

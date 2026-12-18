@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\Announcements\Pages;
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\Announcements\AnnouncementResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditAnnouncement extends EditRecord
@@ -15,7 +16,13 @@ class EditAnnouncement extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('Announcement deleted')
+                        ->success()
+                        ->body('The announcement has been deleted successfully.'),
+                ),
         ];
     }
 
@@ -48,5 +55,13 @@ class EditAnnouncement extends EditRecord
             'title' => $this->data['seo_title'],
             'description' => $this->data['meta_description'],
         ]);
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Announcement updated')
+            ->success()
+            ->body('The announcement has been saved successfully.');
     }
 }

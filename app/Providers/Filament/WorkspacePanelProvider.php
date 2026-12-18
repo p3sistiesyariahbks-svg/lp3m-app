@@ -20,6 +20,7 @@ use Caresome\FilamentAuthDesigner\Data\AuthPageConfig;
 use Caresome\FilamentAuthDesigner\Enums\MediaPosition;
 use Cog\Laravel\Ban\Http\Middleware\LogsOutBannedUser;
 use Filament\Actions\Action;
+use Filament\Enums\DatabaseNotificationsPosition;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -74,6 +75,8 @@ class WorkspacePanelProvider extends PanelProvider
             ->icons([
                 TablesIconAlias::COLUMNS_COLLAPSE_BUTTON => Heroicon::ChevronUp,
             ])
+            ->databaseNotifications(position: DatabaseNotificationsPosition::Topbar)
+            ->databaseNotificationsPollingInterval('30s')
             ->discoverResources(in: app_path('Filament/Workspace/Resources'), for: 'App\Filament\Workspace\Resources')
             ->discoverPages(in: app_path('Filament/Workspace/Pages'), for: 'App\Filament\Workspace\Pages')
             ->pages([])

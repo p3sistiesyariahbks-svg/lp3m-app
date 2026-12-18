@@ -49,7 +49,7 @@ class LatestAnnouncements extends TableWidget
             ->emptyStateHeading('No announcements yet')
             ->emptyStateDescription('Once announcements are published, they will appear here.')
             ->paginated(false)
-            ->recordUrl(fn (Announcement $record): string => route('announcements.show', $record->slug))
+            ->recordUrl(fn (Announcement $record): string => $record->getUrlForSEO())
             ->openRecordUrlInNewTab()
             ->recordAction(null)
             ->reorderableColumns(false)

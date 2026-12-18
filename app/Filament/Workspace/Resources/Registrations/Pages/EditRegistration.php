@@ -4,6 +4,7 @@ namespace App\Filament\Workspace\Resources\Registrations\Pages;
 
 use App\Enums\RegistrationStatus;
 use App\Filament\Workspace\Resources\Registrations\RegistrationResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditRegistration extends EditRecord
@@ -23,5 +24,13 @@ class EditRegistration extends EditRecord
             'submitted_at' => now(),
             'note' => null,
         ];
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Registration submitted')
+            ->success()
+            ->body('The registration has been submitted successfully.');
     }
 }

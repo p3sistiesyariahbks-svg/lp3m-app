@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\GalleryVideos\Pages;
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\GalleryVideos\GalleryVideoResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditGalleryVideo extends EditRecord
@@ -15,7 +16,13 @@ class EditGalleryVideo extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('Video deleted')
+                        ->success()
+                        ->body('The video has been deleted successfully.'),
+                ),
         ];
     }
 
@@ -48,5 +55,13 @@ class EditGalleryVideo extends EditRecord
             'title' => $this->data['seo_title'],
             'description' => $this->data['meta_description'],
         ]);
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Video updated')
+            ->success()
+            ->body('The video has been saved successfully.');
     }
 }

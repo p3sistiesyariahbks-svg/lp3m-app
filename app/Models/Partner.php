@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Enums\StatusType;
+use App\Observers\PartnerObserver;
 use Database\Factories\PartnerFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,6 +16,7 @@ use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
+#[ObservedBy([PartnerObserver::class])]
 class Partner extends Model implements HasMedia
 {
     /** @use HasFactory<PartnerFactory> */

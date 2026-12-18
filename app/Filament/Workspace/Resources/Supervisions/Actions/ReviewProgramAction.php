@@ -8,6 +8,7 @@ use App\Models\Program;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\ToggleButtons;
+use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\Enums\Width;
 
@@ -78,6 +79,11 @@ class ReviewProgramAction
 
                 $action->success();
             })
-            ->successNotificationTitle('Program reviewed');
+            ->successNotification(
+                Notification::make()
+                    ->title('Program reviewed')
+                    ->success()
+                    ->body('The program has been reviewed successfully.'),
+            );
     }
 }

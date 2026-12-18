@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\StatusType;
+use App\Observers\AnnouncementObserver;
 use Closure;
 use Cviebrock\EloquentSluggable\Sluggable;
 use CyrildeWit\EloquentViewable\Contracts\Viewable;
@@ -10,6 +11,7 @@ use CyrildeWit\EloquentViewable\InteractsWithViews;
 use Database\Factories\AnnouncementFactory;
 use Filament\Forms\Components\RichEditor\Models\Concerns\InteractsWithRichContent;
 use Filament\Forms\Components\RichEditor\Models\Contracts\HasRichContent;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,6 +27,7 @@ use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
+#[ObservedBy([AnnouncementObserver::class])]
 class Announcement extends Model implements HasMedia, HasRichContent, Viewable
 {
     /** @use HasFactory<AnnouncementFactory> */

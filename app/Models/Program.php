@@ -10,7 +10,9 @@ use App\Enums\ProgramType;
 use App\Enums\RecognitionCategory;
 use App\Enums\RegionLevel;
 use App\Enums\Semester;
+use App\Observers\ProgramObserver;
 use Database\Factories\ProgramFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -29,6 +31,7 @@ use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
+#[ObservedBy([ProgramObserver::class])]
 class Program extends Model implements HasMedia
 {
     /** @use HasFactory<ProgramFactory> */

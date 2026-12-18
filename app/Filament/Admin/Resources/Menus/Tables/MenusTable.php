@@ -8,6 +8,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -61,14 +62,26 @@ class MenusTable
                         ->hiddenLabel(),
                     DeleteAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Menu deleted')
+                                ->success()
+                                ->body('The menu has been deleted successfully.'),
+                        ),
                 ])
                     ->buttonGroup(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
-                        ->label('Delete Selected'),
+                        ->label('Delete Selected')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Menus deleted')
+                                ->success()
+                                ->body('The selected menus have been deleted successfully.'),
+                        ),
                 ]),
             ])
             ->emptyStateIcon(Heroicon::OutlinedBars3)

@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\GalleryCategories\Pages;
 
 use App\Filament\Admin\Resources\GalleryCategories\GalleryCategoryResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditGalleryCategory extends EditRecord
@@ -14,7 +15,13 @@ class EditGalleryCategory extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('Category deleted')
+                        ->success()
+                        ->body('The category has been deleted successfully.'),
+                ),
         ];
     }
 
@@ -23,5 +30,13 @@ class EditGalleryCategory extends EditRecord
         $this->refreshFormData([
             'slug',
         ]);
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Category updated')
+            ->success()
+            ->body('The category has been saved successfully.');
     }
 }

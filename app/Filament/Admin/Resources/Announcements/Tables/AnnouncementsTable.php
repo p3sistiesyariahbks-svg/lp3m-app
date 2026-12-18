@@ -10,6 +10,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -86,7 +87,7 @@ class AnnouncementsTable
                         ->icon(Heroicon::GlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (Announcement $record): string => route('announcements.show', $record->slug))
+                        ->url(fn (Announcement $record): string => $record->getUrlForSEO())
                         ->openUrlInNewTab()
                         ->disabled(fn (Announcement $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()
@@ -94,14 +95,26 @@ class AnnouncementsTable
                         ->hiddenLabel(),
                     DeleteAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Announcement deleted')
+                                ->success()
+                                ->body('The announcement has been deleted successfully.'),
+                        ),
                 ])
                     ->buttonGroup(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
-                        ->label('Delete Selected'),
+                        ->label('Delete Selected')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Announcements deleted')
+                                ->success()
+                                ->body('The selected announcements have been deleted successfully.'),
+                        ),
                 ]),
             ])
             ->emptyStateIcon(Heroicon::OutlinedInformationCircle)

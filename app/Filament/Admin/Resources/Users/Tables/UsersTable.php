@@ -11,6 +11,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
@@ -104,7 +105,12 @@ class UsersTable
                         ->modalIcon(Heroicon::OutlinedNoSymbol)
                         ->modalHeading(fn (Action $action): string => "Ban {$action->getRecordTitle()}")
                         ->action(fn (User $record) => $record->ban())
-                        ->successNotificationTitle('Banned')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('User banned')
+                                ->success()
+                                ->body('The user has been banned successfully.'),
+                        )
                         ->visible(fn (User $record): bool => $record->isNotBanned())
                         ->disabled(fn (User $record): bool => $record->hasRole(RoleType::SuperAdmin)),
                     Action::make('unban')
@@ -115,7 +121,12 @@ class UsersTable
                         ->modalIcon(Heroicon::OutlinedCheckCircle)
                         ->modalHeading(fn (Action $action): string => "Unban {$action->getRecordTitle()}")
                         ->action(fn (User $record) => $record->unban())
-                        ->successNotificationTitle('Unbanned')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('User unbanned')
+                                ->success()
+                                ->body('The user has been unbanned successfully.'),
+                        )
                         ->visible(fn (User $record): bool => $record->isBanned())
                         ->disabled(fn (User $record): bool => $record->hasRole(RoleType::SuperAdmin)),
                     EditAction::make()
@@ -127,6 +138,12 @@ class UsersTable
                     DeleteAction::make()
                         ->color('gray')
                         ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('User deleted')
+                                ->success()
+                                ->body('The user has been deleted successfully.'),
+                        )
                         ->disabled(fn (User $record): bool => $record->hasRole(RoleType::SuperAdmin))
                         ->authorizationTooltip()
                         ->authorizationMessage('The super admin cannot be deleted'),
@@ -143,7 +160,12 @@ class UsersTable
                         ->modalIcon(Heroicon::OutlinedNoSymbol)
                         ->modalHeading(fn (BulkAction $action): string => "Ban selected {$action->getTitleCasePluralModelLabel()}")
                         ->action(fn (Collection $records) => $records->each->ban())
-                        ->successNotificationTitle('Banned'),
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Users banned')
+                                ->success()
+                                ->body('The selected users have been banned successfully.'),
+                        ),
                     BulkAction::make('unban')
                         ->icon(Heroicon::CheckCircle)
                         ->color('primary')
@@ -152,9 +174,20 @@ class UsersTable
                         ->modalIcon(Heroicon::OutlinedCheckCircle)
                         ->modalHeading(fn (BulkAction $action): string => "Unban selected {$action->getTitleCasePluralModelLabel()}")
                         ->action(fn (Collection $records) => $records->each->unban())
-                        ->successNotificationTitle('Unbanned'),
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Users unbanned')
+                                ->success()
+                                ->body('The selected users have been unbanned successfully.'),
+                        ),
                     DeleteBulkAction::make()
-                        ->label('Delete Selected'),
+                        ->label('Delete Selected')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Users deleted')
+                                ->success()
+                                ->body('The selected users have been deleted successfully.'),
+                        ),
                 ]),
             ])
             ->emptyStateIcon(Heroicon::OutlinedUserCircle)

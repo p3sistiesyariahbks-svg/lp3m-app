@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\News\Pages;
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\News\NewsResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditNews extends EditRecord
@@ -15,7 +16,13 @@ class EditNews extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('News deleted')
+                        ->success()
+                        ->body('The news has been deleted successfully.'),
+                ),
         ];
     }
 
@@ -48,5 +55,13 @@ class EditNews extends EditRecord
             'title' => $this->data['seo_title'],
             'description' => $this->data['meta_description'],
         ]);
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('News updated')
+            ->success()
+            ->body('The news has been saved successfully.');
     }
 }

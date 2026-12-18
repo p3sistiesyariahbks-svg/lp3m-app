@@ -9,6 +9,7 @@ use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -60,6 +61,12 @@ class BackupsTable
                     DeleteAction::make()
                         ->color('gray')
                         ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Backup deleted')
+                                ->success()
+                                ->body('The backup has been deleted successfully.'),
+                        )
                         ->disabled(fn (Backup $record): bool => $record->status === BackupStatus::Running)
                         ->authorizationTooltip()
                         ->authorizationMessage('Running backups cannot be deleted'),
@@ -69,7 +76,13 @@ class BackupsTable
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
-                        ->label('Delete Selected'),
+                        ->label('Delete Selected')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Backups deleted')
+                                ->success()
+                                ->body('The selected backups have been deleted successfully.'),
+                        ),
                 ]),
             ])
             ->emptyStateIcon(Heroicon::OutlinedArchiveBox)

@@ -4,6 +4,7 @@ namespace App\Filament\Workspace\Resources\Programs\Pages;
 
 use App\Enums\ProgramStatus;
 use App\Filament\Workspace\Resources\Programs\ProgramResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditProgram extends EditRecord
@@ -23,5 +24,13 @@ class EditProgram extends EditRecord
     protected function afterSave(): void
     {
         $this->record->refresh();
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Program submitted')
+            ->success()
+            ->body('The program has been submitted successfully.');
     }
 }

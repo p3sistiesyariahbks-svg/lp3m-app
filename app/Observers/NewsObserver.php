@@ -2,7 +2,12 @@
 
 namespace App\Observers;
 
+use App\Enums\RoleType;
+use App\Enums\StatusType;
 use App\Models\News;
+use App\Models\User;
+use App\Notifications\NewsPublished;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use JordJD\PHPSummary\SummaryTool;
 use Mtownsend\ReadTime\ReadTime;
@@ -30,5 +35,39 @@ class NewsObserver
             ->omitSeconds()
             ->wpm(230)
             ->get();
+    }
+
+    /**
+     * Handle the News "created" event.
+     */
+    public function created(News $news): void
+    {
+        if ($news->status === StatusType::Published) {
+            $users = User::query()
+                ->role([
+                    RoleType::SuperAdmin,
+                    RoleType::Admin,
+                ])
+                ->get();
+
+            Notification::send($users, new NewsPublished($news));
+        }
+    }
+
+    /**
+     * Handle the News "updated" event.
+     */
+    public function updated(News $news): void
+    {
+        if ($news->wasChanged('status') && $news->status === StatusType::Published) {
+            $users = User::query()
+                ->role([
+                    RoleType::SuperAdmin,
+                    RoleType::Admin,
+                ])
+                ->get();
+
+            Notification::send($users, new NewsPublished($news));
+        }
     }
 }

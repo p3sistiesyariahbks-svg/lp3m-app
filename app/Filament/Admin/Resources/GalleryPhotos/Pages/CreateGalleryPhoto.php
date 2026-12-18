@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\GalleryPhotos\Pages;
 use App\Enums\GalleryType;
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\GalleryPhotos\GalleryPhotoResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateGalleryPhoto extends CreateRecord
@@ -28,5 +29,13 @@ class CreateGalleryPhoto extends CreateRecord
             'title' => $this->data['seo_title'],
             'description' => $this->data['meta_description'],
         ]);
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Photo created')
+            ->success()
+            ->body('The photo has been created successfully.');
     }
 }

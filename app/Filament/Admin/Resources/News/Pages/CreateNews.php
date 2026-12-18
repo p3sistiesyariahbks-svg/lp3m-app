@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\News\Pages;
 
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\News\NewsResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateNews extends CreateRecord
@@ -25,5 +26,13 @@ class CreateNews extends CreateRecord
             'title' => $this->data['seo_title'],
             'description' => $this->data['meta_description'],
         ]);
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('News created')
+            ->success()
+            ->body('The news has been created successfully.');
     }
 }

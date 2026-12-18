@@ -10,6 +10,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -97,7 +98,7 @@ class GalleryPhotosTable
                         ->icon(Heroicon::GlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (Gallery $record): string => route('gallery.photos.show', $record->slug))
+                        ->url(fn (Gallery $record): string => $record->getUrlForSEO())
                         ->openUrlInNewTab()
                         ->disabled(fn (Gallery $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()
@@ -105,14 +106,26 @@ class GalleryPhotosTable
                         ->hiddenLabel(),
                     DeleteAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Photo deleted')
+                                ->success()
+                                ->body('The photo has been deleted successfully.'),
+                        ),
                 ])
                     ->buttonGroup(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
-                        ->label('Delete Selected'),
+                        ->label('Delete Selected')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('Photos deleted')
+                                ->success()
+                                ->body('The selected photos have been deleted successfully.'),
+                        ),
                 ]),
             ])
             ->emptyStateIcon(Heroicon::OutlinedPhoto)

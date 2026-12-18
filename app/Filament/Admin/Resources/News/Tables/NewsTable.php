@@ -10,6 +10,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -93,7 +94,7 @@ class NewsTable
                         ->icon(Heroicon::GlobeAlt)
                         ->color('gray')
                         ->hiddenLabel()
-                        ->url(fn (News $record): string => route('news.show', $record->slug))
+                        ->url(fn (News $record): string => $record->getUrlForSEO())
                         ->openUrlInNewTab()
                         ->disabled(fn (News $record): bool => $record->status !== StatusType::Published),
                     EditAction::make()
@@ -101,14 +102,26 @@ class NewsTable
                         ->hiddenLabel(),
                     DeleteAction::make()
                         ->color('gray')
-                        ->hiddenLabel(),
+                        ->hiddenLabel()
+                        ->successNotification(
+                            Notification::make()
+                                ->title('News deleted')
+                                ->success()
+                                ->body('The news has been deleted successfully.'),
+                        ),
                 ])
                     ->buttonGroup(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
-                        ->label('Delete Selected'),
+                        ->label('Delete Selected')
+                        ->successNotification(
+                            Notification::make()
+                                ->title('News deleted')
+                                ->success()
+                                ->body('The selected news have been deleted successfully.'),
+                        ),
                 ]),
             ])
             ->emptyStateIcon(Heroicon::OutlinedNewspaper)

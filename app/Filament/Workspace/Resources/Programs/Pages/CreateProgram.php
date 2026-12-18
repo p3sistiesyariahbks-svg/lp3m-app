@@ -4,6 +4,7 @@ namespace App\Filament\Workspace\Resources\Programs\Pages;
 
 use App\Enums\ProgramStatus;
 use App\Filament\Workspace\Resources\Programs\ProgramResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateProgram extends CreateRecord
@@ -18,5 +19,13 @@ class CreateProgram extends CreateRecord
             'status' => ProgramStatus::Submitted,
             'submitted_at' => now(),
         ];
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Program submitted')
+            ->success()
+            ->body('The program has been submitted successfully.');
     }
 }

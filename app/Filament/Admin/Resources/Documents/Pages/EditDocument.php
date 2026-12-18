@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\Documents\Pages;
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\Documents\DocumentResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditDocument extends EditRecord
@@ -15,7 +16,13 @@ class EditDocument extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('Document deleted')
+                        ->success()
+                        ->body('The document has been deleted successfully.'),
+                ),
         ];
     }
 
@@ -48,5 +55,13 @@ class EditDocument extends EditRecord
             'title' => $this->data['seo_title'],
             'description' => $this->data['meta_description'],
         ]);
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Document updated')
+            ->success()
+            ->body('The document has been saved successfully.');
     }
 }

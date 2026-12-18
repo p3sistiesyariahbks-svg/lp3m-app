@@ -7,6 +7,7 @@ use App\Models\Registration;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\ToggleButtons;
+use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\Enums\Width;
 
@@ -71,6 +72,11 @@ class ReviewRegistrationAction
 
                 $action->success();
             })
-            ->successNotificationTitle('Registration reviewed');
+            ->successNotification(
+                Notification::make()
+                    ->title('Registration reviewed')
+                    ->success()
+                    ->body('The registration has been reviewed successfully.'),
+            );
     }
 }

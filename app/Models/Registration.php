@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Enums\GuardianRelation;
 use App\Enums\RegistrationStatus;
+use App\Observers\RegistrationObserver;
 use Database\Factories\RegistrationFactory;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +22,7 @@ use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
+#[ObservedBy([RegistrationObserver::class])]
 class Registration extends Model implements HasMedia
 {
     /** @use HasFactory<RegistrationFactory> */

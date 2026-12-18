@@ -10,6 +10,7 @@ use App\Models\Backup;
 use App\Settings\BackupSettings;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
 use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 use Filament\Support\Enums\Width;
@@ -57,7 +58,12 @@ class ListBackups extends ListRecords
 
                     $action->success();
                 })
-                ->successNotificationTitle('Backup started'),
+                ->successNotification(
+                    Notification::make()
+                        ->title('Backup started')
+                        ->success()
+                        ->body('The backup is running in the background.'),
+                ),
         ];
     }
 

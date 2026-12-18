@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\GalleryPhotos\Pages;
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\GalleryPhotos\GalleryPhotoResource;
 use Filament\Actions\DeleteAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditGalleryPhoto extends EditRecord
@@ -15,7 +16,13 @@ class EditGalleryPhoto extends EditRecord
     {
         return [
             DeleteAction::make()
-                ->label('Delete'),
+                ->label('Delete')
+                ->successNotification(
+                    Notification::make()
+                        ->title('Photo deleted')
+                        ->success()
+                        ->body('The photo has been deleted successfully.'),
+                ),
         ];
     }
 
@@ -48,5 +55,13 @@ class EditGalleryPhoto extends EditRecord
             'title' => $this->data['seo_title'],
             'description' => $this->data['meta_description'],
         ]);
+    }
+
+    protected function getSavedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Photo updated')
+            ->success()
+            ->body('The photo has been saved successfully.');
     }
 }

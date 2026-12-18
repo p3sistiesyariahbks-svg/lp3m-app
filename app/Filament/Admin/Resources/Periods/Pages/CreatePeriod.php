@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Periods\Pages;
 
 use App\Enums\StatusType;
 use App\Filament\Admin\Resources\Periods\PeriodResource;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreatePeriod extends CreateRecord
@@ -17,5 +18,13 @@ class CreatePeriod extends CreateRecord
         }
 
         return $data;
+    }
+
+    protected function getCreatedNotification(): ?Notification
+    {
+        return Notification::make()
+            ->title('Period created')
+            ->success()
+            ->body('The period has been created successfully.');
     }
 }

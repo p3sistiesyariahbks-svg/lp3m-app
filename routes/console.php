@@ -36,7 +36,8 @@ Schedule::call(function (): void {
         $model::query()
             ->where('status', StatusType::Scheduled)
             ->where('published_at', '<=', now())
-            ->update(['status' => StatusType::Published]);
+            ->lazyById()
+            ->each->update(['status' => StatusType::Published]);
     }
 })
     ->name('publish-scheduled-records')
