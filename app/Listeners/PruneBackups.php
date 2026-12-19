@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace App\Listeners;
 
 use App\Enums\BackupStatus;
+use App\Enums\RoleType;
 use App\Models\Backup;
+use App\Models\User;
+use App\Notifications\CleanupCompleted;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Backup\Events\CleanupWasSuccessful;
 
@@ -31,5 +35,14 @@ final class PruneBackups
             ->reject(fn (Backup $backup): bool => Storage::disk($backup->disk)->exists($backup->path))
             ->each
             ->delete();
+
+        $users = User::query()
+            ->role([
+                RoleType::SuperAdmin,
+                RoleType::Admin,
+            ])
+            ->get();
+
+        Notification::send($users, new CleanupCompleted);
     }
 }

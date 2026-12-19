@@ -13,6 +13,7 @@ use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 final class ProgramReviewed extends Notification implements ShouldQueue
@@ -31,7 +32,7 @@ final class ProgramReviewed extends Notification implements ShouldQueue
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'mail'];
     }
 
     /**
@@ -40,6 +41,19 @@ final class ProgramReviewed extends Notification implements ShouldQueue
     public function shouldSend(object $notifiable, string $channel): bool
     {
         return app(NotificationSettings::class)->program_reviewed;
+    }
+
+    /**
+     * Get the mail representation of the notification.
+     */
+    public function toMail(User $notifiable): MailMessage
+    {
+        return (new MailMessage)
+            ->subject('Program reviewed')
+            ->markdown('mail.program-reviewed', [
+                'program' => $this->program,
+                'url' => ProgramResource::getUrl('view', ['record' => $this->program], panel: 'workspace'),
+            ]);
     }
 
     /**

@@ -149,71 +149,50 @@ final class ManageNotifications extends SettingsPage
                                     ]),
                                     Flex::make([
                                         Group::make([
-                                            Text::make('News Published')
+                                            Text::make('Content Published')
                                                 ->weight(FontWeight::Medium)
                                                 ->color('neutral'),
-                                            Text::make('Notify admins when news is published'),
+                                            Text::make('Notify admins when other content is published'),
                                         ])
                                             ->gap(false),
-                                        Toggle::make('news_published')
+                                        Toggle::make('content_published')
                                             ->required()
-                                            ->label('News Published')
+                                            ->label('Content Published')
+                                            ->hiddenLabel()
+                                            ->grow(false),
+                                    ]),
+                                ])
+                                    ->dense(false),
+                            ])
+                                ->dense(true),
+                            Group::make([
+                                Text::make('Backup'),
+                                Group::make([
+                                    Flex::make([
+                                        Group::make([
+                                            Text::make('Backup Completed')
+                                                ->weight(FontWeight::Medium)
+                                                ->color('neutral'),
+                                            Text::make('Notify admins when a backup or cleanup is completed'),
+                                        ])
+                                            ->gap(false),
+                                        Toggle::make('backup_completed')
+                                            ->required()
+                                            ->label('Backup Completed')
                                             ->hiddenLabel()
                                             ->grow(false),
                                     ]),
                                     Flex::make([
                                         Group::make([
-                                            Text::make('Document Published')
+                                            Text::make('Backup Failed')
                                                 ->weight(FontWeight::Medium)
                                                 ->color('neutral'),
-                                            Text::make('Notify admins when a document is published'),
+                                            Text::make('Notify admins when a backup or cleanup fails'),
                                         ])
                                             ->gap(false),
-                                        Toggle::make('document_published')
+                                        Toggle::make('backup_failed')
                                             ->required()
-                                            ->label('Document Published')
-                                            ->hiddenLabel()
-                                            ->grow(false),
-                                    ]),
-                                    Flex::make([
-                                        Group::make([
-                                            Text::make('Gallery Published')
-                                                ->weight(FontWeight::Medium)
-                                                ->color('neutral'),
-                                            Text::make('Notify admins when a gallery is published'),
-                                        ])
-                                            ->gap(false),
-                                        Toggle::make('gallery_published')
-                                            ->required()
-                                            ->label('Gallery Published')
-                                            ->hiddenLabel()
-                                            ->grow(false),
-                                    ]),
-                                    Flex::make([
-                                        Group::make([
-                                            Text::make('Page Published')
-                                                ->weight(FontWeight::Medium)
-                                                ->color('neutral'),
-                                            Text::make('Notify admins when a page is published'),
-                                        ])
-                                            ->gap(false),
-                                        Toggle::make('page_published')
-                                            ->required()
-                                            ->label('Page Published')
-                                            ->hiddenLabel()
-                                            ->grow(false),
-                                    ]),
-                                    Flex::make([
-                                        Group::make([
-                                            Text::make('Partner Published')
-                                                ->weight(FontWeight::Medium)
-                                                ->color('neutral'),
-                                            Text::make('Notify admins when a partner is published'),
-                                        ])
-                                            ->gap(false),
-                                        Toggle::make('partner_published')
-                                            ->required()
-                                            ->label('Partner Published')
+                                            ->label('Backup Failed')
                                             ->hiddenLabel()
                                             ->grow(false),
                                     ]),

@@ -13,6 +13,7 @@ use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 final class RegistrationReviewed extends Notification implements ShouldQueue
@@ -31,7 +32,7 @@ final class RegistrationReviewed extends Notification implements ShouldQueue
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'mail'];
     }
 
     /**
@@ -40,6 +41,19 @@ final class RegistrationReviewed extends Notification implements ShouldQueue
     public function shouldSend(object $notifiable, string $channel): bool
     {
         return app(NotificationSettings::class)->registration_reviewed;
+    }
+
+    /**
+     * Get the mail representation of the notification.
+     */
+    public function toMail(User $notifiable): MailMessage
+    {
+        return (new MailMessage)
+            ->subject('Registration reviewed')
+            ->markdown('mail.registration-reviewed', [
+                'registration' => $this->registration,
+                'url' => RegistrationResource::getUrl('view', ['record' => $this->registration], panel: 'workspace'),
+            ]);
     }
 
     /**

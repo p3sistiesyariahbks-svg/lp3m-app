@@ -47,7 +47,8 @@ final class BackupStatsOverview extends StatsOverviewWidget
                 'Used Storage',
                 Number::fileSize(
                     $this->getPageTableQuery()
-                        ->sum('size')
+                        ->pluck('size')
+                        ->sum()
                 )
             )
                 ->icon(Heroicon::OutlinedCircleStack)

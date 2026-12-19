@@ -20,15 +20,11 @@ final class NotificationSettings extends Settings
 
     public bool $announcement_published;
 
-    public bool $news_published;
+    public bool $content_published;
 
-    public bool $document_published;
+    public bool $backup_completed;
 
-    public bool $gallery_published;
-
-    public bool $page_published;
-
-    public bool $partner_published;
+    public bool $backup_failed;
 
     public int $retention_days;
 

@@ -11,6 +11,11 @@ use App\Models\Document;
 use App\Models\Gallery;
 use App\Models\News;
 use App\Models\Page;
+use App\Notifications\BackupHasFailedNotification;
+use App\Notifications\BackupWasSuccessfulNotification;
+use App\Notifications\CleanupHasFailedNotification;
+use App\Notifications\CleanupWasSuccessfulNotification;
+use App\Notifications\ResetPassword;
 use App\Settings\AnalyticsSettings;
 use App\Settings\AppearanceSettings;
 use App\Settings\BackupSettings;
@@ -19,6 +24,7 @@ use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use Filament\Auth\Notifications\ResetPassword as BaseResetPassword;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Schemas\Schema;
@@ -33,6 +39,7 @@ use Filament\Tables\Table;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -44,10 +51,6 @@ use Inertia\Response;
 use Livewire\Livewire;
 use Rankbeam\Seo\Data\SEOData;
 use Rankbeam\Seo\Facades\SEO;
-use Spatie\Backup\Notifications\Notifications\BackupHasFailedNotification;
-use Spatie\Backup\Notifications\Notifications\BackupWasSuccessfulNotification;
-use Spatie\Backup\Notifications\Notifications\CleanupHasFailedNotification;
-use Spatie\Backup\Notifications\Notifications\CleanupWasSuccessfulNotification;
 use Spatie\Backup\Notifications\Notifications\HealthyBackupWasFoundNotification;
 use Spatie\Backup\Notifications\Notifications\UnhealthyBackupWasFoundNotification;
 use Spatie\Sitemap\Tags\Url;
@@ -59,7 +62,7 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        App::bind(BaseResetPassword::class, ResetPassword::class);
     }
 
     /**

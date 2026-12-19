@@ -37,7 +37,7 @@ final class PartnerPublished extends Notification implements ShouldQueue
      */
     public function shouldSend(object $notifiable, string $channel): bool
     {
-        return app(NotificationSettings::class)->partner_published;
+        return app(NotificationSettings::class)->content_published;
     }
 
     /**

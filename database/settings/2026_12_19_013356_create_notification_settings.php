@@ -14,11 +14,9 @@ return new class extends SettingsMigration
         $this->migrator->add('notification.program_submitted', true);
         $this->migrator->add('notification.program_reviewed', true);
         $this->migrator->add('notification.announcement_published', false);
-        $this->migrator->add('notification.news_published', false);
-        $this->migrator->add('notification.document_published', false);
-        $this->migrator->add('notification.gallery_published', false);
-        $this->migrator->add('notification.page_published', false);
-        $this->migrator->add('notification.partner_published', false);
+        $this->migrator->add('notification.content_published', false);
+        $this->migrator->add('notification.backup_completed', false);
+        $this->migrator->add('notification.backup_failed', true);
         $this->migrator->add('notification.retention_days', 90);
     }
 };
