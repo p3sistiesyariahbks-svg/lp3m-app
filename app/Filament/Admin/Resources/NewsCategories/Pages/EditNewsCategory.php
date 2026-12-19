@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\NewsCategories\Pages;
 
 use App\Filament\Admin\Resources\NewsCategories\NewsCategoryResource;
@@ -7,7 +9,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
-class EditNewsCategory extends EditRecord
+final class EditNewsCategory extends EditRecord
 {
     protected static string $resource = NewsCategoryResource::class;
 

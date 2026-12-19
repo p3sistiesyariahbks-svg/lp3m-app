@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\RoleType;
@@ -17,7 +19,7 @@ use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 
-class ManageAnalytics extends SettingsPage
+final class ManageAnalytics extends SettingsPage
 {
     protected static ?string $cluster = SettingsCluster::class;
 

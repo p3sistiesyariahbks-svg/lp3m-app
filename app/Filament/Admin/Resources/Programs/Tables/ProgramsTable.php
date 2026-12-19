@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Programs\Tables;
 
 use App\Enums\ProgramStatus;
@@ -23,7 +25,7 @@ use Filament\Tables\Grouping\Group;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
 
-class ProgramsTable
+final class ProgramsTable
 {
     public static function configure(Table $table): Table
     {

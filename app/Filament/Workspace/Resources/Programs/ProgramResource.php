@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Programs;
 
 use App\Enums\ProgramStatus;
@@ -20,7 +22,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-class ProgramResource extends Resource
+final class ProgramResource extends Resource
 {
     protected static ?string $model = Program::class;
 

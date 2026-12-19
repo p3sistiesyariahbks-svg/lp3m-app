@@ -110,6 +110,17 @@ return new class extends Migration
     }
 
     /**
+     * Reverse the migration.
+     *
+     * Intentionally irreversible — see the class docblock. The dropped columns
+     * only ever held NULLs, so there is nothing to restore.
+     */
+    public function down(): void
+    {
+        // No-op: this migration is irreversible by design.
+    }
+
+    /**
      * Log a warning (with row counts) if any column about to be dropped holds
      * non-null data. Non-fatal by design: aborting here would block the whole
      * upgrade over columns that were always null in every shipped install.
@@ -149,16 +160,5 @@ return new class extends Migration
             .'These values are NOT migrated — the numeric SEO score is now Pro-owned '
             .'(run the Pro scan to regenerate it). See UPGRADING.md.'
         );
-    }
-
-    /**
-     * Reverse the migration.
-     *
-     * Intentionally irreversible — see the class docblock. The dropped columns
-     * only ever held NULLs, so there is nothing to restore.
-     */
-    public function down(): void
-    {
-        // No-op: this migration is irreversible by design.
     }
 };

@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\Document;
 use Illuminate\Database\Seeder;
 
-class DocumentSeeder extends Seeder
+final class DocumentSeeder extends Seeder
 {
     /**
      * Run the database seeds.

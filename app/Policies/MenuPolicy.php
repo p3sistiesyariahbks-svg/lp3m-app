@@ -9,7 +9,7 @@ use App\Models\Menu;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class MenuPolicy
+final class MenuPolicy
 {
     use HandlesAuthorization;
 

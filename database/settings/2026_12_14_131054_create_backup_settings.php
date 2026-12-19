@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Enums\BackupFrequency;
 use App\Enums\BackupRetentionPeriod;
 use App\Enums\BackupTimeOfDay;

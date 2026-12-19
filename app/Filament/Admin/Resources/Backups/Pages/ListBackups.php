@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Backups\Pages;
 
 use App\Enums\BackupStatus;
@@ -16,7 +18,7 @@ use Filament\Resources\Pages\ListRecords;
 use Filament\Support\Enums\Width;
 use Illuminate\Support\Facades\Artisan;
 
-class ListBackups extends ListRecords
+final class ListBackups extends ListRecords
 {
     use ExposesTableToWidgets;
 

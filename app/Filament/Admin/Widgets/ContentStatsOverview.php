@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Widgets;
 
 use App\Enums\StatusType;
@@ -14,7 +16,7 @@ use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Flowframe\Trend\Trend;
 
-class ContentStatsOverview extends StatsOverviewWidget
+final class ContentStatsOverview extends StatsOverviewWidget
 {
     protected ?string $heading = 'Content';
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Registrations\Schemas;
 
 use App\Enums\DegreeLevel;
@@ -19,7 +21,7 @@ use Hugomyb\FilamentMediaAction\Actions\MediaAction;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 
-class RegistrationInfolist
+final class RegistrationInfolist
 {
     public static function configure(Schema $schema): Schema
     {

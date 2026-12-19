@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\TaxonomyType;
@@ -10,7 +12,7 @@ use Illuminate\Support\Str;
 /**
  * @extends Factory<Taxonomy>
  */
-class TaxonomyFactory extends Factory
+final class TaxonomyFactory extends Factory
 {
     /**
      * Define the model's default state.

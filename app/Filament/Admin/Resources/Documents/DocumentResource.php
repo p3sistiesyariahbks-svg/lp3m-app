@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Documents;
 
 use App\Filament\Admin\Resources\Documents\Pages\CreateDocument;
@@ -15,7 +17,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class DocumentResource extends Resource
+final class DocumentResource extends Resource
 {
     protected static ?string $model = Document::class;
 

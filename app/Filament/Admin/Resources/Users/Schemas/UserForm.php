@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Users\Schemas;
 
 use App\Enums\RoleType;
@@ -21,7 +23,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
-class UserForm
+final class UserForm
 {
     public static function configure(Schema $schema): Schema
     {

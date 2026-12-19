@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Programs\Schemas;
 
 use App\Enums\ExpectedOutputType;
@@ -49,7 +51,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
 
-class ProgramForm
+final class ProgramForm
 {
     public static function configure(Schema $schema): Schema
     {

@@ -9,7 +9,7 @@ use App\Models\Period;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class PeriodPolicy
+final class PeriodPolicy
 {
     use HandlesAuthorization;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\RoleType;
@@ -20,7 +22,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
-class ManageAppearance extends SettingsPage
+final class ManageAppearance extends SettingsPage
 {
     protected static ?string $cluster = SettingsCluster::class;
 

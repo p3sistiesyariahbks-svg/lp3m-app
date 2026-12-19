@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Announcements\Pages;
 
 use App\Enums\StatusType;
@@ -8,7 +10,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
-class EditAnnouncement extends EditRecord
+final class EditAnnouncement extends EditRecord
 {
     protected static string $resource = AnnouncementResource::class;
 

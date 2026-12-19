@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Backups\Tables;
 
 use App\Enums\BackupStatus;
@@ -17,7 +19,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Number;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
-class BackupsTable
+final class BackupsTable
 {
     public static function configure(Table $table): Table
     {

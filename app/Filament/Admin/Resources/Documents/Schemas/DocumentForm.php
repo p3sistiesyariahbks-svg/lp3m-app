@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Documents\Schemas;
 
 use App\Enums\StatusType;
@@ -24,7 +26,7 @@ use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 
-class DocumentForm
+final class DocumentForm
 {
     public static function configure(Schema $schema): Schema
     {

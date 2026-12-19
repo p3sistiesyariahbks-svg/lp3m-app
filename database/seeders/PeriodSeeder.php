@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\Guardian;
@@ -14,7 +16,7 @@ use App\Models\StudentProfile;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-class PeriodSeeder extends Seeder
+final class PeriodSeeder extends Seeder
 {
     /**
      * Run the database seeds.

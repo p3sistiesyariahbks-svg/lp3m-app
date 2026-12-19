@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Notifications;
 
 use App\Filament\Admin\Resources\Registrations\RegistrationResource;
@@ -12,7 +14,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 
-class RegistrationSubmitted extends Notification implements ShouldQueue
+final class RegistrationSubmitted extends Notification implements ShouldQueue
 {
     use Queueable;
 

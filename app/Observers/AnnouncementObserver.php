@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Observers;
 
 use App\Enums\RoleType;
@@ -9,7 +11,7 @@ use App\Models\User;
 use App\Notifications\AnnouncementPublished;
 use Illuminate\Support\Facades\Notification;
 
-class AnnouncementObserver
+final class AnnouncementObserver
 {
     /**
      * Handle the Announcement "created" event.

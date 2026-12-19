@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Aliziodev\LaravelTaxonomy\Models\Taxonomy as BaseTaxonomy;
@@ -18,10 +20,24 @@ use Mattiverse\Userstamps\Traits\Userstamps;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
-class Taxonomy extends BaseTaxonomy
+final class Taxonomy extends BaseTaxonomy
 {
     /** @use HasFactory<TaxonomyFactory> */
     use HasFactory, HasUuids, LogsActivity, Sluggable, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -38,25 +54,11 @@ class Taxonomy extends BaseTaxonomy
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * Get the options for logging model activity.
@@ -69,16 +71,6 @@ class Taxonomy extends BaseTaxonomy
             ->dontLogEmptyChanges()
             ->setDescriptionForEvent(fn (string $eventName): string => "Taxonomy \"{$this->name}\" was {$eventName}")
             ->useLogName('taxonomy');
-    }
-
-    /**
-     * Get the taxonomy's slug source.
-     */
-    protected function slugSource(): Attribute
-    {
-        return Attribute::make(
-            get: fn (): string => $this->slug ?: $this->name,
-        );
     }
 
     /**
@@ -108,7 +100,7 @@ class Taxonomy extends BaseTaxonomy
      */
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(static::class, 'parent_id', 'id');
+        return $this->belongsTo(self::class, 'parent_id', 'id');
     }
 
     /**
@@ -116,7 +108,7 @@ class Taxonomy extends BaseTaxonomy
      */
     public function children(): HasMany
     {
-        return $this->hasMany(static::class, 'parent_id', 'id')->orderBy('lft');
+        return $this->hasMany(self::class, 'parent_id', 'id')->orderBy('lft');
     }
 
     /**
@@ -141,5 +133,15 @@ class Taxonomy extends BaseTaxonomy
     public function galleries(): MorphToMany
     {
         return $this->morphedByMany(Gallery::class, 'taxonomable', 'taxonomables');
+    }
+
+    /**
+     * Get the taxonomy's slug source.
+     */
+    protected function slugSource(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => $this->slug ?: $this->name,
+        );
     }
 }

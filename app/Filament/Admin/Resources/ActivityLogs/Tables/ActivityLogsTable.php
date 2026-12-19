@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\ActivityLogs\Tables;
 
 use App\Models\ActivityLog;
@@ -12,7 +14,7 @@ use Filament\Tables\Grouping\Group;
 use Filament\Tables\Table;
 use Spatie\Activitylog\Enums\ActivityEvent;
 
-class ActivityLogsTable
+final class ActivityLogsTable
 {
     public static function configure(Table $table): Table
     {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Periods\Pages;
 
 use App\Filament\Admin\Resources\Periods\PeriodResource;
@@ -8,7 +10,7 @@ use Filament\Actions\CreateAction;
 use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 
-class ListPeriods extends ListRecords
+final class ListPeriods extends ListRecords
 {
     use ExposesTableToWidgets;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Supervisions\Actions;
 
 use App\Enums\ProgramStatus;
@@ -12,7 +14,7 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\Enums\Width;
 
-class ReviewProgramAction
+final class ReviewProgramAction
 {
     public static function make(): Action
     {

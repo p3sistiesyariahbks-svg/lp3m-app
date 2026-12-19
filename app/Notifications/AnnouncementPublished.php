@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Notifications;
 
 use App\Models\Announcement;
@@ -11,7 +13,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 
-class AnnouncementPublished extends Notification implements ShouldQueue
+final class AnnouncementPublished extends Notification implements ShouldQueue
 {
     use Queueable;
 

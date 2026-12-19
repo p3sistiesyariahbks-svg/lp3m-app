@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Pages\Auth;
 
 use App\Enums\RoleType;
@@ -7,7 +9,7 @@ use Caresome\FilamentAuthDesigner\Pages\Auth\Register as BaseRegister;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
 
-class Register extends BaseRegister
+final class Register extends BaseRegister
 {
     public function form(Schema $schema): Schema
     {

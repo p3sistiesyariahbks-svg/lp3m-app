@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryCategories\Schemas;
 
 use App\Enums\TaxonomyType;
@@ -11,7 +13,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 
-class GalleryCategoryForm
+final class GalleryCategoryForm
 {
     public static function configure(Schema $schema): Schema
     {

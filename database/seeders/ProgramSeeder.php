@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\Program;
@@ -9,7 +11,7 @@ use App\Models\ProgramReport;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-class ProgramSeeder extends Seeder
+final class ProgramSeeder extends Seeder
 {
     /**
      * Run the database seeds.

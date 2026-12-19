@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Enums\StatusType;
@@ -17,10 +19,24 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[ObservedBy([PartnerObserver::class])]
-class Partner extends Model implements HasMedia
+final class Partner extends Model implements HasMedia
 {
     /** @use HasFactory<PartnerFactory> */
     use HasFactory, HasUuids, InteractsWithMedia, LogsActivity, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -37,25 +53,11 @@ class Partner extends Model implements HasMedia
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -68,19 +70,6 @@ class Partner extends Model implements HasMedia
         'status',
         'published_at',
     ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'published_at' => 'datetime',
-            'status' => StatusType::class,
-        ];
-    }
 
     /**
      * Get the options for logging model activity.
@@ -104,5 +93,18 @@ class Partner extends Model implements HasMedia
             ->useDisk('public')
             ->useFallbackUrl(Vite::asset('resources/images/placeholder.webp'))
             ->useFallbackPath(resource_path('images/placeholder.webp'));
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'published_at' => 'datetime',
+            'status' => StatusType::class,
+        ];
     }
 }

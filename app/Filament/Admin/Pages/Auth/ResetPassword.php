@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages\Auth;
 
 use Caresome\FilamentAuthDesigner\Pages\Auth\ResetPassword as BaseResetPassword;
 use Filament\Schemas\Schema;
 
-class ResetPassword extends BaseResetPassword
+final class ResetPassword extends BaseResetPassword
 {
     public function form(Schema $schema): Schema
     {

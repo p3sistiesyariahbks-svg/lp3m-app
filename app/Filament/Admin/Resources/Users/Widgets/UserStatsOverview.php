@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Users\Widgets;
 
 use App\Enums\RoleType;
@@ -9,7 +11,7 @@ use Filament\Widgets\Concerns\InteractsWithPageTable;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
-class UserStatsOverview extends StatsOverviewWidget
+final class UserStatsOverview extends StatsOverviewWidget
 {
     use InteractsWithPageTable;
 

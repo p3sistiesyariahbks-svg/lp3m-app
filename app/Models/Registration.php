@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Enums\GuardianRelation;
@@ -23,10 +25,24 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[ObservedBy([RegistrationObserver::class])]
-class Registration extends Model implements HasMedia
+final class Registration extends Model implements HasMedia
 {
     /** @use HasFactory<RegistrationFactory> */
     use HasFactory, HasUuids, InteractsWithMedia, LogsActivity, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -43,25 +59,11 @@ class Registration extends Model implements HasMedia
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -79,21 +81,6 @@ class Registration extends Model implements HasMedia
         'reviewed_by',
         'reviewed_at',
     ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'status' => RegistrationStatus::class,
-            'amount' => 'integer',
-            'submitted_at' => 'datetime',
-            'reviewed_at' => 'datetime',
-        ];
-    }
 
     /**
      * Get the options for logging model activity.
@@ -199,5 +186,20 @@ class Registration extends Model implements HasMedia
     public function programs(): HasMany
     {
         return $this->hasMany(Program::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'status' => RegistrationStatus::class,
+            'amount' => 'integer',
+            'submitted_at' => 'datetime',
+            'reviewed_at' => 'datetime',
+        ];
     }
 }

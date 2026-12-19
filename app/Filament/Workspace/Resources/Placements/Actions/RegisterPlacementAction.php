@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Placements\Actions;
 
 use App\Filament\Workspace\Resources\Registrations\RegistrationResource;
@@ -9,7 +11,7 @@ use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 
-class RegisterPlacementAction
+final class RegisterPlacementAction
 {
     public static function make(): Action
     {
@@ -34,12 +36,13 @@ class RegisterPlacementAction
                     return;
                 }
 
-                $registration = Registration::query()->createOrFirst([
-                    'user_id' => auth()->id(),
-                    'period_id' => $placement->period_id,
-                ], [
-                    'placement_id' => $placement->getKey(),
-                ]);
+                $registration = Registration::query()
+                    ->createOrFirst([
+                        'user_id' => auth()->id(),
+                        'period_id' => $placement->period_id,
+                    ], [
+                        'placement_id' => $placement->getKey(),
+                    ]);
 
                 if ($registration->wasRecentlyCreated) {
                     $placement->increment('filled');

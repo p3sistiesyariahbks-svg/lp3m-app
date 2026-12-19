@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Programs\Pages;
 
 use App\Enums\ProgramStatus;
@@ -10,7 +12,7 @@ use Filament\Actions\Action;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Support\Icons\Heroicon;
 
-class ViewProgram extends ViewRecord
+final class ViewProgram extends ViewRecord
 {
     protected static string $resource = ProgramResource::class;
 

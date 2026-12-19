@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryVideos;
 
 use App\Enums\GalleryType;
@@ -17,7 +19,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
-class GalleryVideoResource extends Resource
+final class GalleryVideoResource extends Resource
 {
     protected static ?string $model = Gallery::class;
 

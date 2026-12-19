@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Database\Factories\MenuFactory;
@@ -10,10 +12,24 @@ use Illuminate\Support\Facades\Cache;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
-class Menu extends MenuBuilder
+final class Menu extends MenuBuilder
 {
     /** @use HasFactory<MenuFactory> */
     use HasFactory, HasUuids, LogsActivity;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -30,38 +46,11 @@ class Menu extends MenuBuilder
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
-
-    /**
-     * Get the options for logging model activity.
-     */
-    public function getActivitylogOptions(): LogOptions
-    {
-        return LogOptions::defaults()
-            ->logUnguarded()
-            ->logOnlyDirty()
-            ->dontLogEmptyChanges()
-            ->setDescriptionForEvent(fn (string $eventName): string => "Menu \"{$this->name}\" was {$eventName}")
-            ->useLogName('menu');
-    }
 
     /**
      * Get the menu assigned to the given location.
@@ -84,5 +73,18 @@ class Menu extends MenuBuilder
             ->where('is_visible', true)
             ->with('menuItems')
             ->find($menuId);
+    }
+
+    /**
+     * Get the options for logging model activity.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logUnguarded()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->setDescriptionForEvent(fn (string $eventName): string => "Menu \"{$this->name}\" was {$eventName}")
+            ->useLogName('menu');
     }
 }

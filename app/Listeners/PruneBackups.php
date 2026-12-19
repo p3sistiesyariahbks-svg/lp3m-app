@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Listeners;
 
 use App\Enums\BackupStatus;
@@ -7,7 +9,7 @@ use App\Models\Backup;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Backup\Events\CleanupWasSuccessful;
 
-class PruneBackups
+final class PruneBackups
 {
     /**
      * Create the event listener.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryPhotos\Pages;
 
 use App\Enums\GalleryType;
@@ -8,7 +10,7 @@ use App\Filament\Admin\Resources\GalleryPhotos\GalleryPhotoResource;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreateGalleryPhoto extends CreateRecord
+final class CreateGalleryPhoto extends CreateRecord
 {
     protected static string $resource = GalleryPhotoResource::class;
 

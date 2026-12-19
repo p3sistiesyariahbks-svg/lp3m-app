@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class CategoryResource extends JsonResource
+final class CategoryResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -19,7 +21,7 @@ class CategoryResource extends JsonResource
             'name' => $this->name,
             'description' => $this->description,
             'slug' => $this->slug,
-            'children' => CategoryResource::collection($this->children),
+            'children' => self::collection($this->children),
         ];
     }
 }

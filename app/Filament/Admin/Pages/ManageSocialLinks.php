@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\RoleType;
@@ -12,7 +14,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
-class ManageSocialLinks extends SettingsPage
+final class ManageSocialLinks extends SettingsPage
 {
     protected static ?string $cluster = SettingsCluster::class;
 

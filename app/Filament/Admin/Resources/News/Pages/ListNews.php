@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\News\Pages;
 
 use App\Filament\Admin\Resources\News\NewsResource;
@@ -8,7 +10,7 @@ use Filament\Actions\CreateAction;
 use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 
-class ListNews extends ListRecords
+final class ListNews extends ListRecords
 {
     use ExposesTableToWidgets;
 

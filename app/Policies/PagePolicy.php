@@ -9,7 +9,7 @@ use App\Models\Page;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class PagePolicy
+final class PagePolicy
 {
     use HandlesAuthorization;
 

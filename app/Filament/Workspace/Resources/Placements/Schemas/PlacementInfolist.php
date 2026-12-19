@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Placements\Schemas;
 
 use App\Models\Placement;
@@ -17,7 +19,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
 use Kisame76\FilamentAdvancedRichEditor\Infolists\Components\AdvancedRichEntry;
 
-class PlacementInfolist
+final class PlacementInfolist
 {
     public static function configure(Schema $schema): Schema
     {

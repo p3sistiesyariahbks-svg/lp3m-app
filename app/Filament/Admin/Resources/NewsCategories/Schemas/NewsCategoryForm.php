@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\NewsCategories\Schemas;
 
 use App\Enums\TaxonomyType;
@@ -11,7 +13,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
 
-class NewsCategoryForm
+final class NewsCategoryForm
 {
     public static function configure(Schema $schema): Schema
     {

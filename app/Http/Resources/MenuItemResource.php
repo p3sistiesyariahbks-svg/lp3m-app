@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class MenuItemResource extends JsonResource
+final class MenuItemResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -23,7 +25,7 @@ class MenuItemResource extends JsonResource
             'target' => $this->target,
             'rel' => $this->rel,
             'active' => $this->isActiveOrHasActiveChild(),
-            'children' => MenuItemResource::collection($this->whenLoaded('children')),
+            'children' => self::collection($this->whenLoaded('children')),
         ];
     }
 }

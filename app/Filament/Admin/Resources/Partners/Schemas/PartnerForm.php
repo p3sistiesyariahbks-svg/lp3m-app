@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Partners\Schemas;
 
 use App\Enums\StatusType;
@@ -15,7 +17,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
-class PartnerForm
+final class PartnerForm
 {
     public static function configure(Schema $schema): Schema
     {

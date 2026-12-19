@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryVideos\Pages;
 
 use App\Filament\Admin\Resources\GalleryVideos\GalleryVideoResource;
@@ -8,7 +10,7 @@ use Filament\Actions\CreateAction;
 use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 
-class ListGalleryVideos extends ListRecords
+final class ListGalleryVideos extends ListRecords
 {
     use ExposesTableToWidgets;
 

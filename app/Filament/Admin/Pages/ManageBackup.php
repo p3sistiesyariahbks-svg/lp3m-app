@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\BackupFrequency;
@@ -20,7 +22,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
-class ManageBackup extends SettingsPage
+final class ManageBackup extends SettingsPage
 {
     protected static ?string $cluster = SettingsCluster::class;
 

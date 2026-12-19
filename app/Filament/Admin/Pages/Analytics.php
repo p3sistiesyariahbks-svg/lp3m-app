@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\RoleType;
@@ -18,7 +20,7 @@ use Filament\Pages\Dashboard\Concerns\HasFiltersForm;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
-class Analytics extends BaseDashboard
+final class Analytics extends BaseDashboard
 {
     use HasFiltersForm;
 

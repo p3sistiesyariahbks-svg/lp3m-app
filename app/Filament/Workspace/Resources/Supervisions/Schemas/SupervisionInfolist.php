@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Supervisions\Schemas;
 
 use AhmedAbdelrhman\FilamentMediaGallery\Infolists\Components\MediaGalleryEntry;
@@ -27,7 +29,7 @@ use Hugomyb\FilamentMediaAction\Actions\MediaAction;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 
-class SupervisionInfolist
+final class SupervisionInfolist
 {
     public static function configure(Schema $schema): Schema
     {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Placements;
 
 use App\Enums\StatusType;
@@ -15,7 +17,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
-class PlacementResource extends Resource
+final class PlacementResource extends Resource
 {
     protected static ?string $model = Placement::class;
 

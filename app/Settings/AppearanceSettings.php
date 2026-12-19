@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Settings;
 
 use Caresome\FilamentAuthDesigner\Enums\MediaPosition;
@@ -7,7 +9,7 @@ use Filament\Enums\ThemeMode;
 use Spatie\LaravelSettings\Settings;
 use Spatie\LaravelSettings\SettingsCasts\EnumCast;
 
-class AppearanceSettings extends Settings
+final class AppearanceSettings extends Settings
 {
     public ThemeMode $default_theme = ThemeMode::System;
 

@@ -9,7 +9,7 @@ use App\Models\News;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class NewsPolicy
+final class NewsPolicy
 {
     use HandlesAuthorization;
 

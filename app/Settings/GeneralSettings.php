@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Settings;
 
 use App\Enums\SiteLanguage;
 use Spatie\LaravelSettings\Settings;
 use Spatie\LaravelSettings\SettingsCasts\EnumCast;
 
-class GeneralSettings extends Settings
+final class GeneralSettings extends Settings
 {
     public string $site_name = 'Laravel';
 

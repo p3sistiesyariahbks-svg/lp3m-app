@@ -1,18 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\ProgramType;
 use App\Enums\Semester;
 use App\Enums\StatusType;
 use App\Models\Period;
-use DateTime;
+use DateTimeImmutable;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Period>
  */
-class PeriodFactory extends Factory
+final class PeriodFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -31,14 +33,14 @@ class PeriodFactory extends Factory
             'academic_year' => fake()->numerify('####/####'),
             'semester' => fake()->randomElement(Semester::class),
             'program_starts_at' => fake()->dateTimeBetween('+3 months', '+4 months'),
-            'program_ends_at' => function (array $attributes): DateTime {
+            'program_ends_at' => function (array $attributes): DateTimeImmutable {
                 return fake()->dateTimeBetween(
                     $attributes['program_starts_at'],
                     '+6 months',
                 );
             },
             'registration_opens_at' => fake()->dateTimeBetween('now', '+1 week'),
-            'registration_closes_at' => function (array $attributes): DateTime {
+            'registration_closes_at' => function (array $attributes): DateTimeImmutable {
                 return fake()->dateTimeBetween(
                     $attributes['registration_opens_at'],
                     $attributes['program_starts_at'],

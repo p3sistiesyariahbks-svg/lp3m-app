@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Locations\Schemas;
 
 use App\Enums\RegionLevel;
@@ -20,7 +22,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\Alignment;
 use Kisame76\FilamentAdvancedRichEditor\Forms\Components\AdvancedRichEditor;
 
-class LocationForm
+final class LocationForm
 {
     public static function configure(Schema $schema): Schema
     {

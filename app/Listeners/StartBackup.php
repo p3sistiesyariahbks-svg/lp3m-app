@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Listeners;
 
 use App\Models\Backup;
 use Illuminate\Console\Events\CommandStarting;
 
-class StartBackup
+final class StartBackup
 {
     /**
      * Create the event listener.

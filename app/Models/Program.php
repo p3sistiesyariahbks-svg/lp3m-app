@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Enums\FundingSource;
@@ -32,10 +34,24 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[ObservedBy([ProgramObserver::class])]
-class Program extends Model implements HasMedia
+final class Program extends Model implements HasMedia
 {
     /** @use HasFactory<ProgramFactory> */
     use HasFactory, HasUuids, InteractsWithMedia, LogsActivity, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -52,25 +68,11 @@ class Program extends Model implements HasMedia
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -108,31 +110,6 @@ class Program extends Model implements HasMedia
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'program_type' => ProgramType::class,
-            'recognition_category' => RecognitionCategory::class,
-            'mbkm_program' => MbkmProgram::class,
-            'funding_source' => FundingSource::class,
-            'location_level' => RegionLevel::class,
-            'semester' => Semester::class,
-            'program_starts_at' => 'date',
-            'program_ends_at' => 'date',
-            'sk_date' => 'date',
-            'membership_type' => MembershipType::class,
-            'status' => ProgramStatus::class,
-            'submitted_at' => 'datetime',
-            'reviewed_at' => 'datetime',
-            'graded_at' => 'datetime',
-        ];
-    }
-
-    /**
      * Get the options for logging model activity.
      */
     public function getActivitylogOptions(): LogOptions
@@ -166,44 +143,6 @@ class Program extends Model implements HasMedia
             ->useDisk('local');
         $this->addMediaCollection('documentation')
             ->useDisk('public');
-    }
-
-    /**
-     * Determine whether the program has grades.
-     */
-    protected function hasGrades(): Attribute
-    {
-        return Attribute::make(
-            get: fn (): bool => match ($this->program_type) {
-                ProgramType::KKN, ProgramType::K2P, ProgramType::Internship => true,
-                default => false,
-            },
-        );
-    }
-
-    /**
-     * Scope a query to only include approved programs matching the recap filters.
-     */
-    #[Scope]
-    protected function recap(Builder $query, array $filters): void
-    {
-        $query->where('status', ProgramStatus::Approved)
-            ->when(
-                $filters['academic_year'],
-                fn (Builder $query, string $academicYear): Builder => $query->where('academic_year', $academicYear)
-            )
-            ->when(
-                $filters['semester'],
-                fn (Builder $query, string $semester): Builder => $query->where('semester', $semester)
-            )
-            ->when(
-                $filters['location_level'],
-                fn (Builder $query, string $locationLevel): Builder => $query->where('location_level', $locationLevel)
-            )
-            ->when(
-                $filters['program_type'],
-                fn (Builder $query, string $programType): Builder => $query->where('program_type', $programType)
-            );
     }
 
     /**
@@ -272,5 +211,68 @@ class Program extends Model implements HasMedia
     {
         return $this->hasOne(ProgramReport::class)
             ->withAttributes(['version' => $this->reports()->max('version') + 1]);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'program_type' => ProgramType::class,
+            'recognition_category' => RecognitionCategory::class,
+            'mbkm_program' => MbkmProgram::class,
+            'funding_source' => FundingSource::class,
+            'location_level' => RegionLevel::class,
+            'semester' => Semester::class,
+            'program_starts_at' => 'date',
+            'program_ends_at' => 'date',
+            'sk_date' => 'date',
+            'membership_type' => MembershipType::class,
+            'status' => ProgramStatus::class,
+            'submitted_at' => 'datetime',
+            'reviewed_at' => 'datetime',
+            'graded_at' => 'datetime',
+        ];
+    }
+
+    /**
+     * Determine whether the program has grades.
+     */
+    protected function hasGrades(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): bool => match ($this->program_type) {
+                ProgramType::KKN, ProgramType::K2P, ProgramType::Internship => true,
+                default => false,
+            },
+        );
+    }
+
+    /**
+     * Scope a query to only include approved programs matching the recap filters.
+     */
+    #[Scope]
+    protected function recap(Builder $query, array $filters): void
+    {
+        $query->where('status', ProgramStatus::Approved)
+            ->when(
+                $filters['academic_year'],
+                fn (Builder $query, string $academicYear): Builder => $query->where('academic_year', $academicYear)
+            )
+            ->when(
+                $filters['semester'],
+                fn (Builder $query, string $semester): Builder => $query->where('semester', $semester)
+            )
+            ->when(
+                $filters['location_level'],
+                fn (Builder $query, string $locationLevel): Builder => $query->where('location_level', $locationLevel)
+            )
+            ->when(
+                $filters['program_type'],
+                fn (Builder $query, string $programType): Builder => $query->where('program_type', $programType)
+            );
     }
 }

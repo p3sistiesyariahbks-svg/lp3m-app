@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Observers;
 
 use App\Enums\RoleType;
@@ -9,7 +11,7 @@ use App\Models\User;
 use App\Notifications\DocumentPublished;
 use Illuminate\Support\Facades\Notification;
 
-class DocumentObserver
+final class DocumentObserver
 {
     /**
      * Handle the Document "created" event.

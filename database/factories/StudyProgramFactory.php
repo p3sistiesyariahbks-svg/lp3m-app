@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\DegreeLevel;
@@ -10,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 /**
  * @extends Factory<StudyProgram>
  */
-class StudyProgramFactory extends Factory
+final class StudyProgramFactory extends Factory
 {
     /**
      * Define the model's default state.

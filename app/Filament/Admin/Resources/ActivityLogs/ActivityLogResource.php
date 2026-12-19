@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\ActivityLogs;
 
 use App\Filament\Admin\Resources\ActivityLogs\Pages\ListActivityLogs;
@@ -10,7 +12,7 @@ use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class ActivityLogResource extends Resource
+final class ActivityLogResource extends Resource
 {
     protected static ?string $model = ActivityLog::class;
 

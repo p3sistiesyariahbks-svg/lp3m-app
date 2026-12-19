@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Announcements\Schemas;
 
 use App\Enums\StatusType;
@@ -20,7 +22,7 @@ use Filament\Support\Enums\Alignment;
 use Illuminate\Support\Str;
 use Kisame76\FilamentAdvancedRichEditor\Forms\Components\AdvancedRichEditor;
 
-class AnnouncementForm
+final class AnnouncementForm
 {
     public static function configure(Schema $schema): Schema
     {

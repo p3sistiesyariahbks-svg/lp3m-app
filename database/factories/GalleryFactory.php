@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\GalleryType;
@@ -15,7 +17,7 @@ use Soundasleep\Html2Text;
 /**
  * @extends Factory<Gallery>
  */
-class GalleryFactory extends Factory
+final class GalleryFactory extends Factory
 {
     /**
      * Configure the model factory.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Listeners;
 
 use App\Settings\AppearanceSettings;
@@ -8,7 +10,7 @@ use App\Settings\SeoSettings;
 use Illuminate\Support\Facades\Storage;
 use Spatie\LaravelSettings\Events\SavingSettings;
 
-class DeleteSettingFiles
+final class DeleteSettingFiles
 {
     /**
      * Create the event listener.

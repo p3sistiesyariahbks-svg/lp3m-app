@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Programs\Pages;
 
 use App\Enums\ProgramStatus;
@@ -9,7 +11,7 @@ use Filament\Resources\Pages\ListRecords;
 use Filament\Schemas\Components\Tabs\Tab;
 use Illuminate\Database\Eloquent\Builder;
 
-class ListPrograms extends ListRecords
+final class ListPrograms extends ListRecords
 {
     protected static string $resource = ProgramResource::class;
 

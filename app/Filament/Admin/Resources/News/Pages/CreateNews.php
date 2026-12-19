@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\News\Pages;
 
 use App\Enums\StatusType;
@@ -7,7 +9,7 @@ use App\Filament\Admin\Resources\News\NewsResource;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreateNews extends CreateRecord
+final class CreateNews extends CreateRecord
 {
     protected static string $resource = NewsResource::class;
 

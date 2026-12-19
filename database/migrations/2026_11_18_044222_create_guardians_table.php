@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Enums\EducationLevel;
 use App\Enums\GuardianRelation;
 use Illuminate\Database\Migrations\Migration;

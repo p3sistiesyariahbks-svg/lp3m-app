@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\StatusType;
@@ -10,7 +12,7 @@ use Illuminate\Support\Str;
 /**
  * @extends Factory<Announcement>
  */
-class AnnouncementFactory extends Factory
+final class AnnouncementFactory extends Factory
 {
     /**
      * Define the model's default state.

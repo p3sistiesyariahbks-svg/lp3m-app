@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -25,10 +27,24 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements BannableInterface, FilamentUser, HasAvatar, HasMedia, HasRichContent
+final class User extends Authenticatable implements BannableInterface, FilamentUser, HasAvatar, HasMedia, HasRichContent
 {
     /** @use HasFactory<UserFactory> */
     use Bannable, HasFactory, HasRoles, HasUuids, Impersonate, InteractsWithMedia, InteractsWithRichContent, LogsActivity, Notifiable;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -45,25 +61,11 @@ class User extends Authenticatable implements BannableInterface, FilamentUser, H
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -86,19 +88,6 @@ class User extends Authenticatable implements BannableInterface, FilamentUser, H
         'password',
         'remember_token',
     ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
 
     /**
      * Get the options for logging model activity.
@@ -208,5 +197,18 @@ class User extends Authenticatable implements BannableInterface, FilamentUser, H
     public function programs(): HasMany
     {
         return $this->hasMany(Program::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
     }
 }

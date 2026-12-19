@@ -9,7 +9,7 @@ use App\Models\Partner;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class PartnerPolicy
+final class PartnerPolicy
 {
     use HandlesAuthorization;
 

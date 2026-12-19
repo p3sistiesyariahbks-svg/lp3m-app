@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Listeners;
 
 use App\Enums\BackupStatus;
@@ -7,7 +9,7 @@ use App\Models\Backup;
 use Spatie\Backup\BackupDestination\BackupDestination;
 use Spatie\Backup\Events\BackupWasSuccessful;
 
-class RecordBackup
+final class RecordBackup
 {
     /**
      * Create the event listener.

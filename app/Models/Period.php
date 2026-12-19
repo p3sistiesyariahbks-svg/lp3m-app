@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Enums\ProgramType;
@@ -17,10 +19,24 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
 #[ObservedBy([PeriodObserver::class])]
-class Period extends Model
+final class Period extends Model
 {
     /** @use HasFactory<PeriodFactory> */
     use HasFactory, HasUuids, LogsActivity, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -37,25 +53,11 @@ class Period extends Model
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -75,25 +77,6 @@ class Period extends Model
         'status',
         'published_at',
     ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'program_type' => ProgramType::class,
-            'semester' => Semester::class,
-            'program_starts_at' => 'date',
-            'program_ends_at' => 'date',
-            'registration_opens_at' => 'date',
-            'registration_closes_at' => 'date',
-            'published_at' => 'datetime',
-            'status' => StatusType::class,
-        ];
-    }
 
     /**
      * Get the options for logging model activity.
@@ -122,5 +105,24 @@ class Period extends Model
     public function registrations(): HasMany
     {
         return $this->hasMany(Registration::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'program_type' => ProgramType::class,
+            'semester' => Semester::class,
+            'program_starts_at' => 'date',
+            'program_ends_at' => 'date',
+            'registration_opens_at' => 'date',
+            'registration_closes_at' => 'date',
+            'published_at' => 'datetime',
+            'status' => StatusType::class,
+        ];
     }
 }

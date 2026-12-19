@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Documents\Pages;
 
 use App\Enums\StatusType;
@@ -7,7 +9,7 @@ use App\Filament\Admin\Resources\Documents\DocumentResource;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreateDocument extends CreateRecord
+final class CreateDocument extends CreateRecord
 {
     protected static string $resource = DocumentResource::class;
 

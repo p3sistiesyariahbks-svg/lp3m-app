@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Registrations\Pages;
 
 use App\Enums\RegistrationStatus;
@@ -9,7 +11,7 @@ use Filament\Resources\Pages\ListRecords;
 use Filament\Schemas\Components\Tabs\Tab;
 use Illuminate\Database\Eloquent\Builder;
 
-class ListRegistrations extends ListRecords
+final class ListRegistrations extends ListRecords
 {
     protected static string $resource = RegistrationResource::class;
 

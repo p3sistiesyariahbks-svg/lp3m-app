@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Registrations\Tables;
 
 use AmjadIqbal\FilamentRecordPdf\Actions\DownloadPdfAction;
@@ -24,7 +26,7 @@ use Filament\Tables\Grouping\Group;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
 
-class RegistrationsTable
+final class RegistrationsTable
 {
     public static function configure(Table $table): Table
     {

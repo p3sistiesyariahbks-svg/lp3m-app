@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Listeners;
 
 use Illuminate\Support\Facades\Session;
 use Lab404\Impersonate\Events\LeaveImpersonation;
 use Lab404\Impersonate\Events\TakeImpersonation;
 
-class ForgetImpersonationHash
+final class ForgetImpersonationHash
 {
     /**
      * Create the event listener.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Enums\MemberRole;
 use App\Enums\MemberType;
 use Illuminate\Database\Migrations\Migration;

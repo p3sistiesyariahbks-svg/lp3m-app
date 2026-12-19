@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Departments\Tables;
 
 use Filament\Actions\ActionGroup;
@@ -13,7 +15,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
-class DepartmentsTable
+final class DepartmentsTable
 {
     public static function configure(Table $table): Table
     {

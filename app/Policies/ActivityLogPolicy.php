@@ -9,7 +9,7 @@ use App\Models\ActivityLog;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class ActivityLogPolicy
+final class ActivityLogPolicy
 {
     use HandlesAuthorization;
 

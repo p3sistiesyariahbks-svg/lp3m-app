@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Backups\Widgets;
 
 use App\Enums\BackupStatus;
@@ -10,7 +12,7 @@ use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Number;
 
-class BackupStatsOverview extends StatsOverviewWidget
+final class BackupStatsOverview extends StatsOverviewWidget
 {
     use InteractsWithPageTable;
 

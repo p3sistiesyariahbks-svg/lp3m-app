@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryPhotos\Schemas;
 
 use App\Enums\StatusType;
@@ -26,7 +28,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use Kisame76\FilamentAdvancedRichEditor\Forms\Components\AdvancedRichEditor;
 
-class GalleryPhotoForm
+final class GalleryPhotoForm
 {
     public static function configure(Schema $schema): Schema
     {

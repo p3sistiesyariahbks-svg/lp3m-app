@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Supervisions\Pages;
 
 use App\Enums\ProgramStatus;
@@ -9,7 +11,7 @@ use Filament\Resources\Pages\ListRecords;
 use Filament\Schemas\Components\Tabs\Tab;
 use Illuminate\Database\Eloquent\Builder;
 
-class ListSupervisions extends ListRecords
+final class ListSupervisions extends ListRecords
 {
     protected static string $resource = SupervisionResource::class;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Filament\Admin\Widgets\AnalyticsVisitorsChart;
@@ -10,7 +12,7 @@ use BackedEnum;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Support\Icons\Heroicon;
 
-class Dashboard extends BaseDashboard
+final class Dashboard extends BaseDashboard
 {
     protected static string $routePath = '/';
 

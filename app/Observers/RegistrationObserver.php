@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Observers;
 
 use App\Enums\RoleType;
@@ -9,7 +11,7 @@ use App\Notifications\RegistrationReviewed;
 use App\Notifications\RegistrationSubmitted;
 use Illuminate\Support\Facades\Notification;
 
-class RegistrationObserver
+final class RegistrationObserver
 {
     /**
      * Handle the Registration "updated" event.

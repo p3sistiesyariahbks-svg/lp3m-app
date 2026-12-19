@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Supervisions\Pages;
 
 use App\Enums\ProgramStatus;
@@ -10,7 +12,7 @@ use Filament\Actions\Action;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Support\Icons\Heroicon;
 
-class ViewSupervision extends ViewRecord
+final class ViewSupervision extends ViewRecord
 {
     protected static string $resource = SupervisionResource::class;
 

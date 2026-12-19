@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Settings;
 
 use App\Enums\BackupFrequency;
@@ -9,7 +11,7 @@ use App\Enums\BackupType;
 use Spatie\LaravelSettings\Settings;
 use Spatie\LaravelSettings\SettingsCasts\EnumCast;
 
-class BackupSettings extends Settings
+final class BackupSettings extends Settings
 {
     public BackupFrequency $frequency;
 

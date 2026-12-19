@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\MailDriver;
@@ -18,7 +20,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
-class ManageEmail extends SettingsPage
+final class ManageEmail extends SettingsPage
 {
     protected static ?string $cluster = SettingsCluster::class;
 

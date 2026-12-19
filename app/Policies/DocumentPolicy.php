@@ -9,7 +9,7 @@ use App\Models\Document;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class DocumentPolicy
+final class DocumentPolicy
 {
     use HandlesAuthorization;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Enums\GalleryType;
 use App\Enums\StatusType;
 use Illuminate\Database\Migrations\Migration;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Backups;
 
 use App\Enums\BackupStatus;
@@ -13,7 +15,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 
-class BackupResource extends Resource
+final class BackupResource extends Resource
 {
     protected static ?string $model = Backup::class;
 

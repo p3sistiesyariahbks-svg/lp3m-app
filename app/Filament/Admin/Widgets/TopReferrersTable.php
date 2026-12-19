@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Widgets;
 
 use Filament\Support\Icons\Heroicon;
@@ -10,7 +12,7 @@ use Filament\Widgets\TableWidget;
 use Spatie\Analytics\Facades\Analytics;
 use Spatie\Analytics\Period;
 
-class TopReferrersTable extends TableWidget
+final class TopReferrersTable extends TableWidget
 {
     use InteractsWithPageFilters;
 

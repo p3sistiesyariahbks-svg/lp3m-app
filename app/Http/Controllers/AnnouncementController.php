@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Enums\StatusType;
@@ -8,7 +10,7 @@ use App\Models\Announcement;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class AnnouncementController extends Controller
+final class AnnouncementController extends Controller
 {
     /**
      * Handle the incoming request.

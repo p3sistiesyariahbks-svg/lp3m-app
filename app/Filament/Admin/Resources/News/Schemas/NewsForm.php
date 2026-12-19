@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\News\Schemas;
 
 use App\Enums\StatusType;
@@ -24,7 +26,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use Kisame76\FilamentAdvancedRichEditor\Forms\Components\AdvancedRichEditor;
 
-class NewsForm
+final class NewsForm
 {
     public static function configure(Schema $schema): Schema
     {

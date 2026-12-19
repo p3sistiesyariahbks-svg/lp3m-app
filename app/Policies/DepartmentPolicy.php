@@ -9,7 +9,7 @@ use App\Models\Department;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class DepartmentPolicy
+final class DepartmentPolicy
 {
     use HandlesAuthorization;
 

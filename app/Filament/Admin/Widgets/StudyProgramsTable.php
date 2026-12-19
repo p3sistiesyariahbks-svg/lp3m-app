@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Widgets;
 
 use App\Enums\MemberType;
@@ -14,7 +16,7 @@ use Filament\Widgets\TableWidget;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 
-class StudyProgramsTable extends TableWidget
+final class StudyProgramsTable extends TableWidget
 {
     use InteractsWithPageFilters;
 

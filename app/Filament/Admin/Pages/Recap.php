@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\ProgramType;
@@ -18,7 +20,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 
-class Recap extends BaseDashboard
+final class Recap extends BaseDashboard
 {
     use HasFiltersForm;
 

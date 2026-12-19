@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Partners\Pages;
 
 use App\Filament\Admin\Resources\Partners\PartnerResource;
@@ -8,7 +10,7 @@ use Filament\Actions\CreateAction;
 use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 
-class ListPartners extends ListRecords
+final class ListPartners extends ListRecords
 {
     use ExposesTableToWidgets;
 

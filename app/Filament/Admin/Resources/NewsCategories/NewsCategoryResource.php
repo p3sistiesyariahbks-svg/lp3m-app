@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\NewsCategories;
 
 use App\Enums\TaxonomyType;
@@ -16,7 +18,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
-class NewsCategoryResource extends Resource
+final class NewsCategoryResource extends Resource
 {
     protected static ?string $model = Taxonomy::class;
 

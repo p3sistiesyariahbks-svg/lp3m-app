@@ -1,14 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\RoleType;
 use App\Filament\Admin\Clusters\Settings\SettingsCluster;
 use App\Settings\SeoSettings;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
@@ -19,8 +23,9 @@ use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Rankbeam\Seo\Jobs\GenerateSitemapJob;
 
-class ManageSeo extends SettingsPage
+final class ManageSeo extends SettingsPage
 {
     protected static ?string $cluster = SettingsCluster::class;
 
@@ -171,5 +176,24 @@ class ManageSeo extends SettingsPage
                         ]),
                 ]),
             ]);
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('generateSitemap')
+                ->label('Generate Sitemap')
+                ->action(function (Action $action): void {
+                    GenerateSitemapJob::dispatchSync();
+
+                    $action->success();
+                })
+                ->successNotification(
+                    Notification::make()
+                        ->title('Sitemap generated')
+                        ->success()
+                        ->body('The sitemap has been generated successfully.'),
+                ),
+        ];
     }
 }

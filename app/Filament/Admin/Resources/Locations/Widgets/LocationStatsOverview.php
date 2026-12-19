@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Locations\Widgets;
 
 use App\Filament\Admin\Resources\Locations\Pages\ListLocations;
@@ -8,7 +10,7 @@ use Filament\Widgets\Concerns\InteractsWithPageTable;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
-class LocationStatsOverview extends StatsOverviewWidget
+final class LocationStatsOverview extends StatsOverviewWidget
 {
     use InteractsWithPageTable;
 

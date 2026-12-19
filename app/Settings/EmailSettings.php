@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Settings;
 
 use App\Enums\MailDriver;
 use Spatie\LaravelSettings\Settings;
 use Spatie\LaravelSettings\SettingsCasts\EnumCast;
 
-class EmailSettings extends Settings
+final class EmailSettings extends Settings
 {
     public MailDriver $mail_driver = MailDriver::Log;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Menus\Tables;
 
 use Datlechin\FilamentMenuBuilder\Resources\MenuResource as BaseMenuResource;
@@ -14,7 +16,7 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
-class MenusTable
+final class MenusTable
 {
     public static function configure(Table $table): Table
     {

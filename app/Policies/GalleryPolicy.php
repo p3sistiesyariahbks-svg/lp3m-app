@@ -9,7 +9,7 @@ use App\Models\Gallery;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class GalleryPolicy
+final class GalleryPolicy
 {
     use HandlesAuthorization;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Pages;
 
 use App\Enums\RoleType;
@@ -29,7 +31,7 @@ use Kisame76\FilamentAdvancedRichEditor\Forms\Components\AdvancedRichEditor;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Teknyo\LocaleHelper\Facades\LocaleHelper;
 
-class ManageGeneral extends SettingsPage
+final class ManageGeneral extends SettingsPage
 {
     protected static ?string $cluster = SettingsCluster::class;
 

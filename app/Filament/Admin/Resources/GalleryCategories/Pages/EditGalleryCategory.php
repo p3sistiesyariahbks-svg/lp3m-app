@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryCategories\Pages;
 
 use App\Filament\Admin\Resources\GalleryCategories\GalleryCategoryResource;
@@ -7,7 +9,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
-class EditGalleryCategory extends EditRecord
+final class EditGalleryCategory extends EditRecord
 {
     protected static string $resource = GalleryCategoryResource::class;
 

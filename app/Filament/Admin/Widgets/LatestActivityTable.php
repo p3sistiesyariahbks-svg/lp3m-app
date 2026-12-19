@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Widgets;
 
 use App\Models\ActivityLog;
@@ -10,7 +12,7 @@ use Filament\Widgets\TableWidget;
 use Illuminate\Database\Eloquent\Builder;
 use Spatie\Activitylog\Enums\ActivityEvent;
 
-class LatestActivityTable extends TableWidget
+final class LatestActivityTable extends TableWidget
 {
     protected static ?string $heading = 'Latest Activity';
 

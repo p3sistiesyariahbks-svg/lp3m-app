@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Pages\Schemas;
 
 use App\Enums\StatusType;
@@ -21,7 +23,7 @@ use Filament\Support\Enums\Alignment;
 use Illuminate\Support\Str;
 use Kisame76\FilamentAdvancedRichEditor\Forms\Components\AdvancedRichEditor;
 
-class PageForm
+final class PageForm
 {
     public static function configure(Schema $schema): Schema
     {

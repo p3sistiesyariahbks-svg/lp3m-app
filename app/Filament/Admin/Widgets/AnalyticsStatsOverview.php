@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Widgets;
 
 use Carbon\CarbonInterval;
@@ -11,7 +13,7 @@ use Illuminate\Support\Number;
 use Spatie\Analytics\Facades\Analytics;
 use Spatie\Analytics\Period;
 
-class AnalyticsStatsOverview extends StatsOverviewWidget
+final class AnalyticsStatsOverview extends StatsOverviewWidget
 {
     use InteractsWithPageFilters;
 

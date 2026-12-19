@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Partners;
 
 use App\Filament\Admin\Resources\Partners\Pages\CreatePartner;
@@ -15,7 +17,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
-class PartnerResource extends Resource
+final class PartnerResource extends Resource
 {
     protected static ?string $model = Partner::class;
 

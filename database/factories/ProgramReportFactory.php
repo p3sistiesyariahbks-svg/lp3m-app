@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\Program;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 /**
  * @extends Factory<ProgramReport>
  */
-class ProgramReportFactory extends Factory
+final class ProgramReportFactory extends Factory
 {
     /**
      * Configure the model factory.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Widgets;
 
 use App\Enums\RegionLevel;
@@ -14,7 +16,7 @@ use Filament\Widgets\TableWidget;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 
-class ProgramTypesTable extends TableWidget
+final class ProgramTypesTable extends TableWidget
 {
     use InteractsWithPageFilters;
 

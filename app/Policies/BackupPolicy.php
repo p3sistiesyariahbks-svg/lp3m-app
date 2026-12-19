@@ -9,7 +9,7 @@ use App\Models\Backup;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class BackupPolicy
+final class BackupPolicy
 {
     use HandlesAuthorization;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\EducationLevel;
@@ -11,7 +13,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 /**
  * @extends Factory<Guardian>
  */
-class GuardianFactory extends Factory
+final class GuardianFactory extends Factory
 {
     /**
      * Define the model's default state.

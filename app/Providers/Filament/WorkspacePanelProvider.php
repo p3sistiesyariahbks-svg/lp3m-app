@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers\Filament;
 
 use AhmedAbdelrhman\FilamentMediaGallery\FilamentMediaGalleryPlugin;
@@ -43,7 +45,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 use function Filament\Support\original_request;
 
-class WorkspacePanelProvider extends PanelProvider
+final class WorkspacePanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {

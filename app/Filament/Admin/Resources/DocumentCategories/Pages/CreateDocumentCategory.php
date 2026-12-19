@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\DocumentCategories\Pages;
 
 use App\Enums\TaxonomyType;
@@ -7,7 +9,7 @@ use App\Filament\Admin\Resources\DocumentCategories\DocumentCategoryResource;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreateDocumentCategory extends CreateRecord
+final class CreateDocumentCategory extends CreateRecord
 {
     protected static string $resource = DocumentCategoryResource::class;
 

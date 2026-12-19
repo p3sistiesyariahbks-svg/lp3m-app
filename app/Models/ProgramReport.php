@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Database\Factories\ProgramReportFactory;
@@ -13,10 +15,24 @@ use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
-class ProgramReport extends Model implements HasMedia
+final class ProgramReport extends Model implements HasMedia
 {
     /** @use HasFactory<ProgramReportFactory> */
     use HasFactory, HasUuids, InteractsWithMedia, LogsActivity, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -33,25 +49,11 @@ class ProgramReport extends Model implements HasMedia
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -63,19 +65,6 @@ class ProgramReport extends Model implements HasMedia
         'version',
         'similarity',
     ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'version' => 'integer',
-            'similarity' => 'decimal:2',
-        ];
-    }
 
     /**
      * Get the options for logging model activity.
@@ -105,5 +94,18 @@ class ProgramReport extends Model implements HasMedia
     public function program(): BelongsTo
     {
         return $this->belongsTo(Program::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'version' => 'integer',
+            'similarity' => 'decimal:2',
+        ];
     }
 }

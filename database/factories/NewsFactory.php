@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\StatusType;
@@ -15,7 +17,7 @@ use Soundasleep\Html2Text;
 /**
  * @extends Factory<News>
  */
-class NewsFactory extends Factory
+final class NewsFactory extends Factory
 {
     /**
      * Configure the model factory.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Registrations\Pages;
 
 use AmjadIqbal\FilamentRecordPdf\Actions\DownloadPdfAction;
@@ -10,7 +12,7 @@ use App\Models\Registration;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Support\Icons\Heroicon;
 
-class ViewRegistration extends ViewRecord
+final class ViewRegistration extends ViewRecord
 {
     protected static string $resource = RegistrationResource::class;
 

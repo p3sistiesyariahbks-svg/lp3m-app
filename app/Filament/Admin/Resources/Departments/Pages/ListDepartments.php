@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Departments\Pages;
 
 use App\Filament\Admin\Resources\Departments\DepartmentResource;
@@ -8,7 +10,7 @@ use Filament\Actions\CreateAction;
 use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 
-class ListDepartments extends ListRecords
+final class ListDepartments extends ListRecords
 {
     use ExposesTableToWidgets;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Registrations;
 
 use App\Enums\RegistrationStatus;
@@ -18,7 +20,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-class RegistrationResource extends Resource
+final class RegistrationResource extends Resource
 {
     protected static ?string $model = Registration::class;
 

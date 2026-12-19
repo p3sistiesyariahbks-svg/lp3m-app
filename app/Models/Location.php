@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Enums\RegionLevel;
@@ -19,10 +21,24 @@ use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Location extends Model implements HasMedia, HasRichContent
+final class Location extends Model implements HasMedia, HasRichContent
 {
     /** @use HasFactory<LocationFactory> */
     use HasFactory, HasUuids, InteractsWithMedia, InteractsWithRichContent, LogsActivity, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -39,25 +55,11 @@ class Location extends Model implements HasMedia, HasRichContent
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -73,23 +75,6 @@ class Location extends Model implements HasMedia, HasRichContent
         'address',
         'is_active',
     ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'level' => RegionLevel::class,
-            'content' => CleanHtml::class,
-            'latitude' => 'float',
-            'longitude' => 'float',
-            'coordinates' => Coordinate::class,
-            'is_active' => 'boolean',
-        ];
-    }
 
     /**
      * Get the options for logging model activity.
@@ -130,5 +115,22 @@ class Location extends Model implements HasMedia, HasRichContent
     public function placements(): HasMany
     {
         return $this->hasMany(Placement::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'level' => RegionLevel::class,
+            'content' => CleanHtml::class,
+            'latitude' => 'float',
+            'longitude' => 'float',
+            'coordinates' => Coordinate::class,
+            'is_active' => 'boolean',
+        ];
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Enums\GalleryType;
@@ -16,7 +18,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Rankbeam\Seo\Data\SEOData;
 
-class GalleryPhotoController extends Controller
+final class GalleryPhotoController extends Controller
 {
     /**
      * Display a listing of the resource.

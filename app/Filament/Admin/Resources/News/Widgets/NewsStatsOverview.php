@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\News\Widgets;
 
 use App\Enums\StatusType;
@@ -9,7 +11,7 @@ use Filament\Widgets\Concerns\InteractsWithPageTable;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
-class NewsStatsOverview extends StatsOverviewWidget
+final class NewsStatsOverview extends StatsOverviewWidget
 {
     use InteractsWithPageTable;
 

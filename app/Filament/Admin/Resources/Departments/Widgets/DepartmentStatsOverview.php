@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Departments\Widgets;
 
 use App\Filament\Admin\Resources\Departments\Pages\ListDepartments;
@@ -8,7 +10,7 @@ use Filament\Widgets\Concerns\InteractsWithPageTable;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
-class DepartmentStatsOverview extends StatsOverviewWidget
+final class DepartmentStatsOverview extends StatsOverviewWidget
 {
     use InteractsWithPageTable;
 

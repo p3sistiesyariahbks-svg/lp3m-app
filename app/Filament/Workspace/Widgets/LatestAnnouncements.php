@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Widgets;
 
 use App\Enums\StatusType;
@@ -10,7 +12,7 @@ use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
 use Illuminate\Database\Eloquent\Builder;
 
-class LatestAnnouncements extends TableWidget
+final class LatestAnnouncements extends TableWidget
 {
     protected static ?string $heading = 'Latest Announcements';
 

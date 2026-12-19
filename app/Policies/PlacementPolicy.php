@@ -9,7 +9,7 @@ use App\Models\Placement;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class PlacementPolicy
+final class PlacementPolicy
 {
     use HandlesAuthorization;
 

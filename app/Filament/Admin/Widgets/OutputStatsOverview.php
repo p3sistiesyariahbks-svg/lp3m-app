@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Widgets;
 
 use App\Enums\ExpectedOutputType;
@@ -10,7 +12,7 @@ use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Database\Eloquent\Builder;
 
-class OutputStatsOverview extends StatsOverviewWidget
+final class OutputStatsOverview extends StatsOverviewWidget
 {
     use InteractsWithPageFilters;
 

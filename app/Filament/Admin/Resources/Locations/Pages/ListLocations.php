@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Locations\Pages;
 
 use App\Filament\Admin\Resources\Locations\LocationResource;
@@ -8,7 +10,7 @@ use Filament\Actions\CreateAction;
 use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 
-class ListLocations extends ListRecords
+final class ListLocations extends ListRecords
 {
     use ExposesTableToWidgets;
 

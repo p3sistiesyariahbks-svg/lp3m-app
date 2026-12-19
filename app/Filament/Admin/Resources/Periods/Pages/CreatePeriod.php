@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Periods\Pages;
 
 use App\Enums\StatusType;
@@ -7,7 +9,7 @@ use App\Filament\Admin\Resources\Periods\PeriodResource;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreatePeriod extends CreateRecord
+final class CreatePeriod extends CreateRecord
 {
     protected static string $resource = PeriodResource::class;
 

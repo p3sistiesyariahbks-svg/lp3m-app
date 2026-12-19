@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Observers;
 
 use App\Enums\RoleType;
@@ -12,7 +14,7 @@ use Illuminate\Support\Str;
 use JordJD\PHPSummary\SummaryTool;
 use Soundasleep\Html2Text;
 
-class GalleryObserver
+final class GalleryObserver
 {
     /**
      * Handle the Gallery "saving" event.

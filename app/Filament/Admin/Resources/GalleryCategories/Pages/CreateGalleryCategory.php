@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryCategories\Pages;
 
 use App\Enums\TaxonomyType;
@@ -7,7 +9,7 @@ use App\Filament\Admin\Resources\GalleryCategories\GalleryCategoryResource;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
-class CreateGalleryCategory extends CreateRecord
+final class CreateGalleryCategory extends CreateRecord
 {
     protected static string $resource = GalleryCategoryResource::class;
 

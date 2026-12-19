@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\StatusType;
@@ -10,7 +12,7 @@ use Illuminate\Support\Str;
 /**
  * @extends Factory<Page>
  */
-class PageFactory extends Factory
+final class PageFactory extends Factory
 {
     /**
      * Configure the model factory.

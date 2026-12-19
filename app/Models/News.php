@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
@@ -35,10 +37,24 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[ObservedBy([NewsObserver::class])]
-class News extends Model implements HasMedia, HasRichContent, Viewable
+final class News extends Model implements HasMedia, HasRichContent, Viewable
 {
     /** @use HasFactory<NewsFactory> */
     use HasFactory, HasSEO, HasTaxonomy, HasUuids, InteractsWithMedia, InteractsWithRichContent, InteractsWithViews, LogsActivity, Sluggable, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -55,25 +71,11 @@ class News extends Model implements HasMedia, HasRichContent, Viewable
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -89,20 +91,6 @@ class News extends Model implements HasMedia, HasRichContent, Viewable
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'content' => CleanHtml::class,
-            'published_at' => 'datetime',
-            'status' => StatusType::class,
-        ];
-    }
-
-    /**
      * Get the options for logging model activity.
      */
     public function getActivitylogOptions(): LogOptions
@@ -113,31 +101,6 @@ class News extends Model implements HasMedia, HasRichContent, Viewable
             ->dontLogEmptyChanges()
             ->setDescriptionForEvent(fn (string $eventName): string => "News \"{$this->title}\" was {$eventName}")
             ->useLogName('news');
-    }
-
-    /**
-     * Get the news's slug.
-     */
-    protected function slugSource(): Attribute
-    {
-        return Attribute::make(
-            get: fn (): string => $this->slug ?: $this->title,
-        );
-    }
-
-    /**
-     * Scope a query to only include news of a given type.
-     */
-    #[Scope]
-    protected function sortBy(Builder $query, SortByType $sortBy): void
-    {
-        match ($sortBy) {
-            SortByType::Latest => $query->latest('news.published_at'),
-            SortByType::Oldest => $query->oldest('news.published_at'),
-            SortByType::TitleAsc => $query->orderBy('news.title'),
-            SortByType::TitleDesc => $query->orderByDesc('news.title'),
-            SortByType::Popular => $query->withCount('views')->orderByDesc('views_count'),
-        };
     }
 
     /**
@@ -207,5 +170,44 @@ class News extends Model implements HasMedia, HasRichContent, Viewable
     public function categories(): MorphToMany
     {
         return $this->taxonomies()->where('type', TaxonomyType::News);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'content' => CleanHtml::class,
+            'published_at' => 'datetime',
+            'status' => StatusType::class,
+        ];
+    }
+
+    /**
+     * Get the news's slug.
+     */
+    protected function slugSource(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => $this->slug ?: $this->title,
+        );
+    }
+
+    /**
+     * Scope a query to only include news of a given type.
+     */
+    #[Scope]
+    protected function sortBy(Builder $query, SortByType $sortBy): void
+    {
+        match ($sortBy) {
+            SortByType::Latest => $query->latest('news.published_at'),
+            SortByType::Oldest => $query->oldest('news.published_at'),
+            SortByType::TitleAsc => $query->orderBy('news.title'),
+            SortByType::TitleDesc => $query->orderByDesc('news.title'),
+            SortByType::Popular => $query->withCount('views')->orderByDesc('views_count'),
+        };
     }
 }

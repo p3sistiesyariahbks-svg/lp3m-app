@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Menus\Schemas;
 
 use Datlechin\FilamentMenuBuilder\Resources\MenuResource as BaseMenuResource;
@@ -9,7 +11,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
-class MenuForm
+final class MenuForm
 {
     public static function configure(Schema $schema): Schema
     {

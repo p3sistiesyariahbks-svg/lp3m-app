@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\Taxonomy;
 use Illuminate\Database\Seeder;
 
-class TaxonomySeeder extends Seeder
+final class TaxonomySeeder extends Seeder
 {
     /**
      * Run the database seeds.

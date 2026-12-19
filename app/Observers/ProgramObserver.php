@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Observers;
 
 use App\Enums\RoleType;
@@ -9,7 +11,7 @@ use App\Notifications\ProgramReviewed;
 use App\Notifications\ProgramSubmitted;
 use Illuminate\Support\Facades\Notification;
 
-class ProgramObserver
+final class ProgramObserver
 {
     /**
      * Handle the Program "created" event.

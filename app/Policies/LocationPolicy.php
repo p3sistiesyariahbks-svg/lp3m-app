@@ -9,7 +9,7 @@ use App\Models\Location;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class LocationPolicy
+final class LocationPolicy
 {
     use HandlesAuthorization;
 

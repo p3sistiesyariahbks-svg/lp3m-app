@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Widgets;
 
 use App\Enums\ProgramStatus;
@@ -8,7 +10,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
-class ProgramStatsOverview extends StatsOverviewWidget
+final class ProgramStatsOverview extends StatsOverviewWidget
 {
     protected ?string $heading = 'My Programs';
 

@@ -9,7 +9,7 @@ use App\Models\Announcement;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class AnnouncementPolicy
+final class AnnouncementPolicy
 {
     use HandlesAuthorization;
 

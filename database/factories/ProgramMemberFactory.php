@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\MemberRole;
@@ -12,7 +14,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 /**
  * @extends Factory<ProgramMember>
  */
-class ProgramMemberFactory extends Factory
+final class ProgramMemberFactory extends Factory
 {
     /**
      * Define the model's default state.

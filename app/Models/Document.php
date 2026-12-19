@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Aliziodev\LaravelTaxonomy\Traits\HasTaxonomy;
@@ -31,10 +33,24 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[ObservedBy([DocumentObserver::class])]
-class Document extends Model implements HasMedia, Viewable
+final class Document extends Model implements HasMedia, Viewable
 {
     /** @use HasFactory<DocumentFactory> */
     use HasFactory, HasSEO, HasTaxonomy, HasUuids, InteractsWithMedia, InteractsWithViews, LogsActivity, Sluggable, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -51,25 +67,11 @@ class Document extends Model implements HasMedia, Viewable
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -85,19 +87,6 @@ class Document extends Model implements HasMedia, Viewable
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'published_at' => 'datetime',
-            'status' => StatusType::class,
-        ];
-    }
-
-    /**
      * Get the options for logging model activity.
      */
     public function getActivitylogOptions(): LogOptions
@@ -108,31 +97,6 @@ class Document extends Model implements HasMedia, Viewable
             ->dontLogEmptyChanges()
             ->setDescriptionForEvent(fn (string $eventName): string => "Document \"{$this->title}\" was {$eventName}")
             ->useLogName('document');
-    }
-
-    /**
-     * Get the document's slug.
-     */
-    protected function slugSource(): Attribute
-    {
-        return Attribute::make(
-            get: fn (): string => $this->slug ?: $this->title,
-        );
-    }
-
-    /**
-     * Scope a query to only include document of a sort by type.
-     */
-    #[Scope]
-    protected function sortBy(Builder $query, SortByType $sortBy): void
-    {
-        match ($sortBy) {
-            SortByType::Latest => $query->latest('documents.published_at'),
-            SortByType::Oldest => $query->oldest('documents.published_at'),
-            SortByType::TitleAsc => $query->orderBy('documents.title'),
-            SortByType::TitleDesc => $query->orderByDesc('documents.title'),
-            SortByType::Popular => $query->withCount('views')->orderByDesc('views_count'),
-        };
     }
 
     /**
@@ -191,5 +155,43 @@ class Document extends Model implements HasMedia, Viewable
     public function categories(): MorphToMany
     {
         return $this->taxonomies()->where('type', TaxonomyType::Documents);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'published_at' => 'datetime',
+            'status' => StatusType::class,
+        ];
+    }
+
+    /**
+     * Get the document's slug.
+     */
+    protected function slugSource(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => $this->slug ?: $this->title,
+        );
+    }
+
+    /**
+     * Scope a query to only include document of a sort by type.
+     */
+    #[Scope]
+    protected function sortBy(Builder $query, SortByType $sortBy): void
+    {
+        match ($sortBy) {
+            SortByType::Latest => $query->latest('documents.published_at'),
+            SortByType::Oldest => $query->oldest('documents.published_at'),
+            SortByType::TitleAsc => $query->orderBy('documents.title'),
+            SortByType::TitleDesc => $query->orderByDesc('documents.title'),
+            SortByType::Popular => $query->withCount('views')->orderByDesc('views_count'),
+        };
     }
 }

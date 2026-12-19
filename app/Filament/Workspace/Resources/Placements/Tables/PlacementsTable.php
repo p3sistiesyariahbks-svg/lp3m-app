@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Placements\Tables;
 
 use App\Filament\Workspace\Resources\Placements\Actions\RegisterPlacementAction;
@@ -15,7 +17,7 @@ use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
-class PlacementsTable
+final class PlacementsTable
 {
     public static function configure(Table $table): Table
     {

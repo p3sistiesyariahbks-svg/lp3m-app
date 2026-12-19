@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Registrations\Schemas;
 
 use App\Enums\DegreeLevel;
@@ -37,7 +39,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 
-class RegistrationForm
+final class RegistrationForm
 {
     public static function configure(Schema $schema): Schema
     {

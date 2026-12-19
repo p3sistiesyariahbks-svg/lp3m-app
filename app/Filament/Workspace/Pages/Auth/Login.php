@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Pages\Auth;
 
 use Caresome\FilamentAuthDesigner\Pages\Auth\Login as BaseLogin;
 use Filament\Schemas\Schema;
 
-class Login extends BaseLogin
+final class Login extends BaseLogin
 {
     public function form(Schema $schema): Schema
     {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Registrations\Actions;
 
 use App\Enums\RegistrationStatus;
@@ -11,7 +13,7 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\Enums\Width;
 
-class ReviewRegistrationAction
+final class ReviewRegistrationAction
 {
     public static function make(): Action
     {

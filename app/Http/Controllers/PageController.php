@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Enums\StatusType;
@@ -8,7 +10,7 @@ use App\Models\Page;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class PageController extends Controller
+final class PageController extends Controller
 {
     /**
      * Handle the incoming request.

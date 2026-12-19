@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Settings;
 
 use Spatie\LaravelSettings\Settings;
 
-class SeoSettings extends Settings
+final class SeoSettings extends Settings
 {
     public ?string $homepage_title = null;
 

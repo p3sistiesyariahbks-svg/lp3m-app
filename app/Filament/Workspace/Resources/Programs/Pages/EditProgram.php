@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Programs\Pages;
 
 use App\Enums\ProgramStatus;
@@ -7,7 +9,7 @@ use App\Filament\Workspace\Resources\Programs\ProgramResource;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
-class EditProgram extends EditRecord
+final class EditProgram extends EditRecord
 {
     protected static string $resource = ProgramResource::class;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Supervisions;
 
 use App\Enums\ProgramStatus;
@@ -17,7 +19,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
-class SupervisionResource extends Resource
+final class SupervisionResource extends Resource
 {
     protected static ?string $model = Program::class;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Enums\StatusType;
@@ -31,10 +33,24 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[ObservedBy([PageObserver::class])]
-class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Viewable
+final class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Viewable
 {
     /** @use HasFactory<PageFactory> */
     use HasFactory, HasSEO, HasUuids, InteractsWithMedia, InteractsWithRichContent, InteractsWithViews, LogsActivity, Sluggable, Userstamps;
+
+    /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
 
     /**
      * The table associated with the model.
@@ -51,25 +67,11 @@ class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Vie
     protected $primaryKey = 'id';
 
     /**
-     * Indicates if the model's ID is auto-incrementing.
-     *
-     * @var bool
-     */
-    public $incrementing = false;
-
-    /**
      * The data type of the primary key ID.
      *
      * @var string
      */
     protected $keyType = 'string';
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = true;
 
     /**
      * The attributes that are mass assignable.
@@ -85,20 +87,6 @@ class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Vie
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'content' => CleanHtml::class,
-            'published_at' => 'datetime',
-            'status' => StatusType::class,
-        ];
-    }
-
-    /**
      * Get the options for logging model activity.
      */
     public function getActivitylogOptions(): LogOptions
@@ -109,16 +97,6 @@ class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Vie
             ->dontLogEmptyChanges()
             ->setDescriptionForEvent(fn (string $eventName): string => "Page \"{$this->title}\" was {$eventName}")
             ->useLogName('page');
-    }
-
-    /**
-     * Get the page's slug.
-     */
-    protected function slugSource(): Attribute
-    {
-        return Attribute::make(
-            get: fn (): string => $this->slug ?: $this->title,
-        );
     }
 
     /**
@@ -187,7 +165,7 @@ class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Vie
      */
     public function getMenuPanelQuery(): Builder
     {
-        return static::query()->where('status', StatusType::Published);
+        return self::query()->where('status', StatusType::Published);
     }
 
     /**
@@ -212,5 +190,29 @@ class Page extends Model implements HasMedia, HasRichContent, MenuPanelable, Vie
             ->plugins([
                 SpatieMediaLibraryPlugin::make('rich-editor'),
             ]);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'content' => CleanHtml::class,
+            'published_at' => 'datetime',
+            'status' => StatusType::class,
+        ];
+    }
+
+    /**
+     * Get the page's slug.
+     */
+    protected function slugSource(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => $this->slug ?: $this->title,
+        );
     }
 }

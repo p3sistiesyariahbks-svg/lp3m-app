@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryPhotos\Pages;
 
 use App\Filament\Admin\Resources\GalleryPhotos\GalleryPhotoResource;
@@ -8,7 +10,7 @@ use Filament\Actions\CreateAction;
 use Filament\Pages\Concerns\ExposesTableToWidgets;
 use Filament\Resources\Pages\ListRecords;
 
-class ListGalleryPhotos extends ListRecords
+final class ListGalleryPhotos extends ListRecords
 {
     use ExposesTableToWidgets;
 

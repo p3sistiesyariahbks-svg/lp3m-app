@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryCategories\Tables;
 
 use App\Models\Taxonomy;
@@ -14,7 +16,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Kisame76\FilamentTreeTable\ExpandableRows;
 
-class GalleryCategoriesTable
+final class GalleryCategoriesTable
 {
     public static function configure(Table $table): Table
     {

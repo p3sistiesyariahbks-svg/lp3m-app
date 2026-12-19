@@ -9,7 +9,7 @@ use App\Models\Taxonomy;
 use Illuminate\Auth\Access\HandlesAuthorization;
 use Illuminate\Foundation\Auth\User as AuthUser;
 
-class TaxonomyPolicy
+final class TaxonomyPolicy
 {
     use HandlesAuthorization;
 

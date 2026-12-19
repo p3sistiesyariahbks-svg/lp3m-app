@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Pages\Auth;
 
 use Filament\Actions\Action;
@@ -16,7 +18,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
 use Illuminate\Support\Str;
 
-class EditProfile extends BaseEditProfile
+final class EditProfile extends BaseEditProfile
 {
     public function form(Schema $schema): Schema
     {

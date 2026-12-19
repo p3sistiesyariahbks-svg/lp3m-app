@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Users\Tables;
 
 use App\Enums\RoleType;
@@ -20,7 +22,7 @@ use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
 
-class UsersTable
+final class UsersTable
 {
     public static function configure(Table $table): Table
     {

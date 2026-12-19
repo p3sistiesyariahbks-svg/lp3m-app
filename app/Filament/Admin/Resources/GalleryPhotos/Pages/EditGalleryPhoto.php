@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\GalleryPhotos\Pages;
 
 use App\Enums\StatusType;
@@ -8,7 +10,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
-class EditGalleryPhoto extends EditRecord
+final class EditGalleryPhoto extends EditRecord
 {
     protected static string $resource = GalleryPhotoResource::class;
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Observers;
 
 use App\Enums\RoleType;
@@ -13,7 +15,7 @@ use JordJD\PHPSummary\SummaryTool;
 use Mtownsend\ReadTime\ReadTime;
 use Soundasleep\Html2Text;
 
-class NewsObserver
+final class NewsObserver
 {
     /**
      * Handle the News "saving" event.

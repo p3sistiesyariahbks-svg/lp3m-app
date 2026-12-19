@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Periods\Schemas;
 
 use App\Enums\ProgramType;
@@ -19,7 +21,7 @@ use Filament\Schemas\Components\Text;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
-class PeriodForm
+final class PeriodForm
 {
     public static function configure(Schema $schema): Schema
     {

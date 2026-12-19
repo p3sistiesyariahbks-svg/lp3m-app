@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Widgets;
 
 use App\Filament\Workspace\Resources\Programs\ProgramResource;
@@ -18,7 +20,7 @@ use Filament\Support\Enums\TextSize;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
 
-class WelcomeWidget extends StatsOverviewWidget implements HasActions
+final class WelcomeWidget extends StatsOverviewWidget implements HasActions
 {
     use InteractsWithActions;
 

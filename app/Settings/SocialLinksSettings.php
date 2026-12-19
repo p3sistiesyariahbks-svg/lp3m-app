@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Settings;
 
 use Spatie\LaravelSettings\Settings;
 
-class SocialLinksSettings extends Settings
+final class SocialLinksSettings extends Settings
 {
     public ?string $facebook = null;
 

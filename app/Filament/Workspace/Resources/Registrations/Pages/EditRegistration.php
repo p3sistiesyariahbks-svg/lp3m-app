@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Registrations\Pages;
 
 use App\Enums\RegistrationStatus;
@@ -7,7 +9,7 @@ use App\Filament\Workspace\Resources\Registrations\RegistrationResource;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
-class EditRegistration extends EditRecord
+final class EditRegistration extends EditRecord
 {
     protected static string $resource = RegistrationResource::class;
 

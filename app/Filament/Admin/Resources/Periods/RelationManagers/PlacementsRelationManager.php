@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Periods\RelationManagers;
 
 use App\Models\Placement;
@@ -21,7 +23,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 
-class PlacementsRelationManager extends RelationManager
+final class PlacementsRelationManager extends RelationManager
 {
     protected static string $relationship = 'placements';
 

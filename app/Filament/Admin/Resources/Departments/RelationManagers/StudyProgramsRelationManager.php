@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Departments\RelationManagers;
 
 use App\Enums\DegreeLevel;
@@ -24,7 +26,7 @@ use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
 
-class StudyProgramsRelationManager extends RelationManager
+final class StudyProgramsRelationManager extends RelationManager
 {
     protected static string $relationship = 'studyPrograms';
 

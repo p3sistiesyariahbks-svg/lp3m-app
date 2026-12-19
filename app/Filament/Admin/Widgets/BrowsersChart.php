@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Widgets;
 
 use BackedEnum;
@@ -9,7 +11,7 @@ use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Spatie\Analytics\Facades\Analytics;
 use Spatie\Analytics\Period;
 
-class BrowsersChart extends ChartWidget
+final class BrowsersChart extends ChartWidget
 {
     use InteractsWithPageFilters;
 

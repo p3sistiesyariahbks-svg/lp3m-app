@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\Partner;
 use Illuminate\Database\Seeder;
 
-class PartnerSeeder extends Seeder
+final class PartnerSeeder extends Seeder
 {
     /**
      * Run the database seeds.

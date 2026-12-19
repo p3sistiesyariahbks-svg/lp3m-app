@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Workspace\Resources\Programs\Pages;
 
 use App\Enums\ProgramStatus;
@@ -11,7 +13,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 
-class ManageProgramGrades extends ManageRelatedRecords
+final class ManageProgramGrades extends ManageRelatedRecords
 {
     protected static string $resource = ProgramResource::class;
 

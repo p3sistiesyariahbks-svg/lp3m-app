@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Widgets;
 
 use Filament\Infolists\Components\ImageEntry;
@@ -12,7 +14,7 @@ use Filament\Support\Enums\FontWeight;
 use Filament\Support\Enums\TextSize;
 use Filament\Widgets\StatsOverviewWidget;
 
-class WelcomeWidget extends StatsOverviewWidget
+final class WelcomeWidget extends StatsOverviewWidget
 {
     protected static ?bool $isLazyLoaded = false;
 

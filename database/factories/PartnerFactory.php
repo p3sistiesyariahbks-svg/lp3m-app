@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Enums\StatusType;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 /**
  * @extends Factory<Partner>
  */
-class PartnerFactory extends Factory
+final class PartnerFactory extends Factory
 {
     /**
      * Configure the model factory.

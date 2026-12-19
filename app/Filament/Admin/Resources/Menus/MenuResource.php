@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Admin\Resources\Menus;
 
 use App\Filament\Admin\Resources\Menus\Pages\CreateMenu;
@@ -12,7 +14,7 @@ use Datlechin\FilamentMenuBuilder\Resources\MenuResource as BaseMenuResource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 
-class MenuResource extends BaseMenuResource
+final class MenuResource extends BaseMenuResource
 {
     protected static ?string $model = Menu::class;
 

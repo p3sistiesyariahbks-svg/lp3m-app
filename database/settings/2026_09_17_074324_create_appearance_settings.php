@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Caresome\FilamentAuthDesigner\Enums\MediaPosition;
 use Filament\Enums\ThemeMode;
 use Spatie\LaravelSettings\Migrations\SettingsMigration;
