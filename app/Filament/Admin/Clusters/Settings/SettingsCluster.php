@@ -9,6 +9,7 @@ use App\Filament\Admin\Pages\ManageAppearance;
 use App\Filament\Admin\Pages\ManageBackup;
 use App\Filament\Admin\Pages\ManageEmail;
 use App\Filament\Admin\Pages\ManageGeneral;
+use App\Filament\Admin\Pages\ManageNotifications;
 use App\Filament\Admin\Pages\ManageSeo;
 use App\Filament\Admin\Pages\ManageSocialLinks;
 use BackedEnum;
@@ -32,6 +33,7 @@ final class SettingsCluster extends Cluster
             ManageSocialLinks::class,
             ManageAnalytics::class,
             ManageEmail::class,
+            ManageNotifications::class,
             ManageBackup::class,
             ManageAppearance::class,
         ];

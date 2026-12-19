@@ -7,6 +7,7 @@ namespace App\Notifications;
 use App\Filament\Workspace\Resources\Placements\PlacementResource;
 use App\Models\Period;
 use App\Models\User;
+use App\Settings\NotificationSettings;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Support\Icons\Heroicon;
@@ -31,6 +32,14 @@ final class PeriodPublished extends Notification implements ShouldQueue
     public function via(object $notifiable): array
     {
         return ['database'];
+    }
+
+    /**
+     * Determine if the notification should be sent.
+     */
+    public function shouldSend(object $notifiable, string $channel): bool
+    {
+        return app(NotificationSettings::class)->period_published;
     }
 
     /**

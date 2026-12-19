@@ -6,6 +6,7 @@ namespace App\Notifications;
 
 use App\Models\Page;
 use App\Models\User;
+use App\Settings\NotificationSettings;
 use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Bus\Queueable;
@@ -29,6 +30,14 @@ final class PagePublished extends Notification implements ShouldQueue
     public function via(object $notifiable): array
     {
         return ['database'];
+    }
+
+    /**
+     * Determine if the notification should be sent.
+     */
+    public function shouldSend(object $notifiable, string $channel): bool
+    {
+        return app(NotificationSettings::class)->page_published;
     }
 
     /**

@@ -13,7 +13,9 @@ use App\Models\Page;
 use App\Models\Partner;
 use App\Models\Period;
 use App\Settings\BackupSettings;
+use App\Settings\NotificationSettings;
 use Carbon\CarbonInterface;
+use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Schema;
 
@@ -46,11 +48,19 @@ Schedule::call(function (): void {
     ->everyMinute();
 
 if (Schema::hasTable('settings')) {
+    Schedule::call(function (): void {
+        DatabaseNotification::query()
+            ->where('created_at', '<=', now()->subDays(app(NotificationSettings::class)->retention_days))
+            ->delete();
+    })
+        ->name('delete-old-notifications')
+        ->daily()
+        ->when(fn (): bool => app(NotificationSettings::class)->retention_days > 0);
+
     Schedule::command('backup:clean')
         ->daysOfMonth(app(BackupSettings::class)->frequency === BackupFrequency::Monthly ? 1 : '*')
         ->dailyAt(app(BackupSettings::class)->time_of_day->value)
         ->days(app(BackupSettings::class)->frequency === BackupFrequency::Weekly ? CarbonInterface::SUNDAY : '*');
-
     Schedule::command('backup:run', match (app(BackupSettings::class)->backup_type) {
         BackupType::DatabaseOnly => ['--only-db'],
         BackupType::FilesOnly => ['--only-files'],

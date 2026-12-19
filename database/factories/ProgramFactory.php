@@ -14,7 +14,7 @@ use App\Enums\RegionLevel;
 use App\Enums\Semester;
 use App\Models\Program;
 use App\Models\User;
-use DateTimeImmutable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -56,7 +56,7 @@ final class ProgramFactory extends Factory
             'academic_year' => fake()->numerify('####/####'),
             'semester' => fake()->randomElement(Semester::class),
             'program_starts_at' => fake()->dateTimeBetween('+1 month', '+2 months'),
-            'program_ends_at' => function (array $attributes): DateTimeImmutable {
+            'program_ends_at' => function (array $attributes): DateTimeInterface {
                 return fake()->dateTimeBetween(
                     $attributes['program_starts_at'],
                     '+6 months',
