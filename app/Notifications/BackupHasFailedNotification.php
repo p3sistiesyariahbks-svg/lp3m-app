@@ -17,7 +17,7 @@ final class BackupHasFailedNotification extends BaseNotification
     {
         return (new MailMessage)
             ->subject('Backup failed')
-            ->markdown('mail.backup-failed', [
+            ->view('mail.backup-failed', [
                 'error' => $this->event->exception->getMessage(),
                 'details' => $this->backupDestinationProperties(),
                 'url' => BackupResource::getUrl('index', panel: 'admin'),

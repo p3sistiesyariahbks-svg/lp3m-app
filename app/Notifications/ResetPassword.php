@@ -16,7 +16,7 @@ final class ResetPassword extends BaseResetPassword
     {
         return (new MailMessage)
             ->subject('Reset your password')
-            ->markdown('mail.reset-password', [
+            ->view('mail.reset-password', [
                 'user' => $notifiable,
                 'url' => $this->url,
             ]);

@@ -17,7 +17,7 @@ final class BackupWasSuccessfulNotification extends BaseNotification
     {
         return (new MailMessage)
             ->subject('Backup completed')
-            ->markdown('mail.backup-completed', [
+            ->view('mail.backup-completed', [
                 'details' => $this->backupDestinationProperties(),
                 'url' => BackupResource::getUrl('index', panel: 'admin'),
             ]);

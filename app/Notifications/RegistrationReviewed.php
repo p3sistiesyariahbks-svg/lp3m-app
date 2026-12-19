@@ -50,7 +50,7 @@ final class RegistrationReviewed extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->subject('Registration reviewed')
-            ->markdown('mail.registration-reviewed', [
+            ->view('mail.registration-reviewed', [
                 'registration' => $this->registration,
                 'url' => RegistrationResource::getUrl('view', ['record' => $this->registration], panel: 'workspace'),
             ]);

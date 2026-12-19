@@ -17,7 +17,7 @@ final class CleanupHasFailedNotification extends BaseNotification
     {
         return (new MailMessage)
             ->subject('Cleanup failed')
-            ->markdown('mail.cleanup-failed', [
+            ->view('mail.cleanup-failed', [
                 'error' => $this->event->exception->getMessage(),
                 'details' => $this->backupDestinationProperties(),
                 'url' => BackupResource::getUrl('index', panel: 'admin'),

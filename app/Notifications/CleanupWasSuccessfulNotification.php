@@ -17,7 +17,7 @@ final class CleanupWasSuccessfulNotification extends BaseNotification
     {
         return (new MailMessage)
             ->subject('Cleanup completed')
-            ->markdown('mail.cleanup-completed', [
+            ->view('mail.cleanup-completed', [
                 'details' => $this->backupDestinationProperties(),
                 'url' => BackupResource::getUrl('index', panel: 'admin'),
             ]);

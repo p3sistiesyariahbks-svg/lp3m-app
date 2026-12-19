@@ -50,7 +50,7 @@ final class ProgramReviewed extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->subject('Program reviewed')
-            ->markdown('mail.program-reviewed', [
+            ->view('mail.program-reviewed', [
                 'program' => $this->program,
                 'url' => ProgramResource::getUrl('view', ['record' => $this->program], panel: 'workspace'),
             ]);
